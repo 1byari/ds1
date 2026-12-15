@@ -1,0 +1,115 @@
+site_name: Datové struktury I
+use_directory_urls: false
+theme:
+  name: material
+  language: cs
+  font: false
+  features:
+  - navigation.footer
+  - navigation.top
+  - search.highlight
+  palette:
+  - scheme: slate
+    primary: indigo
+    toggle:
+      icon: material/weather-night
+      name: Světlý režim
+  - scheme: default
+    primary: indigo
+    toggle:
+      icon: material/weather-sunny
+      name: Tmavý režim
+plugins:
+- search:
+    lang: en
+- offline
+markdown_extensions:
+- attr_list
+- md_in_html
+- toc:
+    toc_depth: 2
+extra_css:
+- vzhled.css
+- zkouska.css
+extra_javascript:
+- cteni.js
+copyright: Jirka Fink · Datové struktury I · MFF UK · CC BY-NC-SA 4.0
+nav:
+- Úvod: index.md
+- 1 Amortizovaná složitost a BB[α]-stromy:
+  - 1.1 Úvod a model RAM: 01-01.md
+  - 1.2 Binární čítač a amortizovaná analýza: 01-02.md
+  - 1.3 Potenciální metoda: 01-03.md
+  - 1.4 Dynamické pole: 01-04.md
+  - 1.5 Vyhledávací a váhově vyvážené stromy: 01-05.md
+  - 1.6 Přebudování při INSERT a DELETE: 01-06.md
+- 2 Splay stromy:
+  - 2.1 Statické optimum a operace SPLAY: 02-01.md
+  - 2.2 Potenciál a analýza rotací: 02-02.md
+  - 2.3 Amortizovaný čas operace SPLAY: 02-03.md
+  - 2.4 Vkládání a mazání: 02-04.md
+  - 2.5 Posloupnosti přístupů a aplikace: 02-05.md
+- 3 (a,b)-stromy a paměťová hierarchie:
+  - 3.1 Definice (a,b)-stromu: 03-01.md
+  - 3.2 INSERT a DELETE: 03-02.md
+  - 3.3 Složitost a volba parametrů: 03-03.md
+  - 3.4 Štěpení, slučování a vyvažování shora: 03-04.md
+  - 3.5 Červeno-černé stromy: 03-05.md
+  - 3.6 Paměťová hierarchie: 03-06.md
+  - 3.7 Průchod polem, stromy a haldy: 03-07.md
+- 4 Cache-oblivious algoritmy a stránkování:
+  - 4.1 Model keše a základní operace: 04-01.md
+  - 4.2 Mergesort: 04-02.md
+  - 4.3 Transpozice matice po blocích: 04-03.md
+  - 4.4 Rekurzivní transpozice: 04-04.md
+  - 4.5 Strategie OPT a LRU: 04-05.md
+  - 4.6 Měření na reálném počítači: 04-06.md
+- 5 Sufixová pole:
+  - 5.1 Vyhledávání v textu a sufixový strom: 05-01.md
+  - 5.2 Sufixové pole, rank a LCP: 05-02.md
+  - 5.3 Převod mezi stromem a polem: 05-03.md
+  - 5.4 Kasaiův algoritmus: 05-04.md
+  - 5.5 Zdvojování a použití sufixového pole: 05-05.md
+- 6 Hešovací funkce:
+  - 6.1 Univerzalita a nezávislost: 06-01.md
+  - 6.2 Multiply-mod-prime a lineární kongruence: 06-02.md
+  - 6.3 Poly-mod-prime a Multiply-shift: 06-03.md
+  - 6.4 Tabulkové hešování: 06-04.md
+  - 6.5 Hešování posloupností a řetězců: 06-05.md
+- 7 Řešení kolizí:
+  - 7.1 Tabulkové hešování a protipříklad: 07-01.md
+  - 7.2 Kukačkové hešování: 07-02.md
+  - 7.3 Lineární přidávání: 07-03.md
+  - 7.4 Porovnání hešovacích funkcí: 07-04.md
+  - 7.5 Separované řetězce: 07-05.md
+  - 7.6 Nejdelší řetězec: 07-06.md
+- 8 Separované řetězce a Bloomovy filtry:
+  - 8.1 Očekávaná délka řetězce: 08-01.md
+  - 8.2 Chernoffův odhad a délka maxima: 08-02.md
+  - 8.3 Princip Bloomova filtru: 08-03.md
+  - 8.4 Pravděpodobnost chyby a počet funkcí: 08-04.md
+  - 8.5 Counting Bloom filtry a srovnání: 08-05.md
+- 9 Geometrické datové struktury:
+  - 9.1 Intervalový dotaz v jedné dimenzi: 09-01.md
+  - 9.2 Intervalové stromy ve dvou dimenzích: 09-02.md
+  - 9.3 Obecná dimenze a operace BUILD: 09-03.md
+  - 9.4 Operace QUERY a COUNT: 09-04.md
+  - 9.5 Dynamizace pomocí BB[α]-stromů: 09-05.md
+  - 9.6 k-d stromy: 09-06.md
+- 10 Zkouškové otázky:
+  - Přehled otázek: 10-00.md
+  - 10.1 Dynamické pole a BB[α]-stromy: 10-01.md
+  - 10.2 Splay stromy: 10-02.md
+  - 10.3 (a,b)-stromy a červeno-černé stromy: 10-03.md
+  - 10.4 Třídění a transpozice v modelu I/O: 10-04.md
+  - 10.5 Sleatorova–Tarjanova věta o LRU a OPT: 10-05.md
+  - 10.6 Sufixové pole, LCP a jejich konstrukce: 10-06.md
+  - 10.7 Multiply-mod-prime a konstrukce k-nezávislého systému: 10-07.md
+  - 10.8 Tabulkové a kukačkové hešování, separované řetězce: 10-08.md
+  - 10.9 Nezávislost a lineární přidávání: 10-09.md
+  - 10.10 Bloomovy filtry: 10-10.md
+  - 10.11 Vícerozměrné intervalové stromy: 10-11.md
+  - 10.12 Paralelní zásobník bez zámků: 10-12.md
+extra:
+  polyfills:
+  - iframe-worker.js

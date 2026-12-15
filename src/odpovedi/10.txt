@@ -1,0 +1,45 @@
+Bloomovy filtry
+06:2-8 08:12-20 M:78-81
+06-01 08-03 08-04 08-05
+%hash
+# Přibližná reprezentace množiny
+Rozlišíme řád nezávislosti systému a počet použitých funkcí. Počet funkcí filtru nyní označíme $k$. Máme množinu $S$ s $n$ různými prvky, bitové pole $M$ délky $m$ inicializované nulami a funkce $h_1,\ldots,h_k$ s hodnotami v $[m]$.
+@Operace nad jednou tabulkou
+INSERT(x):
+    pro i = 1, …, k: M[hᵢ(x)] ← 1
+
+FIND(y):
+    pro i = 1, …, k:
+        pokud M[hᵢ(y)] = 0: vrať „určitě ne“
+    vrať „možná ano“
+@
+!theorem|Jednostranná chyba|Bez mazání filtr nikdy neodmítne vložený prvek. Každý bit vyžadovaný jeho dotazem byl při vložení nastaven a další vkládání jej nemůže změnit na nulu. U nevloženého prvku mohou všechny požadované bity nastavit jiné klíče.
+Chybu definujeme pro pevné $y\notin S$ jako pravděpodobnost kladné odpovědi vzhledem k náhodné volbě funkcí. Není to pravděpodobnost nepřítomnosti za podmínky kladné odpovědi.
+# Jedna funkce
+Pro 1-univerzální systém nastává falešně kladná odpověď právě při kolizi alespoň s jedním uloženým prvkem. Použijeme sjednocovací odhad bez předpokladu nezávislosti jednotlivých kolizí.
+= \Pr[\exists x\in S:\ h(x)=h(y)]\le\sum_{x\in S}\Pr[h(x)=h(y)]\le n/m.
+Pro požadovanou chybu nejvýše $\varepsilon$ stačí $m\ge n/\varepsilon$. V příkladu z přednášky při $n=10^6$ a $\varepsilon=0{,}01$ potřebujeme podle této záruky $10^8$ bitů.
+# Více samostatných tabulek
+Použijeme $k$ polí po $2n$ bitech. V každém poli nastavujeme jednu pozici určenou jeho funkcí. Dotaz přijmeme pouze při kladném výsledku ve všech polích. Zvolíme vzájemně nezávislé funkce, každou alespoň z 1-univerzálního systému. Pro pevné $S,y$ jsou pak chyby různých tabulek nezávislé, protože každá závisí jen na své funkci.
+= \Pr[\mathrm{chyba}]\le (1/2)^k\le\varepsilon,\qquad k=\lceil\log_2(1/\varepsilon)\rceil.
+Pro milion prvků a chybu jedno procento vychází $k=7$. Celkem stačí 14 milionů bitů. Násobení pravděpodobností zde využívá nezávislou volbu jednotlivých funkcí. Univerzalita jediné funkce sama tento krok neospravedlňuje.
+# Více funkcí v jednom poli
+Předpokládejme úplně náhodné nezávislé funkce. Při $kn$ nezávislých volbách konkrétní bit zůstane nulový s přesnou pravděpodobností
+= p_0=(1-1/m)^{kn}\approx e^{-kn/m}.
+Každá volba se tomuto bitu vyhne s pravděpodobností $1-1/m$. Počet nastavených bitů označme $Z$. Podmíněně při daném poli je pravděpodobnost zásahu všemi $k$ dotazy rovna $(Z/m)^k$. Přesná nepodmíněná hodnota je $\mathbb E[(Z/m)^k]$. Dosazením středního podílu jedniček místo náhodného podílu dostáváme aproximaci z přednášky
+= f(k)\approx (1-e^{-kn/m})^k.
+Obsazenosti bitů společného pole obecně nejsou nezávislé. Tento vzorec proto nelze vydávat za přesnou rovnost ani za předchozí rigorózní horní mez pro oddělené tabulky.
+# Optimální počet funkcí
+Minimalizujeme aproximaci pro reálné $k>0$. Položme $p=e^{-kn/m}$, pak $k=-(m/n)\ln p$. Logaritmus aproximace je $-(m/n)\ln p\ln(1-p)$. Stačí maximalizovat $g(p)=\ln p\ln(1-p)$ na $(0,1)$.
+= g'(p)=\frac{(1-p)\ln(1-p)-p\ln p}{p(1-p)}.
+Čitatel $D(p)$ je v limitě pro $p\to0$ nulový a $D(1/2)=0$. Na $(0,1/2)$ je $D''(p)=1/(1-p)-1/p<0$, takže přísnou konkávností je mezi krajními body kladný. Ze vztahu $D(1-p)=-D(p)$ je na druhé polovině záporný. Maximum tedy nastává při $p=1/2$.
+= k_*=\frac mn\ln2,\qquad f(k_*)\approx2^{-k_*},\qquad m\approx\frac{n\ln(1/\varepsilon)}{(\ln2)^2}.
+Přibližně polovina bitů má zůstat nulová. Pro pevné $m,n$ vybereme lepší z kladných celočíselných sousedů $k_*$. Pro cílovou chybu přednáška volí $k=\lceil\log_2(1/\varepsilon)\rceil$ a $m=\lceil kn/\ln2\rceil$.
+# Mazání a složitost
+Vynulováním sdíleného bitu bychom mohli způsobit falešně zápornou odpověď jinému prvku. Counting Bloom filtr používá malé čítače. Za každé vložení příslušné čítače zvýšíme, při odstranění odpovídajícího výskytu je snížíme. Dotaz vyžaduje kladnost všech čítačů. Mazat smíme skutečně vložený výskyt. Samotná kladná odpověď filtru jeho přítomnost nedokazuje. Čítače nesmějí přetéct.
+|Varianta|Paměť bez popisu funkcí|Čas operace
+|Jedna funkce|$m$ bitů|$O(1)$
+|Samostatná pole po $2n$ bitech|$2nk$ bitů|$O(k)$
+|Společné pole|$m$ bitů|$O(k)$
+|Počítací varianta|$m$ čítačů|$O(k)$
+Předpokládáme konstantní cenu vyhodnocení každé funkce. Pro pevnou přípustnou chybu je počet funkcí konstantní a paměť bitové varianty lineární v počtu prvků.

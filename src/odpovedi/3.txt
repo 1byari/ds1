@@ -1,0 +1,44 @@
+(a,b)-stromy a červeno-černé stromy
+03:2-24 M:38-39 M:100-102
+03-01 03-02 03-03 03-04 03-05
+# Definice a výška
+!def|Vyhledávací (a,b)-strom|Celá čísla splňují $a\ge2$ a $b\ge2a-1$. Každý vnitřní vrchol kromě kořene má od $a$ do $b$ synů. Kořen má nejvýše $b$ synů, zbytečný kořen s jediným synem potlačíme. Listy leží ve stejné hloubce. Podle přednášky ukládáme vlastní prvky do listů.
+Vrchol s $t$ syny má $t-1$ uspořádaných oddělovačů. Lze použít maxima prvních $t-1$ synovských podstromů. První oddělovač větší nebo rovný hledanému klíči určí syna. Je-li klíč větší než všechny oddělovače, použijeme posledního syna.
+Strom výšky $h\ge1$ má nejvýše $b^h$ listů a alespoň $a^{h-1}$ listů, protože pod kořenem se každá další vnitřní úroveň větví alespoň $a$-krát. Odtud $\log_b n\le h\le1+\log_a n$. Jediný list má výšku nula.
+# Vyhledání a vložení
+FIND vybere syna binárním vyhledáváním mezi oddělovači a v listu ověří rovnost. Cena je $O((1+\log_a n)\log b)$. Pro $b$ polynomiální v $a$ a $n\ge a$ je to $O(\log n)$.
+@INSERT zdola nahoru
+najdi pozici nového listu a vlož jej ve správném pořadí
+v ← otec nového listu
+dokud má v více než b synů:
+    pokud v je kořen: vytvoř nad ním nový kořen
+    u ← otec v
+    rozděl b+1 synů na dvě po sobě jdoucí poloviny
+    vlož do u odkaz na nový pravý vrchol a oddělovač
+    v ← u
+@
+Menší polovina má $\lfloor(b+1)/2\rfloor\ge a$ synů. Ani větší nepřekročí $b$. Přetečení se tedy může přenést jen do otce. Rozdělení kořene zvětší hloubku všech listů o jedna.
+~03-05-1|Před vložením klíče 4 do (2,4)-stromu
+~03-05-3|Po přidání listu má pravý vrchol pět synů.
+~03-05-5|Po štěpení přibyl oddělovač v kořeni.
+# Mazání a oprava podtečení
+Po odstranění listu opravíme oddělovače. Má-li jeho otec méně než $a$ synů a není kořenem, zbývá mu přesně $a-1$ synů. Zvolíme sousedního sourozence se stejným otcem.
+**Přesun.** Má-li sourozenec více než $a$ synů, převedeme k podteklému vrcholu krajního syna přiléhajícího ke společné hranici. Oba vrcholy jsou nyní přípustné. Opravíme oddělovače uvnitř obou vrcholů i v otci.
+**Sloučení.** Má-li sourozenec právě $a$ synů, spojíme oba seznamy. Výsledných $2a-1$ synů se vejde, neboť $2a-1\le b$. Otec ztratí jednoho syna a jeden oddělovač. Pokračujeme v otci. Zbývá-li kořeni jediný syn, stane se tento syn kořenem. Smazáním posledního prvku vznikne prázdný strom.
+# Cena změn
+Přesun, rozdělení nebo spojení polí uvnitř jednoho vrcholu stojí $O(b)$. Na úrovni vznikne nejvýše jedna oprava pokračující výše. Nejhorší čas obou změn je $O(b(1+\log_a n))$.
+!theorem|Huddleston a Mehlhorn|V $(a,2a)$-stromu je počet štěpení a sloučení při $k$ změnách z počáteční velikosti $n_0$ nejvýše $O(n_0+k)$. Jde o počet strukturálních oprav. Cestu k listu je stále třeba najít.
+Pro nekořenový vrchol použijeme potenciál podle počtu synů.
+|Počet synů|$a-1$|$a$|$a+1,\ldots,2a-1$|$2a$|$2a+1$
+|Potenciál|2|1|0|2|4
+Při štěpení se příspěvek 4 změní na $1+0$. Otec získá nejvýše dvě jednotky, takže celkový pokles je alespoň jedna. Při sloučení se $2+1$ změní na nulu a otec při ztrátě syna získá nejvýše jednu jednotku. Základní změna listu a případný přesun mezi sourozenci stojí konstantní změnu potenciálu. Kořen vynecháme a jeho případnou závěrečnou opravu započítáme samostatně, nejvýše jednu na operaci. Počáteční součet je lineární a konečný nezáporný.
+# Červeno-černý strom a ekvivalence
+!def|Červeno-černý strom|Binární vyhledávací strom s prvky ve skutečných vrcholech. Vrcholy jsou červené nebo černé. Všechny cesty od kořene k vnějším listům NIL mají stejný počet černých vrcholů. Červený vrchol nemá červeného otce. NIL považujeme za černé a kořen můžeme obarvit černě.
+Sloučíme každý černý vnitřní vrchol s jeho červenými syny. Nula, jeden nebo dva červení synové dávají skupinu s jedním, dvěma nebo třemi klíči a dvěma, třemi nebo čtyřmi výstupy. Stejná černá výška znamená stejnou hloubku vnějších listů. V opačném směru rozložíme vícenásobný vrchol na černý vrchol a případné červené syny při zachování pořadí.
+~03-22-0|Tři případy převodu mezi červeno-černým stromem a (2,4)-stromem
+Korespondence se týká větvení a oddělovacích klíčů. V listové variantě z úvodu jsou vlastní záznamy v listech. V červeno-černé reprezentaci jsou v reálných vrcholech. Mezi dvěma černými vrcholy je nejvýše jeden červený. Výška je tedy nejvýše dvojnásobkem výšky odpovídajícího stromu až na konstantu. FIND, INSERT i DELETE stojí $O(\log n)$.
+# Paralelní přístup
+Oprava zdola nahoru se může vrátit až do kořene. Pro $b\ge2a$ proto měníme vrcholy preventivně při sestupu. Před vložením rozdělíme plný vrchol s $b$ syny. Obě části mají alespoň $a$ synů a v již ošetřeném otci je místo. Před mazáním zajistíme, aby cílový syn měl více než minimum. Půjčíme mu syna, nebo spojíme dva minimální vrcholy. Výsledek má $2a\le b$ synů.
+**Předávání zámků.** Proces zamkne kořen, vybere a zamkne syna, případně pod ochranou otce provede místní opravu. Jakmile další postup nemůže změnit otce, uvolní jej a pokračuje níže. Jiný proces může mezitím pracovat v jiné větvi. Při opravách se sourozenci je třeba dodržet společné pořadí zámků, například zleva doprava. Přístup shora dolů odstraňuje potřebu opětovně zamykat předky. Čekání na zámek se do sekvenčního odhadu nezapočítává.
+# Shrnutí
+Pro pevné parametry mají oba stromy logaritmickou výšku a logaritmický nejhorší čas slovníkových operací. Podmínka $b\ge2a-1$ stačí při opravě po změně. Preventivní oprava vyžaduje prostor navíc, tedy $b\ge2a$.

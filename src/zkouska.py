@@ -1,0 +1,75 @@
+from pathlib import Path
+from latex2mathml.converter import convert
+from html import escape as E
+import re,yaml,os
+os.chdir(Path(__file__).parent)
+D=Path('docs');S=Path('odpovedi')
+C=Path('mkdocs.yml');cfg=yaml.safe_load(C.read_text())
+cfg['nav']=cfg['nav'][:10]
+names={v[:-3]:k for row in cfg['nav'][1:] for l in next(iter(row.values())) for k,v in l.items()}
+nav=[{'Přehled otázek':'10-00.md'}]
+cfg['nav'].append({'10 Zkouškové otázky':nav})
+if 'zkouska.css' not in cfg['extra_css']:cfg['extra_css'].append('zkouska.css')
+def tex(s,display=False):
+ s=s.replace(r'\rm ',r'\mathrm ').replace(r'_{\mathrm OPT}',r'_{\mathrm{OPT}}').replace(r'_{\mathrm LRU}',r'_{\mathrm{LRU}}')
+ v=convert(s,display='block' if display else 'inline')
+ if '\\' in v:print('check',s)
+ return v
+def line(t):
+ a=t.split('$');assert len(a)%2==1,t
+ return ''.join(tex(s) if i%2 else re.sub(r'\*\*(.*?)\*\*',r'<strong>\1</strong>',E(s)) for i,s in enumerate(a))
+def box(ty,h,b):
+ return f'<div class="box {ty}"><div class="label">{E(h)}</div><div class="copy">{b}</div></div>'
+def render(txt):
+ lines=txt.splitlines();out=[]
+ while lines:
+  l=lines.pop(0)
+  if not l:continue
+  if l.startswith('# '):out.append('## '+l[2:])
+  elif l.startswith('!'):
+   ty,h,b=l[1:].split('|',2);out.append(box(ty,h,'<p>'+line(b)+'</p>'))
+  elif l.startswith('= '):out.append('<div class="rovnice">'+tex(l[2:],True)+'</div>')
+  elif l.startswith('@'):
+   code=[]
+   while lines[0]!='@':code.append(lines.pop(0))
+   lines.pop(0);out.append(box('alg',l[1:],'<pre><code>'+E('\n'.join(code))+'</code></pre>'))
+  elif l.startswith('|'):
+   rows=[l]
+   while lines and lines[0].startswith('|'):rows.append(lines.pop(0))
+   table='<div class="prehled"><table><thead>'
+   for i,r in enumerate(rows):
+    tag='td' if i else 'th'
+    if i==1:table+='</thead><tbody>'
+    table+='<tr>'+''.join(f'<{tag}>'+line(c)+f'</{tag}>' for c in r.split('|')[1:])+'</tr>'
+   out.append(table+'</tbody></table></div>')
+  elif l.startswith('~'):
+   pic,desc=l[1:].split('|');path='obr/'+pic+'.png';assert (D/path).exists()
+   out.append(f'<figure class="ukazka"><a class="original colour" href="{path}"><img src="{path}" alt="{E(desc)}"></a><figcaption>{E(desc)} · L{pic[:2]}, s. {int(pic[3:5])}</figcaption></figure>')
+  else:out.append('<p>'+line(l)+'</p>')
+ return out
+questions=(S/'otazky.txt').read_text().splitlines();assert len(questions)==12
+index=['# 10 Zkouškové otázky','<span class="meta">NTIN066 · Zimní semestr 2026/27 · <a href="pdf/exam.pdf">Původní zadání všech 12 otázek (PDF)</a></span>','Otázky jsou seřazeny podle zkušebních listů Jiřího Finka. Každá odpověď obsahuje celé zadání a odkazy na podklady. Číslo stránky označuje fyzickou stránku PDF. U poslední otázky vychází výklad z poznámek Martina Mareše.']
+for i,q in enumerate(questions,1):
+ key=f'10-{i:02}';title,refs,back,txt=(S/f'{i}.txt').read_text().split('\n',3)
+ ttl=f'10.{i} {title}';nav.append({ttl:key+'.md'})
+ index.append(f'<div class="chap examrow"><b>{i:02}</b><div><a href="{key}.html">{E(title)}</a><small>{E(q)}</small></div></div>')
+ md=['# '+ttl,f'<span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page={i}">Zkušební list {i} z 12 ↗</a></span>',box('zadani','Zadání',f'<p>{E(q)}</p>')]
+ md+=render(txt.replace('%hash',(S/'hash.txt').read_text()))
+ md+=['## Prameny a související výklad']
+ links=[]
+ for rf in refs.split():
+  n,p=rf.split(':');page=p.split('-')[0]
+  if n=='M':href='https://mj.ucw.cz/vyuka/dsnotes/ds.pdf';label='Martin Mareš · Lecture notes on data structures'
+  else:href='pdf/'+next((D/'pdf').glob('L'+n+'-*handout.pdf')).name;label='Jirka Fink · L'+n+' · handout'
+  links.append(f'<li><a href="{href}#page={page}">{label}, s. {p.replace("-","–")}</a></li>')
+ if back!='-':
+  for k in back.split():links.append(f'<li><a href="{k}.html">{E(names[k])}</a></li>')
+ md.append('<ul class="prameny">'+''.join(links)+'</ul>')
+ md.append('<div class="ref">Studijní zpracování podle uvedených pramenů. <a href="index.html#zdroje">Zdroje a licence</a> · <a href="10-00.html">Přehled otázek</a></div>')
+ (D/(key+'.md')).write_text('\n\n'.join(md)+'\n')
+(D/'10-00.md').write_text('\n\n'.join(index)+'\n')
+home=D/'index.md'
+s=home.read_text()
+if '10-00.html' not in s:s=s.replace('## Přednášky','<a class="zklink" href="10-00.html"><strong>10 · Zkouškové otázky</strong><span>12 vypracovaných odpovědí →</span></a>\n\n## Přednášky')
+home.write_text(s)
+C.write_text(yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False))

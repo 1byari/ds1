@@ -1,0 +1,43 @@
+Tabulkové a kukačkové hešování, separované řetězce
+06:2-8 07:2-11 08:2-5 M:63-65 M:74-75
+06-01 07-01 07-02 08-01
+%hash
+# Tabulkové hešování
+Předpokládejme $|U|=2^w$, $m=2^\ell$ a $d\ge2$ dělí $w$. Klíč rozložíme na $d$ částí po $w/d$ bitech. Pro každou část vytvoříme vlastní tabulku nezávislých rovnoměrných $\ell$-bitových čísel. Všechny položky ve všech tabulkách jsou nezávislé.
+= h(x)=T_1[x_1]\oplus T_2[x_2]\oplus\cdots\oplus T_d[x_d].
+Operace $\oplus$ je bitový XOR. Připravíme $d\,2^{w/d}$ náhodných položek. Výpočet vyžaduje $d$ přístupů a $d-1$ operací XOR, tedy konstantní čas pro pevné $d$.
+~07-04-0|Příklad z přednášky pro 12 bitů rozdělených na čtyři trojice
+# Přesná síla nezávislosti
+**Dva klíče.** Najdeme souřadnici, v níž se liší. Zafixujeme všechny tabulkové položky kromě dvou různých buněk této souřadnice, které klíče používají. Každý výsledek je XOR pevné hodnoty s jednou nezávislou rovnoměrnou hodnotou. Libovolná dvojice tedy nastane s pravděpodobností $1/m^2$.
+**Tři klíče.** V souřadnici, kde se všechny tři hodnoty neshodují, se alespoň jedna z nich vyskytne právě jednou. Ponecháme její buňku neodkrytou. Výsledky druhých dvou klíčů na ní nezávisí a jako dvojice mají pravděpodobnost $1/m^2$. Po odkrytí ostatních buněk má zbývající klíč stále pravděpodobnost $1/m$ pro každý předepsaný výstup. Celkem dostáváme $1/m^3$. Tím je dokázána silná 3-nezávislost.
+**Čtyři klíče.** Zvolme první dvě části postupně $(0,0),(1,0),(0,1),(1,1)$ a zbývající části nulové. Každá použitá buňka se ve společném XOR objeví suděkrát. Proto
+= h(x_4)=h(x_1)\oplus h(x_2)\oplus h(x_3).
+Pro první tři předepsané výstupy zvolíme čtvrtý jako jejich XOR. Pravděpodobnost této čtveřice je $1/m^3$, což pro $m>c$ převyšuje $c/m^4$. Systém tedy není ani 4-nezávislý s konstantním faktorem.
+# Kukačkové hešování
+!def|Invariant|Každý uložený klíč $x$ leží v jedné ze dvou přihrádek $h_1(x),h_2(x)$. V každé přihrádce smí být nejvýše jeden klíč. FIND porovná nejvýše dva klíče a DELETE nalezenou buňku vyprázdní.
+@INSERT pro dosud nepřítomný klíč
+pos ← h₁(x)
+opakuj nejvýše ⌈6 log m⌉ krát:
+    pokud T[pos] je volná:
+        T[pos] ← x
+        vrať úspěch
+    vyměň x a T[pos]
+    pokud pos = h₁(x): pos ← h₂(x)
+    jinak: pos ← h₁(x)
+znovu sestav tabulku s novými funkcemi ze všech prvků T i z x
+@
+Po výměně je nově uložený klíč na dovolené pozici. V ruce zůstává jediný vytlačený klíč, pro nějž zkoušíme druhou pozici. Opakování může vytvořit cyklus. Přehešování proto musí zahrnout i poslední vytlačený prvek a případně zvětšit tabulku.
+~07-08-5|Jedno vložení po třech přesunech a případ, kdy řetězec přesunů nevede k volné pozici
+!theorem|Výsledek z přednášky L07, s. 11|Při $m\ge2cn$ pro pevné $c>1$ a při předpokladu $\lceil6\log n\rceil$-nezávislosti uvedeném v přednášce je očekávaná práce vložení bez přehešování konstantní a očekávaný počet přehešování při $n$ vloženích je $O(1)$. Očekávaná amortizovaná cena vložení je $O(1)$. Přednáška tento výsledek uvádí bez důkazu.
+Při lineární velikosti tabulky stojí jedna kompletní obnova v očekávání lineární práci za příslušných předpokladů. Samostatné vložení proto nemá konstantní záruku v nejhorším případě. Pro tabulkové hešování uvádí přednáška stejný výsledek na základě jeho zvláštních vlastností. Ze samotné 3-nezávislosti neplyne.
+# Separované řetězce
+Přihrádka $j$ obsahuje seznam všech $y\in S$ s $h(y)=j$. FIND prochází jediný seznam. INSERT po případné kontrole duplicity přidá položku a DELETE nalezenou položku odpojí.
+Pro pevné $x$ počítejme příspěvek každého $y\ne x$ indikátorem rovnosti hešů. Samotné $x$ přispívá nejvýše jedničkou. Linearitou střední hodnoty
+= \mathbb E[|T[h(x)]|]\le1+\sum_{y\in S,\ y\ne x}\Pr[h(y)=h(x)]\le1+\frac{cn}{m}.
+Nezávislost jednotlivých kolizí není pro tento součet nutná. Při $m=\Omega(n)$ a konstantním $c$ je očekávaná délka konstantní. Při neznámém počtu položek udržujeme $m/4\le n\le m$ půlením a zdvojováním. Po obnově jsme poblíž polovičního zaplnění, takže se lineární práce rozloží mezi lineárně mnoho změn.
+# Shrnutí
+|Vlastnost|Kukačkové hešování|Separované řetězce
+|Umístění|dvě možné pozice|jeden seznam
+|FIND a DELETE|$O(1)$ v nejhorším případě|očekávaně $O(1+cn/m)$
+|INSERT|očekávaně amortizovaně $O(1)$ za podmínek věty|očekávaně $O(1+cn/m)$ včetně kontroly duplicity
+|Riziko|cyklus a obnova|dlouhý řetězec až délky $n$

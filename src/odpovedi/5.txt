@@ -1,0 +1,38 @@
+Sleatorova–Tarjanova věta o LRU a OPT
+04:14-16 04:24-26 M:60-62
+04-03 04-05
+# Model stránkování
+Je dána konečná posloupnost požadavků $s_1,\ldots,s_k$ na stránky stejné velikosti. Je-li požadovaná stránka v keši, nastává zásah. Jinak započítáme jeden přenos a stránku načteme. Při plné keši musíme nejprve zvolit stránku k vyřazení. Uvažujeme načítání na vyžádání.
+**LRU (Least Recently Used)** vyřadí stránku, jejíž poslední použití leží nejdále v minulosti. Při každém přístupu, tedy i při zásahu, přesune použitou stránku na první místo v pořadí podle aktuálnosti.
+**OPT** zná předem celou posloupnost a minimalizuje celkový počet přenosů. Slouží jako srovnávací optimum. V důkazu využijeme pouze omezenou kapacitu této keše.
+# Přesné znění věty
+!theorem|Sleator a Tarjan, 1985|Nechť $P_{\rm LRU}>P_{\rm OPT}\ge1$ jsou kapacity vyjádřené v počtech stránek a $F_{\rm LRU},F_{\rm OPT}$ počty přenosů při zpracování téže posloupnosti. Pak platí následující nerovnost.
+= F_{\rm LRU}\le\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}F_{\rm OPT}+P_{\rm OPT}.
+Pišme $p=P_{\rm LRU}$, $q=P_{\rm OPT}$ a $\rho=p/(p-q)$. Koeficient $\rho$ je konečný díky $p>q$ a je větší než jedna. Aditivní člen $q$ nezávisí na délce posloupnosti.
+# Pomocné tvrzení pro jeden úsek
+!theorem|Lemma|Na libovolném souvislém úseku, na němž má LRU právě $f\le p$ přenosů, provede OPT alespoň $f-q$ přenosů. Stav obou keší na začátku úseku může záviset na dosavadním průběhu.
+**Důkaz.** Nejprve ukážeme, že úsek obsahuje alespoň $f$ různých požadovaných stránek. Jestliže se při všech přenosech LRU načítaly navzájem různé stránky, plyne tvrzení přímo. Jinak zvolme stránku $x$, kterou LRU načetla v úseku dvakrát.
+Po přístupu je $x$ nejnovější stránkou. Aby ji LRU před dalším načtením vyřadila, muselo se od posledního přístupu k $x$ před vyřazením požadovat alespoň $p$ různých jiných stránek včetně stránky, jejíž načtení vyvolalo vyřazení. Opakované požadavky na tutéž jinou stránku nezvyšují počet různých stránek novějších než $x$. V úseku se tedy objevilo alespoň $p\ge f$ různých stránek.
+Na začátku úseku mohlo být v keši OPT nejvýše $q$ z nich. Každou další musí OPT během úseku alespoň jednou načíst. Dostáváme $F_{\rm OPT}^{(I)}\ge\max\{0,f-q\}$, což dokazuje lemma.
+# Rozklad posloupnosti
+Úsek ukončíme vždy bezprostředně po $p$-tém přenosu LRU od jeho začátku. Zbytek tvoří poslední, případně prázdný úsek. Keše na hranicích nemažeme. Hranice určuje počet přenosů LRU, nikoli počet požadavků.
+@Konstrukce úseků
+f ← 0
+pro každý požadavek s v původním pořadí:
+    zpracuj s strategií LRU
+    pokud došlo k přenosu: f ← f + 1
+    pokud f = p:
+        uzavři plný úsek
+        f ← 0
+zpracuj zbývající úsek v odhadu samostatně
+@
+**Plné úseky.** Pro každý takový úsek $I$ máme podle lemmatu $F_{\rm OPT}^{(I)}\ge p-q$. Proto
+= F_{\rm LRU}^{(I)}=p=\rho(p-q)\le\rho F_{\rm OPT}^{(I)}.
+**Poslední úsek.** Pro zbytek $J$ s $r<p$ přenosy nelze automaticky požadovat $p-q$ přenosů OPT. Z lemmatu přímo dostaneme
+= F_{\rm LRU}^{(J)}=r\le F_{\rm OPT}^{(J)}+q\le\rho F_{\rm OPT}^{(J)}+q.
+**Sečtení.** Označme množinu plných úseků $\mathcal P$. Jednotlivé úseky jsou disjunktní a pokrývají celou posloupnost. Každý přenos každé strategie je započten právě jednou. Příplatek $q$ použijeme jen u posledního úseku.
+= F_{\rm LRU}\le\sum_{I\in\mathcal P}\rho F_{\rm OPT}^{(I)}+\rho F_{\rm OPT}^{(J)}+q=\rho F_{\rm OPT}+q.
+Tím je věta dokázána i v případě, že nevznikl žádný plný úsek.
+# Důsledek a interpretace
+!theorem|Dvojnásobná kapacita|Při $p=2q$ platí $\rho=2$ a $F_{\rm LRU}\le2F_{\rm OPT}+q$. Při pevném poměru $p/q>1$ je koeficient konstantní.
+Srovnáváme dvě různé kapacity. Pro $p=q$ nelze ve větě dělit nulou ani z ní odvodit faktor dvě. Má-li analyzovaný algoritmus asymptoticky stejný počet přenosů OPT při kapacitách $M$ a $M/2$, můžeme pro LRU s kapacitou $M$ využít odhad OPT pro poloviční keš a přičíst uvedený počáteční člen.

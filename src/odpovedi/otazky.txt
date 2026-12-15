@@ -1,0 +1,12 @@
+Popište dynamické pole a BB[α]-stromy. Popište jejich operace a složitost.
+Napište definici splay stromů. Popište operace a analyzujte jejich složitost.
+Definujte (a, b)-stromy a červenočerné stromy a srovnejte je. Popište operace v (a, b)-stromech a analyzujte jejich složitost. Popište použití (a, b)-stromů v paralelním programování.
+Napište různé algoritmy na třídění pole a transpozici matic. Analyzujte jejich I/O složitost.
+Napište a dokažte Sleatorovu–Tarjanovu větu o kompetitivitě LRU a OPT strategií výměny stránek.
+Definujte sufixové a LCP pole. Popište jejich konstrukci a analyzujte složitost. Ukažte příklad použití sufixového pole.
+Napište definici univerzálního a k-nezávislého hešovacího systému. Popište hešovací systém multiply-mod-prime a zkonstruujte k-nezávislý hešovací systém. Analyzujte jejich univerzalitu a nezávislost.
+Napište definici univerzálního a k-nezávislého hešovacího systému. Popište tabulkové hešování a analyzujte jeho nezávislost. Popište kukaččí hešování a separované řetězce.
+Napište definici univerzálního a k-nezávislého hešovacího systému. Uveďte vlastnosti a souvislosti těchto pojmů. Popište hešování s lineárním přidáváním a analyzujte jeho složitost.
+Napište definici univerzálního a k-nezávislého hešovacího systému. Popište Bloomovy filtry a analyzujte je.
+Definujte vícerozměrné intervalové stromy. Popište způsoby vyhodnocování intervalových dotazů. Popište vkládání a mazání a analyzujte složitost těchto operací.
+Popište zásobník s paralelními operacemi vkládání a odebírání prvků bez použití zámků.

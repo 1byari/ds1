@@ -1,0 +1,51 @@
+Splay stromy
+02:2-19
+02-01 02-02 02-03 02-04 02-05
+# Definice a přístup k prvku
+!def|Splay strom|Binární vyhledávací strom, který po přístupu přesune navštívený vrchol do kořene operací SPLAY. V každém vrcholu jsou klíče levého podstromu menší a klíče pravého podstromu větší. Výšku neomezujeme dodatečnou vyvažovací podmínkou.
+Používáme variantu zdola nahoru. Vrchol $x$ označuje po celou dobu tentýž objekt. Jednoduchá rotace vymění postavení syna a otce. Je-li $x$ levý syn $p$, dostane $p$ jako levý podstrom dosavadní pravý podstrom $x$ a stane se pravým synem $x$. Všechny klíče přesunutého podstromu leží mezi klíči $x$ a $p$. Symetrický případ je obdobný. Rotace tedy zachovává symetrické pořadí klíčů.
+@SPLAY(x)
+dokud má x otce p:
+    pokud p je kořen:
+        rotuj x nad p                         # zig
+    jinak:
+        g ← otec p
+        pokud x i p jsou oba leví nebo oba praví synové:
+            rotuj p nad g, potom x nad p     # zig-zig
+        jinak:
+            rotuj x nad p, potom x nad g     # zig-zag
+@
+Dvojitý krok sníží hloubku $x$ o dvě. Jednoduchý krok nastane nejvýše jednou, na konci. Původní hloubka se rovná počtu jednoduchých rotací.
+# Potenciál a pomocné lemma
+Označme $s(v)$ počet vrcholů v podstromu včetně $v$, $r(v)=\log_2 s(v)$ jeho potenciál a $\Phi=\sum_v r(v)$. Značení $r(v)$ odpovídá $\Phi(v)$ na snímcích. Čárka označuje stav po kroku. Počítáme jednotku za jednoduchou rotaci a amortizovanou cenu $A=T+\Phi'-\Phi$. Velikosti slouží pouze k analýze.
+!theorem|Lemma|Pro $a,b,c>0$ a $a+b\le c$ platí $\log_2 a+\log_2 b\le 2\log_2 c-2$.
+!proof|Důkaz|Z identity $4ab=(a+b)^2-(a-b)^2$ dostaneme $4ab\le c^2$. Logaritmování základem dvě a odečtení $\log_2 4=2$ dává tvrzení.
+V každém kroku označme $\Delta=r'(x)-r(x)\ge0$. Vrcholy mimo $x,p,g$ mají stejné množiny potomků jako dříve. Jejich příspěvky se proto odečtou.
+# Zig
+~02-08-0|Zig. Otec p je kořen.
+Platí $r'(x)=r(p)$ a $r'(p)\le r'(x)$. Po zrušení stejných členů vyjde
+= A=1+r'(p)-r(x)\le 1+\Delta\le 1+3\Delta.
+# Zig-zag
+~02-09-0|Zig-zag. Vrchol x se dvakrát otočí nad svým aktuálním otcem.
+Máme $r'(x)=r(g)$. Nové podstromy $p$ a $g$ jsou disjunktní a oba leží pod $x$. Aplikací lemmatu na jejich velikosti dostáváme $r'(p)+r'(g)\le2r'(x)-2$. Před krokem platilo $r(p)\ge r(x)$. Proto
+= A=2+r'(p)+r'(g)-r(p)-r(x)\le 2\Delta\le 3\Delta.
+# Zig-zig
+~02-10-0|Zig-zig. Nejprve se otáčí otec p, poté x.
+Opět $r'(x)=r(g)$. Tentokrát jsou disjunktní původní podstrom $x$ a nový podstrom $g$. Oba jsou obsaženy v novém podstromu $x$, takže $r(x)+r'(g)\le 2r'(x)-2$. Navíc $r'(p)\le r'(x)$ a $r(p)\ge r(x)$. Dosazením dostáváme
+= A\le 2+r'(x)+(2r'(x)-2-r(x))-2r(x)=3\Delta.
+Rozhodující rozdíl mezi dvojitými kroky je ve volbě dvojice disjunktních podstromů. V případě zig-zig se porovnávají dva různé stavy stromu.
+# Součet přes celý SPLAY
+!theorem|Přístupové lemma|Je-li počáteční velikost podstromu $x$ rovna $s_0(x)$ a strom má $n$ vrcholů, amortizovaný počet rotací je nejvýše $1+3\log_2(n/s_0(x))$.
+Součet rozdílů hodností teleskopuje. Konečný podstrom $x$ obsahuje celý strom a jednotkový příplatek vznikne nejvýše jednou.
+= \sum_i A_i\le1+3\sum_i(r_i(x)-r_{i-1}(x))=1+3(\log_2 n-r_0(x)).
+Pro posloupnost $k$ přístupů platí $\sum_i T_i=\sum_i A_i+\Phi_0-\Phi_k$. Jelikož $0\le\Phi\le n\log_2 n$, skutečný čas pro libovolný počáteční strom je $O((n+k)\log(n+1))$. Cena sestupu je úměrná počtu rotací plus jedna, takže ji pokryje konstantní přenásobení odhadu i potenciálu.
+# FIND, INSERT a DELETE
+**FIND.** Sestupujeme jako v BVS. Při úspěchu přesuneme nalezený vrchol do kořene. Při neúspěchu přesuneme poslední navštívený vrchol. V prázdném stromu okamžitě vrátíme neúspěch.
+**INSERT.** Vložíme nový list a provedeme na něm SPLAY. List přispívá nulou. Staré velikosti předků $s_1,\ldots,s_h$ směrem vzhůru rostou alespoň o jedna. Přírůstek potenciálu před rotacemi je proto nejvýše
+= \sum_{i=1}^{h}\log_2\frac{s_i+1}{s_i}\le\log_2\frac{s_h+1}{s_1}\le\log_2(n+1).
+**DELETE.** Při dvou synech přeneseme prvek následníka na mazané místo. Odpojíme vrchol s nejvýše jedním synem a jeho případného syna připojíme k otci. Velikosti zbývajících podstromů se nezvětší. Na nejhlubším zbývajícím vrcholu navštívené cesty provedeme SPLAY, pokud existuje. Jeho hloubka pokryje cenu sestupu až na konstantu.
+# Shrnutí
+|Operace|Nejhorší případ|Amortizovaně
+|SPLAY a FIND|$O(n)$|$O(\log(n+1))$
+|INSERT a DELETE|$O(n+1)$|$O(\log(n+2))$
+Jednotlivý přístup může projít celý řetězec. Logaritmický odhad získáváme až po započtení změny potenciálu. Na uložení stromu stačí $O(n)$ paměti.

@@ -1,0 +1,60 @@
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(fonts/ga6iaw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTa32J4wsL2JAlAhZqFCjwA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(fonts/ga6iaw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTa32J4wsL2JAlAhZmlCjwA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(fonts/ga6iaw1J5X9T9RW6j9bNVls-hfgvz8JcMofYTa32J4wsL2JAlAhZT1ejwA.ttf) format('truetype');
+}
+[data-md-color-scheme=slate]{--md-default-bg-color:#212529;--md-default-fg-color:#e4e6eb;--md-default-fg-color--light:#fff;--md-typeset-a-color:#9bbaff;--md-accent-fg-color:#a8cdff;--md-footer-bg-color:#181b1e}
+.md-typeset{font:400 16px/1.65 "Noto Serif",Georgia,serif}
+.md-typeset h1{font:500 24px/1.38 "Noto Serif",Georgia,serif;letter-spacing:0;margin-bottom:.6em}
+.md-typeset h2{font:500 20px/1.42 "Noto Serif",Georgia,serif;letter-spacing:0;margin-top:1.75em}
+.md-typeset h3{font-size:17px}
+.md-typeset p{margin:.75em 0}
+.md-typeset .meta,.md-typeset .src,.md-typeset .ref{font:14px/1.55 system-ui,sans-serif}
+.md-typeset .meta{display:block;color:var(--md-typeset-a-color);margin-bottom:1.25rem}
+.md-typeset .src{display:block;margin:.5rem 0;color:var(--md-typeset-a-color)}
+.md-typeset .ref{padding:1em 0;margin-top:2em;border-top:1px solid var(--md-default-fg-color--lightest)}
+.md-typeset .box{border:1px solid var(--md-default-fg-color--lighter);border-radius:7px;overflow:hidden;margin:1.1em 0}
+.box .label{font:500 18px/1.4 "Noto Serif",serif;padding:8px 15px;background:var(--md-code-bg-color)}
+.box.def .label{background:#198753;color:white}.box.theorem .label{background:#03caf0;color:#092636}.box.alg .label{background:#ce367f;color:white}.box.proof{border-color:#377fed}.box.proof .label{color:var(--md-typeset-a-color)}
+.box .copy{padding:3px 16px}.box .copy ul{margin:.6em 0}.box .copy pre{font-size:15px}
+.original{display:block;padding:12px 10px;overflow:auto;background:white;border-radius:5px}
+.box .original{border-radius:0}
+.original img{display:block;width:100%;margin:auto;cursor:zoom-in}
+[data-md-color-scheme=slate] .original:not(.colour){background:#212529}
+[data-md-color-scheme=slate] .original:not(.colour) img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.md-typeset details{font:inherit;border:1px solid var(--md-default-fg-color--lighter);border-radius:6px;overflow:hidden;box-shadow:none;padding:0}
+.md-typeset details summary{font:500 15px/1.5 system-ui;cursor:pointer;margin:0;padding:10px 16px;color:var(--md-typeset-a-color);background:var(--md-code-bg-color)}
+.md-typeset details summary:before,.md-typeset details summary:after{display:none}
+.md-typeset details summary:before{content:"＋";display:inline;position:static;background:none;mask:none;margin-right:.5em}
+.md-typeset details[open] summary:before{content:"−"}
+.zoom{width:min(96vw,1450px);max-width:96vw;max-height:92vh;background:white;border:0;border-radius:9px;padding:12px;overflow:auto}
+.zoom::backdrop{background:#080d18ca}.zoom img{display:block;width:100%;min-width:780px}.zoom button{color:#334799;position:sticky;left:0;top:0;background:white;cursor:pointer;padding:7px;font:600 16px system-ui}
+.md-typeset .chap{border-bottom:1px solid var(--md-default-fg-color--lightest);padding:12px 0;display:grid;grid-template-columns:2.4em auto;align-items:baseline}
+.chap b{font:500 16px system-ui;color:var(--md-typeset-a-color)}
+.chap a{font-size:18px;font-weight:500}.chap small{display:block;font:13px/1.6 system-ui;opacity:.8;margin-top:4px}
+.md-typeset math{font-size:1.07em}.md-typeset .add{border-left:3px solid #718ad5;padding-left:1em;margin-top:2em}
+@media(max-width:600px){.original{padding:8px 4px}.original img{min-width:540px}.md-typeset h1{font-size:22px}.md-typeset .box .label{font-size:16px}}
+@media print{.md-typeset details>*{display:block!important}.original img{filter:none!important;mix-blend-mode:normal!important}.box,.original{break-inside:avoid}}
+body[data-md-color-scheme=slate]{--md-typeset-a-color:#94b6ff}
+body[data-md-color-scheme=default] .md-typeset h1{color:#262c39}
+@media(max-width:600px){.original img{min-width:0}.md-typeset .box{overflow-x:auto}}
+.md-typeset .box .label math{font-size:.92em}

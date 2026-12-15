@@ -1,0 +1,14 @@
+.md-typeset .zklink{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;border:1px solid var(--md-default-fg-color--lighter);border-left:4px solid var(--md-typeset-a-color);padding:14px 16px;border-radius:6px;margin:1.35em 0}
+.zklink span,.md-typeset .prameny{font:14px/1.65 system-ui,sans-serif}
+.md-typeset .examrow{padding:1em 0}.examrow small{font-size:14px;margin-top:.4em;opacity:.94}
+.box.zadani .label{background:#4051b5;color:white}.box.zadani .copy{font-weight:500}
+.rovnice,.prehled{max-width:100%;overflow-x:auto;margin:1em 0;padding:.3em 0}
+.rovnice math{font-size:1.12em;width:max-content;min-width:100%;padding:.4em .15em}
+.md-typeset .prehled table:not([class]){display:table;width:100%;font-size:14px;line-height:1.55}
+.md-typeset .prehled :is(th,td){vertical-align:middle;padding:.68em .85em!important}
+.md-typeset .prehled th{background:var(--md-code-bg-color)}
+.md-typeset .ukazka{width:100%;margin:1.3em 0}.md-typeset .ukazka figcaption{font:14px/1.5 system-ui;max-width:96%;margin:.5em auto}
+.md-typeset .box.alg .copy{padding:0}.md-typeset .box.alg pre{margin:0}.md-typeset .box.alg pre>code{padding:15px;font-size:14px;line-height:1.6}
+.md-typeset .box .copy,.md-typeset p{overflow-wrap:anywhere}
+.md-typeset p math,.md-typeset td math{max-width:100%;vertical-align:baseline}
+@media print{.md-typeset .box,.md-typeset .prehled,.md-typeset .rovnice{break-inside:avoid}.md-typeset .alg pre>code{white-space:pre-wrap}}
