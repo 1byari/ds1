@@ -2365,10 +2365,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#proc-musi-mezi-opravami-vzniknout-rezerva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proč musí mezi opravami vzniknout rezerva
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shrnuti" class="md-nav__link">
     <span class="md-ellipsis">
       
         Shrnutí
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2792,10 +2814,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#proc-musi-mezi-opravami-vzniknout-rezerva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proč musí mezi opravami vzniknout rezerva
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shrnuti" class="md-nav__link">
     <span class="md-ellipsis">
       
         Shrnutí
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2834,6 +2878,7 @@
 <p><span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page=1">Zkušební list 1 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Popište dynamické pole a BB[α]-stromy. Popište jejich operace a složitost.</p></div></div>
 
+<p><a class="cvicit" href="#doplnujici">Procvičit ústní zkoušku · 10 otázek ↓</a></p>
 <h2 id="dynamicke-pole">Dynamické pole</h2>
 <div class="box def"><div class="label">Reprezentace</div><div class="copy"><p>V souvislém poli kapacity <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> je uloženo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> prvků na pozicích <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math>. Uvažujeme zásobníkové operace na konci pole. Přístup k prvku podle indexu trvá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Změna kapacity vyžaduje nové pole a zkopírování obsahu.</p></div></div>
 
@@ -2893,8 +2938,38 @@ pokud u existuje:
 
 <p>Součet velikostí podstromů je nejvýše <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, protože každý prvek přispívá jen svým předkům a sobě. Pro maximální velikost <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math> během posloupnosti je počáteční potenciál <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mn>0</mn></msub><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math>. Celková práce je <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>n</mi><mn>0</mn></msub><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
 
+<h2 id="proc-musi-mezi-opravami-vzniknout-rezerva">Proč musí mezi opravami vzniknout rezerva</h2>
+<p><strong>Rozbor cvičení z L01, s. 18.</strong> Uvažujme zmenšování už při <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mn>2</mn><mi>n</mi></mrow></math> a testování před operací jako v přednášce. Začneme s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> prvky v plném poli. PUSH zkopíruje <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> prvků a skončí ve stavu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. První POP vrátí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002C;</mo><mn>2</mn><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, druhý zmenší kapacitu na <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> a zanechá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Další PUSH vrátí výchozí stav. Čtyři operace tak mohou opakovaně vyžadovat <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>n</mi></mrow></math> kopií.</p>
+
+<p>Pro pevné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003E;</mo><mn>1</mn></mrow></math> lze stejný princip použít s růstem na <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mi>p</mi></mrow></math> při zaplnění a zmenšením na <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0002F;</mo><mi>c</mi></mrow></math> při <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mi>p</mi><mo>&#x0002F;</mo><msup><mi>c</mi><mn>2</mn></msup></mrow></math>. Bezprostředně po změně kapacity, před vlastní operací, je obsazena část <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>c</mi></mrow></math> nové kapacity <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>. Do zvětšení zbývá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo></mrow></math> vložení a ke zmenšení <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>c</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>c</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math> smazání. Oba rozdíly jsou pro pevné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math> lineární v <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi></mrow></math>. Zaokrouhlení změní vzdálenosti o konstantu, malé kapacity ošetříme samostatně.</p>
+
+<p><strong>Stejný princip u BB[α].</strong> Po sestavení má větší syn nejvýše polovinu vrcholů. Rezerva k porušení je alespoň <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mi>s</mi></mrow></math>. Jedna změna může zároveň měnit velikost syna i hranici <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mi>s</mi></mrow></math>. Právě proto se v dolní mezi počtu změn objeví jmenovatel <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B1;</mi></mrow></math>.</p>
+
 <h2 id="shrnuti">Shrnutí</h2>
 <div class="prehled"><table><thead><tr><th>Struktura a operace</th><th>Nejhorší případ</th><th>Amortizovaně</th></tr></thead><tbody><tr><td>Pole, PUSH a POP</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>BB[α], FIND</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>BB[α], INSERT a DELETE</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr></tbody></table></div>
+
+<h2 id="doplnujici">Doplňující otázky a odpovědi</h2>
+<div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>
+
+<details class="ustni" id="dotaz-1"><summary><span class="cislo">01</span><span>Je amortizovaný čas průměrem přes náhodné vstupy?</span></summary><div class="reseni"><p>Ne. Pro každou přípustnou posloupnost sečteme skutečné ceny a omezíme jejich součet. Pak jej můžeme vydělit počtem operací. Není zapotřebí žádné rozdělení vstupů. U očekávané ceny musíme naopak uvést, vzhledem k jaké náhodě očekávání počítáme.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=13">J. Fink · L01 · s. 13 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-2"><summary><span class="cislo">02</span><span>K čemu slouží nezápornost potenciálu?</span></summary><div class="reseni"><p>Po sečtení dostaneme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>T</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mo>&#x02211;</mo><msub><mi>A</mi><mi>i</mi></msub><mo>&#x0002B;</mo><msub><mi>&#x003A6;</mi><mn>0</mn></msub><mo>&#x02212;</mo><msub><mi>&#x003A6;</mi><mi>k</mi></msub></mrow></math>. Nezápornost dovoluje poslední člen zahodit při horním odhadu. Stačila by známá dolní mez, po jejím odečtení bychom opět dostali nezáporný potenciál. Bez dolní meze by šlo skutečnou práci skrývat v neomezeném poklesu.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=14">J. Fink · L01 · s. 14 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-3"><summary><span class="cislo">03</span><span>Jak vznikly oba předpisy potenciálu pole?</span></summary><div class="reseni"><p>Při polovičním zaplnění požadujeme nulu. Při plném poli má být k dispozici <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math> jednotek a při čtvrtinovém <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0002F;</mo><mn>4</mn></mrow></math>. Lineární interpolace mezi body <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002F;</mo><mn>4</mn><mo>&#x0002C;</mo><mi>p</mi><mo>&#x0002F;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></math> má směrnice <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn></mrow></math>. Dostaneme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mi>n</mi></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>n</mi><mo>&#x02212;</mo><mi>p</mi></mrow></math>.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=19">J. Fink · L01 · s. 19 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-4"><summary><span class="cislo">04</span><span>Jak se změní potenciál bez přesunu pole?</span></summary><div class="reseni"><p>V husté části vložení přidá dvě jednotky a smazání dvě ubere. V řídké části vložení jednu ubere a smazání jednu přidá. Obě větve se ve středu shodují. Maximum přírůstku je tedy dvě, ačkoli skutečná cena změny je vždy kladná.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=20">J. Fink · L01 · s. 20 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-5"><summary><span class="cislo">05</span><span>Platí konstantní čas i pro vložení doprostřed?</span></summary><div class="reseni"><p>Analýza platí pro konec pole. Uprostřed by při zachování souvislosti a pořadí bylo třeba posunout všechny následující prvky. I bez realokace tak může jedno vložení stát lineární čas.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=17">J. Fink · L01 · s. 17 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-6"><summary><span class="cislo">06</span><span>Co přesně selže při α = 1/2?</span></summary><div class="reseni"><p>Strom lze postavit z mediánů. U liché velikosti musejí mít oba synové shodnou velikost a u sudé se mohou lišit jen o jedna. Po přestavbě chybí lineární rezerva. Například ze dvou stejně velkých podstromů stačí dvě vložení na stejnou stranu k porušení podmínky v kořeni.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=23">J. Fink · L01 · s. 23 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-7"><summary><span class="cislo">07</span><span>Co se stane pro α = 1 nebo pro α závislé na n?</span></summary><div class="reseni"><p>Při jedničce splňuje podmínku i cesta. Pro proměnné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> je nutné ponechat ve výšce faktor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo></mrow></math> a v ceně přestavby závislost na <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Pro jednotnou logaritmickou mez potřebujeme odstup od obou krajů.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=23">J. Fink · L01 · s. 23 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-8"><summary><span class="cislo">08</span><span>Proč stačí přestavět nejvyšší porušený vrchol?</span></summary><div class="reseni"><p>Všechny změněné velikosti leží na jediné cestě. Nejvyšší porušení obsahuje všechna nižší. Mediánová konstrukce opraví celý podstrom a počet jeho vrcholů se oproti stavu těsně před přestavbou nezmění. Podmínka u předků proto zůstane splněna.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=25">J. Fink · L01 · s. 25 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-9"><summary><span class="cislo">09</span><span>Proč potenciál jednoho vrcholu může vzrůst o dvě, když se změnil jen jeden prvek?</span></summary><div class="reseni"><p>Rozdíl velikostí se změní nejvýše o jedna. Definice však při rozdílu jedna přiřazuje nulu a při rozdílu dvě již dvě jednotky. Právě přechod přes tuto hranici dává maximální přírůstek dvě.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=27">J. Fink · L01 · s. 27 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-10"><summary><span class="cislo">10</span><span>Stačí k úhradě přestavby libovolný pokles řádu s?</span></summary><div class="reseni"><p>Je-li skutečný čas nejvýše <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mi>s</mi></mrow></math> a pokles alespoň <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>s</mi></mrow></math>, násobíme potenciál konstantou alespoň <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003B1;</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math>. Tím pokles skutečně zaplatí celou práci. Zvětšení potenciálu na běžné cestě zůstane pro pevné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> logaritmické.</p><a class="doklad" href="pdf/L01-intro-handout.pdf#page=26">J. Fink · L01 · s. 26 ↗</a></div></details>
 
 <h2 id="prameny-a-souvisejici-vyklad">Prameny a související výklad</h2>
 <ul class="prameny"><li><a href="pdf/L01-intro-handout.pdf#page=17">Jirka Fink · L01 · handout, s. 17–27</a></li><li><a href="01-04.html">1.4 Dynamické pole</a></li><li><a href="01-05.html">1.5 Vyhledávací a váhově vyvážené stromy</a></li><li><a href="01-06.html">1.6 Přebudování při INSERT a DELETE</a></li></ul>

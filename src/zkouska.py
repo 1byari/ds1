@@ -49,12 +49,37 @@ def render(txt):
  return out
 questions=(S/'otazky.txt').read_text().splitlines();assert len(questions)==12
 index=['# 10 Zkouškové otázky','<span class="meta">NTIN066 · Zimní semestr 2026/27 · <a href="pdf/exam.pdf">Původní zadání všech 12 otázek (PDF)</a></span>','Otázky jsou seřazeny podle zkušebních listů Jiřího Finka. Každá odpověď obsahuje celé zadání a odkazy na podklady. Číslo stránky označuje fyzickou stránku PDF. U poslední otázky vychází výklad z poznámek Martina Mareše.']
+def supplement(i):
+ path=S/'doplnky'/f'{i}.txt'
+ body,*items=path.read_text().strip().split('\n?')
+ answers=[]
+ for j,item in enumerate(items,1):
+  ref,question,answer=item.split('|',2)
+  n,page=ref.split(':')
+  if n=='M':
+   href='https://mj.ucw.cz/vyuka/dsnotes/ds.pdf'
+   label='M. Mareš'
+  else:
+   href='pdf/'+next((D/'pdf').glob('L'+n+'-*handout.pdf')).name
+   label='J. Fink · L'+n
+  answers.append(f'<details class="ustni" id="dotaz-{j}"><summary><span class="cislo">{j:02}</span><span>{line(question)}</span></summary><div class="reseni"><p>{line(answer)}</p><a class="doklad" href="{href}#page={page}">{label} · s. {page} ↗</a></div></details>')
+ assert len(answers)>=10
+ return body,answers
+
 for i,q in enumerate(questions,1):
+ body,answers=supplement(i)
  key=f'10-{i:02}';title,refs,back,txt=(S/f'{i}.txt').read_text().split('\n',3)
  ttl=f'10.{i} {title}';nav.append({ttl:key+'.md'})
- index.append(f'<div class="chap examrow"><b>{i:02}</b><div><a href="{key}.html">{E(title)}</a><small>{E(q)}</small></div></div>')
+ index.append(f'<div class="chap examrow"><b>{i:02}</b><div><a href="{key}.html">{E(title)}</a><small>{E(q)}</small><a class="naotazky" href="{key}.html#doplnujici">{len(answers)} doplňujících otázek →</a></div></div>')
  md=['# '+ttl,f'<span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page={i}">Zkušební list {i} z 12 ↗</a></span>',box('zadani','Zadání',f'<p>{E(q)}</p>')]
+ md.append(f'<a class="cvicit" href="#doplnujici">Procvičit ústní zkoušku · {len(answers)} otázek ↓</a>')
+ marker={5:'Důsledek a interpretace',9:'Analýza pro plně náhodnou funkci',10:'Mazání a složitost',12:'Pokrok a složitost'}.get(i,'Shrnutí')
+ start='# '+marker
+ assert start in txt
+ txt=txt.replace(start,body+'\n'+start,1)
  md+=render(txt.replace('%hash',(S/'hash.txt').read_text()))
+ md+=['## Doplňující otázky a odpovědi {#doplnujici}', '<div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>']
+ md+=answers
  md+=['## Prameny a související výklad']
  links=[]
  for rf in refs.split():

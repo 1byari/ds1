@@ -24,3 +24,9 @@ touch docs/.nojekyll
 ```
 
 GitHub Pages publikuje složku `docs` z větve `main`.
+
+## Ústní zkouška
+
+[Přehled otázek](https://1byari.github.io/ds1/10-00.html) odkazuje na 123 doplňujících otázek k procvičení. Jsou sestavené podle uvedených podkladů. Nejde o oficiální seznam doplňujících dotazů vyučujícího.
+
+Rozšíření jednotlivých odpovědí jsou v `src/odpovedi/doplnky`. Po výkladu následují řádky ve formátu `?přednáška:strana|otázka|odpověď`. Písmeno M označuje poznámky Martina Mareše. Po změně zdrojových textů spusťte výše uvedený postup sestavení.

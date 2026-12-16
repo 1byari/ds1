@@ -1,0 +1,22 @@
+# Výpočet na slově banana krok za krokem
+Tabulka rozlišuje dva významy indexu. Řádek $j$ udává přes $X[j]$ začátek sufixu v pořadí $j$. Hodnota $R[j]$ ve stejném řádku se naopak týká pozice $j$ v původním slově.
+|$j$|$X[j]$|$R[j]$|$L[j]$|Sufix na pozici $X[j]$
+|0|6|4|0|$\varepsilon$
+|1|5|3|1|a
+|2|3|6|3|ana
+|3|1|2|0|anana
+|4|0|5|0|banana
+|5|4|1|2|na
+|6|2|0|—|nana
+Při $i=1$ má anana pořadí 3 a jejím následníkem je banana. Dostaneme nulu. Pro $i=2$ je nana poslední. Při $i=3$ porovnáváme ana s anana a získáme tři znaky. Při $i=4$ začneme rovnou dvěma shodnými znaky **na** a při $i=5$ jedním znakem **a**. Délky v pořadí pozic textu jsou tedy $0,0,0,3,2,1$ a zapisují se na indexy $R[i]$.
+**LCP libovolné dvojice.** Pro pořadí $r<s$ je společná délka přesně $\min_{r\le j<s}L[j]$. Označme minimum $t$. Sousední sufixy v úseku se shodují v prvních $t$ znacích, a tedy i oba krajní. Pokud by oba krajní sdílely delší prefix, sdílely by jej z lexikografické souvislosti také všechny sufixy mezi nimi. To odporuje existenci sousední dvojice s hodnotou $t$.
+?05:03|Proč se uvádí i prázdný sufix?|Končí na něm posloupnost všech počátečních pozic $0$ až $n$. Je lexikograficky nejmenší, proto $X[0]=n$ a $R[n]=0$. Koncový symbol dovoluje rozlišit i situaci, kdy je jeden neprázdný sufix prefixem jiného.
+?05:07|Jak získat X z R a naopak bez třídění?|Pro každé $i$ zapíšeme $X[R[i]]=i$, případně pro každé $j$ zapíšeme $R[X[j]]=j$. Každá cílová pozice se použije právě jednou, protože výsledná pole jsou permutace. Čas je $\Theta(n)$.
+?05:19|Proč nemůžeme v mezikroku každému prefixu přiřadit jinou hodnost?|Dvě shodné první poloviny musejí při porovnání ponechat rozhodnutí na druhé polovině. Umělé rozlišení podle pozice by rozhodlo předčasně. Dočasné pole hodností proto může obsahovat opakování, i když konečné R je permutace.
+?05:20|Jak zabránit čtení za koncem při zdvojování?|V matematickém popisu se slovo doplňuje nejmenším symbolem. V implementaci před čtením $R[i+k]$ otestujeme mez pole. Za hranicí vrátíme hodnost nulového doplnění. Dodatečný dlouhý řetězec nemusíme fyzicky ukládat.
+?05:19|Co by se změnilo s porovnávacím tříděním v každém kole?|Porovnání dvojice čísel je konstantní, ale každé z $O(\log n)$ kol by stálo $O(n\log n)$, tedy celkem $O(n\log^2 n)$. Lineární třídění dvojic využívá omezený rozsah hodností a stabilitu druhého průchodu, aby při rovnosti první složky zůstalo pořadí podle druhé.
+?05:15|Musí po odebrání prvního znaku zůstat sufixy sousední?|Nemusí. Mezi zkrácené sufixy se mohou dostat jiné sufixy. Všechny ale sdílejí prefix délky alespoň $H_i-1$, protože obě krajní slova ho mají. Kasai potřebuje tuto dolní mez, nikoli zachování sousedství.
+?05:17|Proč vnitřní while nevede na kvadratický čas?|Neúspěšný test ukončí daný průchod. Každý úspěšný test zvýší jednu přenášenou proměnnou. Ta za celou dobu klesne nejvýše o $n$ a její konečná hodnota nepřekročí $n$. Počet úspěšných testů je nejvýše $2n$, přestože jeden průchod může být dlouhý.
+?05:13|Jak obnovit komprimovaný strom z X a L?|Udržujeme cestu ke zpracovanému listu. Před přidáním dalšího sufixu vystoupíme do znakové hloubky $L[j]$. Leží-li uvnitř hrany, rozdělíme ji a založíme větvení. Připojíme zbytek sufixu na $X[j+1]$. Každou vytvořenou hranu opustíme nejvýše jednou, popisky ukládáme jako intervaly textu. Čas je lineární.
+?05:22|Kolik různých podřetězců pevné délky k obsahuje slovo?|Pro $1\le k\le n$ projdeme sufixy v pořadí X. Přičteme jedna právě tehdy, když $n-X[j]\ge k$ a zároveň platí buď $j=0$, nebo $L[j-1]<k$. Každý blok sufixů se stejným prefixem délky $k$ tak přispěje právě jednou. Pro banana a $k=2$ jsou výsledky an, ba a na.
+?05:06|Jak najít nejdelší společný podřetězec dvou slov?|Spojíme slova dvěma odlišnými oddělovači mimo abecedu. V sufixovém stromu hledáme nejhlubší vrchol s listy z obou slov. V poli stačí největší LCP sousedních sufixů různého původu. V každém intervalu se společným prefixem obsahujícím oba původy totiž existuje přechod mezi nimi.

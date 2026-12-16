@@ -2656,10 +2656,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dvourozmerny-dotaz-jako-presny-rozklad-mnoziny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dvourozměrný dotaz jako přesný rozklad množiny
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shrnuti" class="md-nav__link">
     <span class="md-ellipsis">
       
         Shrnutí
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2814,10 +2836,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dvourozmerny-dotaz-jako-presny-rozklad-mnoziny" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dvourozměrný dotaz jako přesný rozklad množiny
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shrnuti" class="md-nav__link">
     <span class="md-ellipsis">
       
         Shrnutí
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2856,6 +2900,7 @@
 <p><span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page=11">Zkušební list 11 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Definujte vícerozměrné intervalové stromy. Popište způsoby vyhodnocování intervalových dotazů. Popište vkládání a mazání a analyzujte složitost těchto operací.</p></div></div>
 
+<p><a class="cvicit" href="#doplnujici">Procvičit ústní zkoušku · 10 otázek ↓</a></p>
 <h2 id="zadani-a-jednorozmerny-pripad">Zadání a jednorozměrný případ</h2>
 <p>Máme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> bodů množiny <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x02282;</mo><msup><mi mathvariant="double-struck">R</mi><mi>d</mi></msup></mrow></math>, pevnou dimenzi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> a uzavřený osově rovnoběžný obdélník <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Q</mi><mo>&#x0003D;</mo><msubsup><mo>&#x0220F;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></msubsup><mo stretchy="false">[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">]</mo></mrow></math>. Operace QUERY vypíše všech <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> bodů z <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x02229;</mo><mi>Q</mi></mrow></math>, COUNT vrátí pouze jejich počet. Podle přednášky se žádné dva body neshodují v žádné souřadnici.</p>
 
@@ -2931,11 +2976,45 @@ LEFT(u,i):
 
 <p>Jde o amortizovanou mez pro pevné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>. Jedna změna může vyvolat přebudování celého stromu.</p>
 
+<h2 id="dvourozmerny-dotaz-jako-presny-rozklad-mnoziny">Dvourozměrný dotaz jako přesný rozklad množiny</h2>
+<p>Pro dotaz <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">]</mo><mo>&#x000D7;</mo><mo stretchy="false">[</mo><msub><mi>a</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">]</mo></mrow></math> nechť <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi></mrow></math> obsahuje kořeny maximálních převzatých podstromů první dimenze a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math> samostatně kontrolované body hraničních cest, jejichž první souřadnice vyhovuje. Při výběru každého celého podstromu se v něm již v první dimenzi nesestupuje. Proto jsou množiny <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>v</mi></msub></mrow></math> pro <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>v</mi><mo>&#x02208;</mo><mi>V</mi></mrow></math> po dvou disjunktní a žádná neobsahuje bod z <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math>.</p>
+
+<p>Pro druhou souřadnici definujme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>R</mi><mi>v</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> jako počet bodů v <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>S</mi><mi>v</mi></msub></mrow></math> s hodnotou nejvýše <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>R</mi><mi>v</mi><mo>&#x02212;</mo></msubsup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></math> jako počet bodů s hodnotou ostře menší než <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>. Potom</p>
+
+<div class="rovnice"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">T</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>v</mi><mo>&#x02208;</mo><mi>V</mi></mrow></munder><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>v</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msubsup><mi>R</mi><mi>v</mi><mo>&#x02212;</mo></msubsup><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><munder><mo>&#x02211;</mo><mrow><mi>p</mi><mo>&#x02208;</mo><mi>C</mi></mrow></munder><msub><mrow><mn mathvariant="bold">1</mn></mrow><mrow><mo stretchy="false">[</mo><msub><mi>a</mi><mn>2</mn></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mn>2</mn></msub><mo stretchy="false">]</mo></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>Každou hodnost získáme jedním sestupem v příslušném druhém stromu. Při přechodu doprava přičteme velikost levého podstromu a samotný vrchol. Rozlišení ostré a neostré nerovnosti zajistí zahrnutí obou hranic. V první dimenzi je <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math> převzatých podstromů a každý vyžaduje dvě logaritmická hledání. Celkem tedy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>log</mi><mn>2</mn></msup><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
+
+<p><strong>Srovnání s k-d stromem.</strong> V k-d stromu se souřadnice dělení střídají cyklicky po úrovních jediného stromu. Pokud dělicí nadrovina protne dotaz, může být nutné pokračovat v obou synech. Intervalový strom využívá více paměti, aby po úplném pokrytí v jedné souřadnici mohl přejít rovnou do další dimenze.</p>
+
 <h2 id="shrnuti">Shrnutí</h2>
 <div class="prehled"><table><thead><tr><th>Veličina pro pevné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math></th><th>Mez</th></tr></thead><tbody><tr><td>Paměť a BUILD</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><msup><mi>log</mi><mrow><mi>d</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>COUNT</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>log</mi><mi>d</mi></msup><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>QUERY s výstupem velikosti <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>log</mi><mi>d</mi></msup><mi>n</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>INSERT a DELETE</td><td>amortizovaně <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>log</mi><mi>d</mi></msup><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr></tbody></table></div>
 
+<h2 id="doplnujici">Doplňující otázky a odpovědi</h2>
+<div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>
+
+<details class="ustni" id="dotaz-1"><summary><span class="cislo">01</span><span>Proč obsahuje přidružený strom i bod vlastního vrcholu?</span></summary><div class="reseni"><p>Přednáška ukládá bod do každého vrcholu. Množina podstromu tedy zahrnuje i jeho kořen. Pokud při převzetí celého podstromu předáme další dimenzi jen body synů, ztratíme právě kořenový bod.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=07">J. Fink · L09 · s. 07 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-2"><summary><span class="cislo">02</span><span>Proč vybíráme jen nejvýše položené pokryté podstromy?</span></summary><div class="reseni"><p>Každý potomek již pokrytého vrcholu představuje podmnožinu převzatých bodů. Jeho další samostatné předání by způsobilo opakované výpisy i dvojí započítání. Maximální převzaté podstromy se naopak navzájem nepřekrývají.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=12">J. Fink · L09 · s. 12 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-3"><summary><span class="cislo">03</span><span>Jak vypadají hraniční cesty při prázdném výsledku?</span></summary><div class="reseni"><p>Jestliže žádný bod nesplní první interval, sestup skončí v NIL bez rozvětvení. Jestliže první souřadnice některé body připustí a další je vyloučí, vzniká práce v přidružených stromech i pro <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>. Proto v ceně QUERY zůstává vyhledávací člen.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=23">J. Fink · L09 · s. 23 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-4"><summary><span class="cislo">04</span><span>Kolik různých struktur obsahuje jediný bod ve třech dimenzích?</span></summary><div class="reseni"><p>V prvním stromu je jedenkrát. Odpovídá nejvýše logaritmickému počtu předků, a tedy druhých stromů. V každém z nich opět přísluší nejvýše logaritmickému počtu třetích stromů. Celkem má <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>log</mi><mn>2</mn></msup><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math> kopií.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=14">J. Fink · L09 · s. 14 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-5"><summary><span class="cislo">05</span><span>Je výška každého přidruženého stromu Θ(log n)?</span></summary><div class="reseni"><p>Ne. Jeho velikost může být jen jedna. Pro strom nad <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> body platí výška <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math>, kterou shora odhadujeme pomocí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>. Z horní meze nelze odvodit, že každý takový strom je velký.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=15">J. Fink · L09 · s. 15 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-6"><summary><span class="cislo">06</span><span>Proč třídíme předem podle poslední souřadnice?</span></summary><div class="reseni"><p>Stabilní rozdělení podle jiného mediánu zachová poslední pořadí uvnitř obou částí. V poslední dimenzi tak stačí vybrat prostřední index a předat krajní indexy polovin. Opakované třídění v mnoha posledních stromech by mohlo přidat další logaritmický faktor.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=17">J. Fink · L09 · s. 17 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-7"><summary><span class="cislo">07</span><span>Potřebuje jediný list vlastní strukturu pro každou další dimenzi?</span></summary><div class="reseni"><p>Ne. U jednoho bodu lze zbylé souřadnice ověřit přímo v čase <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Při pevném <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> jde o konstantu. Pokud takto listy zjednodušíme, musí COVER rozpoznat list před použitím odkazu na další strom.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=17">J. Fink · L09 · s. 17 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-8"><summary><span class="cislo">08</span><span>Proč obvyklá konstantně drahá rotace BVS může být tady drahá?</span></summary><div class="reseni"><p>Při rotaci se změní množiny bodů některých podstromů. Přidružené struktury indexují právě tyto množiny, a tak samotná výměna ukazatelů neobnoví jejich obsah. BB[α]-stromy dovolí započítat cenu úplné obnovy proti změnám od minulé přestavby.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=26">J. Fink · L09 · s. 26 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-9"><summary><span class="cislo">09</span><span>Proč se při sčítání ceny změn neobjeví ještě další mocnina logaritmu?</span></summary><div class="reseni"><p>Pro dimenzi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> násobíme počet stromů, délku cesty a cenu připadající na jeden vrchol. Exponenty jsou <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x02212;</mo><mi>i</mi></mrow></math>. Součet je přesně <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>. Poté sečteme jen <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math> členů, což je při pevné dimenzi konstantní faktor.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=26">J. Fink · L09 · s. 26 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-10"><summary><span class="cislo">10</span><span>Kde používáme předpoklad různých souřadnic?</span></summary><div class="reseni"><p>Rozdělení na body ostře menší a ostře větší než medián ponechá stranou právě jediný bod. Při shodách by mohlo zmizet více bodů. Bylo by nutné zavést jednoznačné pořadí shod a upravit krajní klíče dotazu tak, aby zahrnovaly všechny rovné hodnoty.</p><a class="doklad" href="pdf/L09-geometry-handout.pdf#page=03">J. Fink · L09 · s. 03 ↗</a></div></details>
+
 <h2 id="prameny-a-souvisejici-vyklad">Prameny a související výklad</h2>
-<ul class="prameny"><li><a href="pdf/L09-geometry-handout.pdf#page=2">Jirka Fink · L09 · handout, s. 2–27</a></li><li><a href="pdf/L01-intro-handout.pdf#page=22">Jirka Fink · L01 · handout, s. 22–27</a></li><li><a href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=82">Martin Mareš · Lecture notes on data structures, s. 82–89</a></li><li><a href="09-01.html">9.1 Intervalový dotaz v jedné dimenzi</a></li><li><a href="09-02.html">9.2 Intervalové stromy ve dvou dimenzích</a></li><li><a href="09-03.html">9.3 Obecná dimenze a operace BUILD</a></li><li><a href="09-04.html">9.4 Operace QUERY a COUNT</a></li><li><a href="09-05.html">9.5 Dynamizace pomocí BB[α]-stromů</a></li><li><a href="01-06.html">1.6 Přebudování při INSERT a DELETE</a></li></ul>
+<ul class="prameny"><li><a href="pdf/L09-geometry-handout.pdf#page=2">Jirka Fink · L09 · handout, s. 2–29</a></li><li><a href="pdf/L01-intro-handout.pdf#page=22">Jirka Fink · L01 · handout, s. 22–27</a></li><li><a href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=82">Martin Mareš · Lecture notes on data structures, s. 82–89</a></li><li><a href="09-01.html">9.1 Intervalový dotaz v jedné dimenzi</a></li><li><a href="09-02.html">9.2 Intervalové stromy ve dvou dimenzích</a></li><li><a href="09-03.html">9.3 Obecná dimenze a operace BUILD</a></li><li><a href="09-04.html">9.4 Operace QUERY a COUNT</a></li><li><a href="09-05.html">9.5 Dynamizace pomocí BB[α]-stromů</a></li><li><a href="01-06.html">1.6 Přebudování při INSERT a DELETE</a></li></ul>
 
 <div class="ref">Studijní zpracování podle uvedených pramenů. <a href="index.html#zdroje">Zdroje a licence</a> · <a href="10-00.html">Přehled otázek</a></div>
 

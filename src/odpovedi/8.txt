@@ -1,5 +1,5 @@
 Tabulkové a kukačkové hešování, separované řetězce
-06:2-8 07:2-11 08:2-5 M:63-65 M:74-75
+06:2-8 07:2-11 08:2-10 M:63-65 M:74-75
 06-01 07-01 07-02 08-01
 %hash
 # Tabulkové hešování

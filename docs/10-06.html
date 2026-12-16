@@ -2494,10 +2494,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#vypocet-na-slove-banana-krok-za-krokem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Výpočet na slově banana krok za krokem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shrnuti" class="md-nav__link">
     <span class="md-ellipsis">
       
         Shrnutí
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2770,10 +2792,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#vypocet-na-slove-banana-krok-za-krokem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Výpočet na slově banana krok za krokem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#shrnuti" class="md-nav__link">
     <span class="md-ellipsis">
       
         Shrnutí
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2812,6 +2856,7 @@
 <p><span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page=6">Zkušební list 6 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Definujte sufixové a LCP pole. Popište jejich konstrukci a analyzujte složitost. Ukažte příklad použití sufixového pole.</p></div></div>
 
+<p><a class="cvicit" href="#doplnujici">Procvičit ústní zkoušku · 10 otázek ↓</a></p>
 <h2 id="definice-a-indexovani">Definice a indexování</h2>
 <p>Nechť <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> je slovo délky <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> nad uspořádanou abecedou. Indexujeme od nuly. Sufix <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo stretchy="false">[</mo><mi>i</mi><mi>:</mi><mo stretchy="false">]</mo></mrow></math> začíná na pozici <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math>, pro <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mi>n</mi></mrow></math> je prázdný. Při konstrukci jej reprezentuje koncový symbol menší než všechny znaky abecedy. Celkem řadíme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math> sufixů.</p>
 
@@ -2877,8 +2922,40 @@ pro i = 0, …, n−1:
 
 <p><strong>Nejdelší opakovaný podřetězec.</strong> Stačí najít maximum v <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math>. Každý společný prefix dvou sufixů sdílejí i všechny sufixy mezi nimi, proto jej zachytí některá sousední dvojice. Naopak každé kladné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math> dokládá dva výskyty. V příkladu je maximem 3 a výsledkem ana. Průchod stojí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>.</p>
 
+<h2 id="vypocet-na-slove-banana-krok-za-krokem">Výpočet na slově banana krok za krokem</h2>
+<p>Tabulka rozlišuje dva významy indexu. Řádek <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> udává přes <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math> začátek sufixu v pořadí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math>. Hodnota <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math> ve stejném řádku se naopak týká pozice <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> v původním slově.</p>
+
+<div class="prehled"><table><thead><tr><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></th><th>Sufix na pozici <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math></th></tr></thead><tbody><tr><td>0</td><td>6</td><td>4</td><td>0</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B5;</mi></mrow></math></td></tr><tr><td>1</td><td>5</td><td>3</td><td>1</td><td>a</td></tr><tr><td>2</td><td>3</td><td>6</td><td>3</td><td>ana</td></tr><tr><td>3</td><td>1</td><td>2</td><td>0</td><td>anana</td></tr><tr><td>4</td><td>0</td><td>5</td><td>0</td><td>banana</td></tr><tr><td>5</td><td>4</td><td>1</td><td>2</td><td>na</td></tr><tr><td>6</td><td>2</td><td>0</td><td>—</td><td>nana</td></tr></tbody></table></div>
+
+<p>Při <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math> má anana pořadí 3 a jejím následníkem je banana. Dostaneme nulu. Pro <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> je nana poslední. Při <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>3</mn></mrow></math> porovnáváme ana s anana a získáme tři znaky. Při <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math> začneme rovnou dvěma shodnými znaky <strong>na</strong> a při <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>5</mn></mrow></math> jedním znakem <strong>a</strong>. Délky v pořadí pozic textu jsou tedy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>3</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn></mrow></math> a zapisují se na indexy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo></mrow></math>.</p>
+
+<p><strong>LCP libovolné dvojice.</strong> Pro pořadí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003C;</mo><mi>s</mi></mrow></math> je společná délka přesně <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>min</mo><mrow><mi>r</mi><mo>&#x02264;</mo><mi>j</mi><mo>&#x0003C;</mo><mi>s</mi></mrow></msub><mi>L</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math>. Označme minimum <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>. Sousední sufixy v úseku se shodují v prvních <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math> znacích, a tedy i oba krajní. Pokud by oba krajní sdílely delší prefix, sdílely by jej z lexikografické souvislosti také všechny sufixy mezi nimi. To odporuje existenci sousední dvojice s hodnotou <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>.</p>
+
 <h2 id="shrnuti">Shrnutí</h2>
 <div class="prehled"><table><thead><tr><th>Úloha</th><th>Čas</th></tr></thead><tbody><tr><td>Zdvojování a stabilní třídění dvojic</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>Inverze permutace X</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>LCP ze známých X a R</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>Počet výskytů neprázdného vzoru</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mo>&#x0007C;</mo><mi>&#x003B2;</mi><mo>&#x0007C;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr></tbody></table></div>
+
+<h2 id="doplnujici">Doplňující otázky a odpovědi</h2>
+<div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>
+
+<details class="ustni" id="dotaz-1"><summary><span class="cislo">01</span><span>Proč se uvádí i prázdný sufix?</span></summary><div class="reseni"><p>Končí na něm posloupnost všech počátečních pozic <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn></mrow></math> až <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>. Je lexikograficky nejmenší, proto <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mn>0</mn><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>n</mi></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>. Koncový symbol dovoluje rozlišit i situaci, kdy je jeden neprázdný sufix prefixem jiného.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=03">J. Fink · L05 · s. 03 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-2"><summary><span class="cislo">02</span><span>Jak získat X z R a naopak bez třídění?</span></summary><div class="reseni"><p>Pro každé <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> zapíšeme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>i</mi></mrow></math>, případně pro každé <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> zapíšeme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>j</mi></mrow></math>. Každá cílová pozice se použije právě jednou, protože výsledná pole jsou permutace. Čas je <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=07">J. Fink · L05 · s. 07 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-3"><summary><span class="cislo">03</span><span>Proč nemůžeme v mezikroku každému prefixu přiřadit jinou hodnost?</span></summary><div class="reseni"><p>Dvě shodné první poloviny musejí při porovnání ponechat rozhodnutí na druhé polovině. Umělé rozlišení podle pozice by rozhodlo předčasně. Dočasné pole hodností proto může obsahovat opakování, i když konečné R je permutace.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=19">J. Fink · L05 · s. 19 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-4"><summary><span class="cislo">04</span><span>Jak zabránit čtení za koncem při zdvojování?</span></summary><div class="reseni"><p>V matematickém popisu se slovo doplňuje nejmenším symbolem. V implementaci před čtením <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>i</mi><mo>&#x0002B;</mo><mi>k</mi><mo stretchy="false">]</mo></mrow></math> otestujeme mez pole. Za hranicí vrátíme hodnost nulového doplnění. Dodatečný dlouhý řetězec nemusíme fyzicky ukládat.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=20">J. Fink · L05 · s. 20 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-5"><summary><span class="cislo">05</span><span>Co by se změnilo s porovnávacím tříděním v každém kole?</span></summary><div class="reseni"><p>Porovnání dvojice čísel je konstantní, ale každé z <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math> kol by stálo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mi>log</mi><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>, tedy celkem <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><msup><mi>log</mi><mn>2</mn></msup><mi>n</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Lineární třídění dvojic využívá omezený rozsah hodností a stabilitu druhého průchodu, aby při rovnosti první složky zůstalo pořadí podle druhé.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=19">J. Fink · L05 · s. 19 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-6"><summary><span class="cislo">06</span><span>Musí po odebrání prvního znaku zůstat sufixy sousední?</span></summary><div class="reseni"><p>Nemusí. Mezi zkrácené sufixy se mohou dostat jiné sufixy. Všechny ale sdílejí prefix délky alespoň <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>H</mi><mi>i</mi></msub><mo>&#x02212;</mo><mn>1</mn></mrow></math>, protože obě krajní slova ho mají. Kasai potřebuje tuto dolní mez, nikoli zachování sousedství.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=15">J. Fink · L05 · s. 15 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-7"><summary><span class="cislo">07</span><span>Proč vnitřní while nevede na kvadratický čas?</span></summary><div class="reseni"><p>Neúspěšný test ukončí daný průchod. Každý úspěšný test zvýší jednu přenášenou proměnnou. Ta za celou dobu klesne nejvýše o <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> a její konečná hodnota nepřekročí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>. Počet úspěšných testů je nejvýše <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>n</mi></mrow></math>, přestože jeden průchod může být dlouhý.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=17">J. Fink · L05 · s. 17 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-8"><summary><span class="cislo">08</span><span>Jak obnovit komprimovaný strom z X a L?</span></summary><div class="reseni"><p>Udržujeme cestu ke zpracovanému listu. Před přidáním dalšího sufixu vystoupíme do znakové hloubky <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo></mrow></math>. Leží-li uvnitř hrany, rozdělíme ji a založíme větvení. Připojíme zbytek sufixu na <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math>. Každou vytvořenou hranu opustíme nejvýše jednou, popisky ukládáme jako intervaly textu. Čas je lineární.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=13">J. Fink · L05 · s. 13 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-9"><summary><span class="cislo">09</span><span>Kolik různých podřetězců pevné délky k obsahuje slovo?</span></summary><div class="reseni"><p>Pro <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02264;</mo><mi>k</mi><mo>&#x02264;</mo><mi>n</mi></mrow></math> projdeme sufixy v pořadí X. Přičteme jedna právě tehdy, když <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x02212;</mo><mi>X</mi><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>&#x02265;</mo><mi>k</mi></mrow></math> a zároveň platí buď <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math>, nebo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>j</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">]</mo><mo>&#x0003C;</mo><mi>k</mi></mrow></math>. Každý blok sufixů se stejným prefixem délky <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math> tak přispěje právě jednou. Pro banana a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>2</mn></mrow></math> jsou výsledky an, ba a na.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=22">J. Fink · L05 · s. 22 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-10"><summary><span class="cislo">10</span><span>Jak najít nejdelší společný podřetězec dvou slov?</span></summary><div class="reseni"><p>Spojíme slova dvěma odlišnými oddělovači mimo abecedu. V sufixovém stromu hledáme nejhlubší vrchol s listy z obou slov. V poli stačí největší LCP sousedních sufixů různého původu. V každém intervalu se společným prefixem obsahujícím oba původy totiž existuje přechod mezi nimi.</p><a class="doklad" href="pdf/L05-suffix-handout.pdf#page=06">J. Fink · L05 · s. 06 ↗</a></div></details>
 
 <h2 id="prameny-a-souvisejici-vyklad">Prameny a související výklad</h2>
 <ul class="prameny"><li><a href="pdf/L05-suffix-handout.pdf#page=2">Jirka Fink · L05 · handout, s. 2–22</a></li><li><a href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=90">Martin Mareš · Lecture notes on data structures, s. 90–95</a></li><li><a href="05-01.html">5.1 Vyhledávání v textu a sufixový strom</a></li><li><a href="05-02.html">5.2 Sufixové pole, rank a LCP</a></li><li><a href="05-03.html">5.3 Převod mezi stromem a polem</a></li><li><a href="05-04.html">5.4 Kasaiův algoritmus</a></li><li><a href="05-05.html">5.5 Zdvojování a použití sufixového pole</a></li></ul>

@@ -1,5 +1,5 @@
 Splay stromy
-02:2-19
+02:2-19 M:25-28
 02-01 02-02 02-03 02-04 02-05
 # Definice a přístup k prvku
 !def|Splay strom|Binární vyhledávací strom, který po přístupu přesune navštívený vrchol do kořene operací SPLAY. V každém vrcholu jsou klíče levého podstromu menší a klíče pravého podstromu větší. Výšku neomezujeme dodatečnou vyvažovací podmínkou.

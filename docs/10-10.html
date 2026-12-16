@@ -2628,10 +2628,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#presna-pravdepodobnost-a-kontrola-aproximace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přesná pravděpodobnost a kontrola aproximace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mazani-a-slozitost" class="md-nav__link">
     <span class="md-ellipsis">
       
         Mazání a složitost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2814,10 +2836,32 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#presna-pravdepodobnost-a-kontrola-aproximace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přesná pravděpodobnost a kontrola aproximace
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mazani-a-slozitost" class="md-nav__link">
     <span class="md-ellipsis">
       
         Mazání a složitost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2856,6 +2900,7 @@
 <p><span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page=10">Zkušební list 10 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Napište definici univerzálního a k-nezávislého hešovacího systému. Popište Bloomovy filtry a analyzujte je.</p></div></div>
 
+<p><a class="cvicit" href="#doplnujici">Procvičit ústní zkoušku · 10 otázek ↓</a></p>
 <h2 id="univerzalita-a-nezavislost">Univerzalita a nezávislost</h2>
 <p>Píšeme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math>. Z univerza <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math> ukládáme množinu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> velikosti <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>. Funkci <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mi>:</mi><mi>U</mi><mo>&#x02192;</mo><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo></mrow></math> volíme rovnoměrně ze systému <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="script">H</mi></mrow></math>, případně rovnoměrnou volbou jeho parametrů. Pravděpodobnost se vztahuje k této volbě. Vstupy jsou pevné a předem zvolené.</p>
 
@@ -2916,12 +2961,50 @@ FIND(y):
 
 <p>Přibližně polovina bitů má zůstat nulová. Pro pevné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0002C;</mo><mi>n</mi></mrow></math> vybereme lepší z kladných celočíselných sousedů <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mo>&#x0002A;</mo></msub></mrow></math>. Pro cílovou chybu přednáška volí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mi>&#x02308;</mi><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>&#x003B5;</mi><mo stretchy="false">&#x00029;</mo><mi>&#x02309;</mi></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003D;</mo><mi>&#x02308;</mi><mi>k</mi><mi>n</mi><mo>&#x0002F;</mo><mi>ln</mi><mn>2</mn><mi>&#x02309;</mi></mrow></math>.</p>
 
+<h2 id="presna-pravdepodobnost-a-kontrola-aproximace">Přesná pravděpodobnost a kontrola aproximace</h2>
+<p>Předpokládejme stejné nezávislé rovnoměrné volby jako při rozboru společného pole. Pro každou buňku <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> zaveďme indikátor <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>I</mi><mi>j</mi></msub></mrow></math>, že je po všech vloženích jedničková. Platí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Z</mi><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>j</mi></msub><msub><mi>I</mi><mi>j</mi></msub></mrow></math> a linearitou očekávání <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>Z</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>m</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo></mrow></math>. Žádnou nezávislost buněk jsme při výpočtu střední hodnoty nepoužili.</p>
+
+<p>Pro dvě dotazované pozice je přesná pravděpodobnost chyby <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo>&#x0002F;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></math>. Z definice rozptylu proto vyplývá</p>
+
+<div class="rovnice"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo>&#x0002F;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mn>0</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mfrac><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msup><mi>m</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>Tento rozklad ukazuje, který člen se při náhradě náhodného podílu jedniček jeho průměrem ztratí. Obecně je pro <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>1</mn></mrow></math> funkce <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>z</mi><mi>k</mi></msup></mrow></math> na nezáporných číslech konvexní. Jensenova nerovnost tedy dává <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>Z</mi><mo>&#x0002F;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mi>k</mi></msup><mo stretchy="false">]</mo><mo>&#x02265;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>p</mi><mn>0</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mi>k</mi></msup></mrow></math>. To se týká prvního aproximačního kroku, kde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mn>0</mn></msub></mrow></math> ještě ponecháváme přesné.</p>
+
+<p><strong>Cvičení o přetečení z L08, s. 20.</strong> Pro <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> různých vkládaných prvků bez mazání a při započtení každého z <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mi>n</mi></mrow></math> zásahů má pevný čítač rozdělení <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>k</mi><mi>n</mi><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Je-li jeho maximem <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi></mrow></math>, pak sjednocením přes všechna místa získáme</p>
+
+<div class="rovnice"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo movablelimits="true">Pr</mo><mo stretchy="false">[</mo><mtext>přetečení</mtext><mo stretchy="false">]</mo><mo>&#x02264;</mo><mi>m</mi><munderover><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mi>C</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mi>k</mi><mi>n</mi></mrow></munderover><mo minsize="2.047em" maxsize="2.047em">&#x00028;</mo><mfrac linethickness="0"><mrow><mi>k</mi><mi>n</mi></mrow><mrow><mi>j</mi></mrow></mfrac><mo minsize="2.047em" maxsize="2.047em">&#x00029;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mi>j</mi></msup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>k</mi><mi>n</mi><mo>&#x02212;</mo><mi>j</mi></mrow></msup><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>Je to horní mez pro tuto posloupnost vložení. Při opakovaném vkládání stejného klíče se znovu použijí tytéž hodnoty funkcí, takže předpoklad nezávislých zásahů je třeba přezkoumat.</p>
+
 <h2 id="mazani-a-slozitost">Mazání a složitost</h2>
 <p>Vynulováním sdíleného bitu bychom mohli způsobit falešně zápornou odpověď jinému prvku. Counting Bloom filtr používá malé čítače. Za každé vložení příslušné čítače zvýšíme, při odstranění odpovídajícího výskytu je snížíme. Dotaz vyžaduje kladnost všech čítačů. Mazat smíme skutečně vložený výskyt. Samotná kladná odpověď filtru jeho přítomnost nedokazuje. Čítače nesmějí přetéct.</p>
 
 <div class="prehled"><table><thead><tr><th>Varianta</th><th>Paměť bez popisu funkcí</th><th>Čas operace</th></tr></thead><tbody><tr><td>Jedna funkce</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> bitů</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>Samostatná pole po <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>n</mi></mrow></math> bitech</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>n</mi><mi>k</mi></mrow></math> bitů</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>Společné pole</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> bitů</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr><tr><td>Počítací varianta</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi></mrow></math> čítačů</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo stretchy="false">&#x00029;</mo></mrow></math></td></tr></tbody></table></div>
 
 <p>Předpokládáme konstantní cenu vyhodnocení každé funkce. Pro pevnou přípustnou chybu je počet funkcí konstantní a paměť bitové varianty lineární v počtu prvků.</p>
+
+<h2 id="doplnujici">Doplňující otázky a odpovědi</h2>
+<div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>
+
+<details class="ustni" id="dotaz-1"><summary><span class="cislo">01</span><span>Která odpověď je jistá a proč?</span></summary><div class="reseni"><p>Nulový bit dokládá, že žádné dosavadní vložení nenastavilo danou pozici. Dotazovaný klíč by ji při vložení nastavil. Všechny jedničky naopak mohou pocházet od různých jiných klíčů, tudíž potvrzují jen možnost členství.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=12">J. Fink · L08 · s. 12 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-2"><summary><span class="cislo">02</span><span>Je pravděpodobnost chyby totéž co podíl chybných kladných odpovědí?</span></summary><div class="reseni"><p>Není. Zde podmiňujeme tím, že klíč nebyl vložen. Podíl chyb mezi kladnými odpověďmi závisí také na tom, jak často přicházejí dotazy na přítomné klíče. Tuto četnost model filtru neurčuje.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=14">J. Fink · L08 · s. 14 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-3"><summary><span class="cislo">03</span><span>Kdy je <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></math> pouze hrubá mez?</span></summary><div class="reseni"><p>Sjednocovací odhad sčítá jednotlivé možnosti kolize, i když několik nastane současně. Při úplné náhodnosti a jedné funkci je přesná chyba <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>m</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math>. Pokud <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003E;</mo><mi>m</mi></mrow></math>, je navíc horní mez <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></math> větší než jedna a lze ji vždy omezit jedničkou.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=15">J. Fink · L08 · s. 15 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-4"><summary><span class="cislo">04</span><span>Proč nelze stejnou funkci jen zkopírovat do všech tabulek?</span></summary><div class="reseni"><p>Všechny tabulky by obsahovaly stejné pozice a chyba v první by nastala i ve všech ostatních. Pravděpodobnost průniku by zůstala rovna pravděpodobnosti jediné chyby. Součin vyžaduje patřičnou nezávislost pokusů.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=16">J. Fink · L08 · s. 16 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-5"><summary><span class="cislo">05</span><span>Proč příliš mnoho funkcí může chybu zvýšit?</span></summary><div class="reseni"><p>Více testů zpřísní přijetí, ale každé vložení současně nastaví více pozic. Při pevném <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0002C;</mo><mi>n</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math> roste obsazenost k jedné. V aproximaci jde <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>k</mi><mi>n</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math> k nule, takže falešně kladná pravděpodobnost směřuje k jedné.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=17">J. Fink · L08 · s. 17 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-6"><summary><span class="cislo">06</span><span>Proč samotná symetrie nepředstavuje důkaz optima?</span></summary><div class="reseni"><p>Symetrie kolem poloviny vysvětlí nulovou derivaci v tomto bodě. Neurčí však, zda jde o maximum, minimum nebo zda existují další extrémy. Znaménko derivace na obou stranách ve výpočtu výše dokazuje globální maximum příslušného součinu logaritmů.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=18">J. Fink · L08 · s. 18 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-7"><summary><span class="cislo">07</span><span>Kolik bitů na prvek vychází pro chybu jedno procento?</span></summary><div class="reseni"><p>Spojitá aproximace dává <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>ln</mi><mo stretchy="false">&#x00028;</mo><mn>100</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>ln</mi><mn>2</mn><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02248;</mo><mn>9</mn><mrow><mo>&#x0002C;</mo></mrow><mn>59</mn></mrow></math> bitu na prvek a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>k</mi><mo>&#x0002A;</mo></msub><mo>&#x02248;</mo><mn>6</mn><mrow><mo>&#x0002C;</mo></mrow><mn>64</mn></mrow></math>. Při přednáškové volbě sedmi funkcí a přesném nastavení poloviční očekávané obsazenosti podle exponenciální aproximace dostaneme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7</mn><mo>&#x0002F;</mo><mi>ln</mi><mn>2</mn><mo>&#x02248;</mo><mn>10</mn><mrow><mo>&#x0002C;</mo></mrow><mn>10</mn></mrow></math> bitu na prvek. Obě hodnoty je třeba odlišit od 14 bitů v oddělených tabulkách.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=19">J. Fink · L08 · s. 19 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-8"><summary><span class="cislo">08</span><span>Co když dvě funkce téhož klíče ukážou na stejnou pozici?</span></summary><div class="reseni"><p>V bitové verzi opakovaný zápis jedničky nic nezmění. V počítací verzi podle přednášky zvýšíme čítač za každý zásah. Při mazání musíme použít stejnou násobnost, aby se příspěvek klíče přesně odečetl.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=20">J. Fink · L08 · s. 20 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-9"><summary><span class="cislo">09</span><span>Proč nesmíme mazat jen na základě odpovědi možná ano?</span></summary><div class="reseni"><p>Kladná odpověď může být falešná. Odečet by v takovém případě snížil čítače patřící jiným prvkům. Pokud některý poklesne na nulu, můžeme později chybně odmítnout skutečně vložený prvek.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=20">J. Fink · L08 · s. 20 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-10"><summary><span class="cislo">10</span><span>Kolik paměti vyžadují čítače s maximem C?</span></summary><div class="reseni"><p>Každý čítač rozlišuje <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>C</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></math> stavů včetně nuly. Při pevném počtu bitů je tedy třeba <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mi>&#x02308;</mi><msub><mi>log</mi><mn>2</mn></msub><mo stretchy="false">&#x00028;</mo><mi>C</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>&#x02309;</mi></mrow></math> bitů bez popisu funkcí. Oproti bitovému poli platíme za možnost bezpečně odečítat sdílené příspěvky.</p><a class="doklad" href="pdf/L08-bloom-handout.pdf#page=20">J. Fink · L08 · s. 20 ↗</a></div></details>
 
 <h2 id="prameny-a-souvisejici-vyklad">Prameny a související výklad</h2>
 <ul class="prameny"><li><a href="pdf/L06-universal-handout.pdf#page=2">Jirka Fink · L06 · handout, s. 2–8</a></li><li><a href="pdf/L08-bloom-handout.pdf#page=12">Jirka Fink · L08 · handout, s. 12–20</a></li><li><a href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=78">Martin Mareš · Lecture notes on data structures, s. 78–81</a></li><li><a href="06-01.html">6.1 Univerzalita a nezávislost</a></li><li><a href="08-03.html">8.3 Princip Bloomova filtru</a></li><li><a href="08-04.html">8.4 Pravděpodobnost chyby a počet funkcí</a></li><li><a href="08-05.html">8.5 Counting Bloom filtry a srovnání</a></li></ul>

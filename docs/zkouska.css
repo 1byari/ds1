@@ -12,3 +12,17 @@
 .md-typeset .box .copy,.md-typeset p{overflow-wrap:anywhere}
 .md-typeset p math,.md-typeset td math{max-width:100%;vertical-align:baseline}
 @media print{.md-typeset .box,.md-typeset .prehled,.md-typeset .rovnice{break-inside:avoid}.md-typeset .alg pre>code{white-space:pre-wrap}}
+.md-typeset a.naotazky,.md-typeset .cvicit,.md-typeset .doklad{display:inline-block;font:500 14px/1.5 system-ui,sans-serif;margin:8px 0 0}
+.md-typeset .trenink{display:flex;align-items:center;justify-content:space-between;gap:14px;font:14px/1.55 system-ui,sans-serif;margin:0 0 22px}
+.trenink button{flex:none;padding:7px 12px;color:var(--md-typeset-a-color);border:1px solid currentColor;border-radius:6px;cursor:pointer}
+.md-typeset details.ustni{margin:10px 0;padding:0;scroll-margin-top:85px}
+.md-typeset details.ustni summary{display:grid;grid-template-columns:2em 1fr 1.1em;align-items:baseline;gap:6px;font-size:16px;line-height:1.55;color:var(--md-default-fg-color);padding:13px 15px;margin:0}
+.md-typeset details.ustni summary:before{display:none}
+.md-typeset details.ustni summary:after{display:block;position:static;mask:none;background:none;content:"＋";color:var(--md-typeset-a-color);transform:none}
+.md-typeset details.ustni[open] summary:after{content:"−"}
+.ustni .cislo{font:500 14px/1.5 system-ui;color:var(--md-typeset-a-color)}
+.md-typeset .ustni[open]{border-color:var(--md-typeset-a-color)}
+.ustni .reseni{padding:14px 18px;font:16px/1.7 "Noto Serif",Georgia,serif}
+.md-typeset .reseni p{margin:0}.md-typeset .reseni .doklad{margin-top:12px}
+@media(max-width:600px){.md-typeset .trenink{align-items:flex-start;flex-direction:column}.md-typeset details.ustni summary{font-size:15px;grid-template-columns:1.55em 1fr 1em;padding:12px 10px}.ustni .reseni{padding:12px}}
+@media print{.trenink,.cvicit,.naotazky{display:none!important}.md-typeset details.ustni{break-inside:avoid}.md-typeset details.ustni summary:after{display:none}}

@@ -1,0 +1,24 @@
+# Přesné pravidlo pro přesun při DELETE
+Uvažujme variantu bez značek. Pro cyklickou tabulku definujeme vzdálenost $D(a,b)=(b-a)\bmod m$ s hodnotou v $[m]$. Označme $j$ aktuální mezeru a $i$ právě zkoumanou obsazenou pozici. Klíč $x=T[i]$ přesuneme právě tehdy, když $D(h(x),j)<D(h(x),i)$. Mezera v tom případě leží na jeho původní vyhledávací cestě. Posun opačným směrem by mohl klíč přesunout za místo, kde se hledání zastaví.
+@DELETE po nalezení klíče v j, tabulka má alespoň jednu volnou buňku
+vyprázdni T[j]
+i ← (j+1) mod m
+dokud T[i] není prázdná:
+    x ← T[i]
+    pokud D(h(x),j) < D(h(x),i):
+        T[j] ← x
+        vyprázdni T[i]
+        j ← i
+    i ← (i+1) mod m
+@
+Po každém kroku mají už zpracované klíče průchodnou cestu od svého domova. Nová mezera vzniká nejvýše na právě zpracovaném místě. První původně volná pozice průchod ukončí, protože žádný klíč za ní ji nemohl přeskočit. Cena je lineární v délce prohlédnutého úseku.
+?06:07|Proč nesmějí být v definici výstupy povinně různé?|Při takové podmínce by systém náhodných konstantních funkcí prošel testem pro každé $k\ge2$, protože pravděpodobnost různých výstupů je nula. Právě kombinace se stejnými hodnotami však odhalují kolize.
+?06:07|Kdy lze z nepodmíněných pravděpodobností odvodit přesnou podmíněnou hodnotu $1/m$?|U silné $k$-nezávislosti vydělíme pravděpodobnost celé předepsané kombinace $m^{-k}$ pravděpodobností prvních $k-1$ hodnot $m^{-(k-1)}$. Pro pouhé horní meze nelze stejným způsobem dělit dva horní odhady.
+?07:12|Proč FIND nekončí na značce po smazání?|Značka dokládá, že místo bývalo obsazené. Hledaný klíč proto mohl při vkládání pokračovat dál. Skutečně volná buňka naopak podle invariantu vylučuje, že by hledaný klíč ležel až za ní.
+?07:12|Proč si INSERT značku zapamatuje a přesto pokračuje?|V množině nesmíme uložit stejný klíč dvakrát. Další kopie může ležet za značkou. První značku využijeme až po vyloučení duplicity. Při zaručené nepřítomnosti klíče tento důvod odpadá.
+?07:14|Co počítáme do zaplnění se značkami?|Při odhadu vzdálenosti k první skutečně volné buňce započítáme živé klíče i značky. Mazání tedy samo nemusí zkrátit neúspěšné hledání. Přestavba bez značek obnoví souvislost mezi počtem živých položek a efektivním zaplněním.
+?07:16|Proč v důkazu počítáme domovské pozice a ne skutečné pozice?|Domovské pozice jsou hodnoty náhodné funkce pro pevné klíče. Za úplné náhodnosti jsou jejich indikátory nezávislé. Konečná pozice je ovlivněna i předchozími kolizemi, proto by stejná aplikace Chernoffova odhadu nebyla odůvodněná.
+?07:15|Kde se objeví součet přes posun s doleva?|Dotaz může začít uvnitř již obsazeného úseku. Nevíme, kolik obsazených buněk mu předchází. Pro každou možnost $s$ dostaneme jiný celý interval délky $k+s$ končící těsně před první volnou buňkou. Sečteme jejich horní meze bez požadavku nezávislosti.
+?07:15|Proč je při použití Chernoffova odhadu důležitý skutečný práh t?|Z $\mu\le t/c$ plyne $c\mu\le t$. Protože $q<1$, je $q^{c\mu}\ge q^t$. Pouhé nahrazení exponentu by dalo nesprávný směr. V hlavním důkazu proto volíme poměr $t/\mu$ a až potom maximalizujeme výraz podle $\mu$.
+?07:13|Je čtyřnásobná nezávislost vždy dostačující pro konstantní očekávaný čas?|Není. Přednáška uvádí 4-nezávislou rodinu a předem zvolenou posloupnost s očekávanou cenou řádu alespoň $\log n$. Speciální tabulkové hešování má při pevné rezervě konstantní očekávanou cenu navzdory nižšímu obecnému řádu nezávislosti. Rozhodují i další vlastnosti rodiny.
+?07:19|Co měří experiment poblíž devadesátiprocentního zaplnění?|Nejprve se vloží přibližně $0{,}89m$ klíčů. Poté se měří průměrná délka vkládání do zaplnění přibližně $0{,}91m$. Opakování s různými funkcemi ukáže rozptyl výsledků. Průměr přes tento úsek není nejhorší cena jedné operace.

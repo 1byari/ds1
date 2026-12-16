@@ -2567,6 +2567,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#presne-pravidlo-pro-presun-pri-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přesné pravidlo pro přesun při DELETE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#analyza-pro-plne-nahodnou-funkci" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2593,6 +2604,17 @@
     <span class="md-ellipsis">
       
         Shrnutí
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2770,6 +2792,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#presne-pravidlo-pro-presun-pri-delete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Přesné pravidlo pro přesun při DELETE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#analyza-pro-plne-nahodnou-funkci" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2796,6 +2829,17 @@
     <span class="md-ellipsis">
       
         Shrnutí
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doplnujici" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doplňující otázky a odpovědi
       
     </span>
   </a>
@@ -2834,6 +2878,7 @@
 <p><span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page=9">Zkušební list 9 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Napište definici univerzálního a k-nezávislého hešovacího systému. Uveďte vlastnosti a souvislosti těchto pojmů. Popište hešování s lineárním přidáváním a analyzujte jeho složitost.</p></div></div>
 
+<p><a class="cvicit" href="#doplnujici">Procvičit ústní zkoušku · 10 otázek ↓</a></p>
 <h2 id="univerzalita-a-nezavislost">Univerzalita a nezávislost</h2>
 <p>Píšeme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mn>0</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi><mo>&#x0002C;</mo><mi>m</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x0007D;</mo></mrow></math>. Z univerza <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math> ukládáme množinu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> velikosti <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>. Funkci <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mi>:</mi><mi>U</mi><mo>&#x02192;</mo><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo></mrow></math> volíme rovnoměrně ze systému <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi mathvariant="script">H</mi></mrow></math>, případně rovnoměrnou volbou jeho parametrů. Pravděpodobnost se vztahuje k této volbě. Vstupy jsou pevné a předem zvolené.</p>
 
@@ -2872,6 +2917,21 @@ po úplném průchodu použij pro vložení volnou značku, nebo zvětši tabulk
 
 <p>DELETE může zanechat značku. Hledání ji musí překročit, jinak by se vzdálenější klíč mohl jevit jako nepřítomný. Druhá možnost prochází zbytek souvislého úseku a přesouvá zpět ty klíče, jejichž cesta vede přes vzniklou mezeru. Značky se započítávají do obsazení, dokud je neodstraníme přestavbou.</p>
 
+<h2 id="presne-pravidlo-pro-presun-pri-delete">Přesné pravidlo pro přesun při DELETE</h2>
+<p>Uvažujme variantu bez značek. Pro cyklickou tabulku definujeme vzdálenost <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>b</mi><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>mod</mo><mi>m</mi></mrow></math> s hodnotou v <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>m</mi><mo stretchy="false">]</mo></mrow></math>. Označme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math> aktuální mezeru a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> právě zkoumanou obsazenou pozici. Klíč <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>T</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo></mrow></math> přesuneme právě tehdy, když <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>j</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003C;</mo><mi>D</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo></mrow></math>. Mezera v tom případě leží na jeho původní vyhledávací cestě. Posun opačným směrem by mohl klíč přesunout za místo, kde se hledání zastaví.</p>
+
+<div class="box alg"><div class="label">DELETE po nalezení klíče v j, tabulka má alespoň jednu volnou buňku</div><div class="copy"><pre><code>vyprázdni T[j]
+i ← (j+1) mod m
+dokud T[i] není prázdná:
+    x ← T[i]
+    pokud D(h(x),j) &lt; D(h(x),i):
+        T[j] ← x
+        vyprázdni T[i]
+        j ← i
+    i ← (i+1) mod m</code></pre></div></div>
+
+<p>Po každém kroku mají už zpracované klíče průchodnou cestu od svého domova. Nová mezera vzniká nejvýše na právě zpracovaném místě. První původně volná pozice průchod ukončí, protože žádný klíč za ní ji nemohl přeskočit. Cena je lineární v délce prohlédnutého úseku.</p>
+
 <h2 id="analyza-pro-plne-nahodnou-funkci">Analýza pro plně náhodnou funkci</h2>
 <div class="box theorem"><div class="label">Tvrzení</div><div class="copy"><p>Pro pevné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003E;</mo><mn>1</mn></mrow></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x02265;</mo><mi>c</mi><mi>n</mi></mrow></math> a úplně náhodné hešování má lineární přidávání při standardní konstrukci z prázdné tabulky očekávanou konstantní cenu operace. Konstanta závisí na rezervě v tabulce. Jeden dlouhý úsek může mít lineární délku.</p></div></div>
 
@@ -2894,6 +2954,29 @@ po úplném průchodu použij pro vložení volnou značku, nebo zvětši tabulk
 
 <h2 id="shrnuti">Shrnutí</h2>
 <p>Důkaz využívá koncentraci počtu klíčů v celém intervalu. Samotný párový odhad kolizí ji nezajišťuje. Pro <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x02265;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B5;</mi><mo stretchy="false">&#x00029;</mo><mi>n</mi></mrow></math> přednáška uvádí ostřejší odhad <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002F;</mo><msup><mi>&#x003B5;</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math> pro úplně náhodné i tabulkové hešování. Výše odvozená mez dokazuje konstantnost pro pevnou rezervu, nikoli tento ostřejší řád.</p>
+
+<h2 id="doplnujici">Doplňující otázky a odpovědi</h2>
+<div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>
+
+<details class="ustni" id="dotaz-1"><summary><span class="cislo">01</span><span>Proč nesmějí být v definici výstupy povinně různé?</span></summary><div class="reseni"><p>Při takové podmínce by systém náhodných konstantních funkcí prošel testem pro každé <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math>, protože pravděpodobnost různých výstupů je nula. Právě kombinace se stejnými hodnotami však odhalují kolize.</p><a class="doklad" href="pdf/L06-universal-handout.pdf#page=07">J. Fink · L06 · s. 07 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-2"><summary><span class="cislo">02</span><span>Kdy lze z nepodmíněných pravděpodobností odvodit přesnou podmíněnou hodnotu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>m</mi></mrow></math>?</span></summary><div class="reseni"><p>U silné <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math>-nezávislosti vydělíme pravděpodobnost celé předepsané kombinace <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>m</mi><mrow><mo>&#x02212;</mo><mi>k</mi></mrow></msup></mrow></math> pravděpodobností prvních <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math> hodnot <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>m</mi><mrow><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mi>k</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></msup></mrow></math>. Pro pouhé horní meze nelze stejným způsobem dělit dva horní odhady.</p><a class="doklad" href="pdf/L06-universal-handout.pdf#page=07">J. Fink · L06 · s. 07 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-3"><summary><span class="cislo">03</span><span>Proč FIND nekončí na značce po smazání?</span></summary><div class="reseni"><p>Značka dokládá, že místo bývalo obsazené. Hledaný klíč proto mohl při vkládání pokračovat dál. Skutečně volná buňka naopak podle invariantu vylučuje, že by hledaný klíč ležel až za ní.</p><a class="doklad" href="pdf/L07-cuckoo-handout.pdf#page=12">J. Fink · L07 · s. 12 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-4"><summary><span class="cislo">04</span><span>Proč si INSERT značku zapamatuje a přesto pokračuje?</span></summary><div class="reseni"><p>V množině nesmíme uložit stejný klíč dvakrát. Další kopie může ležet za značkou. První značku využijeme až po vyloučení duplicity. Při zaručené nepřítomnosti klíče tento důvod odpadá.</p><a class="doklad" href="pdf/L07-cuckoo-handout.pdf#page=12">J. Fink · L07 · s. 12 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-5"><summary><span class="cislo">05</span><span>Co počítáme do zaplnění se značkami?</span></summary><div class="reseni"><p>Při odhadu vzdálenosti k první skutečně volné buňce započítáme živé klíče i značky. Mazání tedy samo nemusí zkrátit neúspěšné hledání. Přestavba bez značek obnoví souvislost mezi počtem živých položek a efektivním zaplněním.</p><a class="doklad" href="pdf/L07-cuckoo-handout.pdf#page=14">J. Fink · L07 · s. 14 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-6"><summary><span class="cislo">06</span><span>Proč v důkazu počítáme domovské pozice a ne skutečné pozice?</span></summary><div class="reseni"><p>Domovské pozice jsou hodnoty náhodné funkce pro pevné klíče. Za úplné náhodnosti jsou jejich indikátory nezávislé. Konečná pozice je ovlivněna i předchozími kolizemi, proto by stejná aplikace Chernoffova odhadu nebyla odůvodněná.</p><a class="doklad" href="pdf/L07-cuckoo-handout.pdf#page=16">J. Fink · L07 · s. 16 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-7"><summary><span class="cislo">07</span><span>Kde se objeví součet přes posun s doleva?</span></summary><div class="reseni"><p>Dotaz může začít uvnitř již obsazeného úseku. Nevíme, kolik obsazených buněk mu předchází. Pro každou možnost <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math> dostaneme jiný celý interval délky <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0002B;</mo><mi>s</mi></mrow></math> končící těsně před první volnou buňkou. Sečteme jejich horní meze bez požadavku nezávislosti.</p><a class="doklad" href="pdf/L07-cuckoo-handout.pdf#page=15">J. Fink · L07 · s. 15 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-8"><summary><span class="cislo">08</span><span>Proč je při použití Chernoffova odhadu důležitý skutečný práh t?</span></summary><div class="reseni"><p>Z <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x02264;</mo><mi>t</mi><mo>&#x0002F;</mo><mi>c</mi></mrow></math> plyne <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mi>&#x003BC;</mi><mo>&#x02264;</mo><mi>t</mi></mrow></math>. Protože <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003C;</mo><mn>1</mn></mrow></math>, je <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>q</mi><mrow><mi>c</mi><mi>&#x003BC;</mi></mrow></msup><mo>&#x02265;</mo><msup><mi>q</mi><mi>t</mi></msup></mrow></math>. Pouhé nahrazení exponentu by dalo nesprávný směr. V hlavním důkazu proto volíme poměr <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi><mo>&#x0002F;</mo><mi>&#x003BC;</mi></mrow></math> a až potom maximalizujeme výraz podle <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi></mrow></math>.</p><a class="doklad" href="pdf/L07-cuckoo-handout.pdf#page=15">J. Fink · L07 · s. 15 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-9"><summary><span class="cislo">09</span><span>Je čtyřnásobná nezávislost vždy dostačující pro konstantní očekávaný čas?</span></summary><div class="reseni"><p>Není. Přednáška uvádí 4-nezávislou rodinu a předem zvolenou posloupnost s očekávanou cenou řádu alespoň <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><mi>n</mi></mrow></math>. Speciální tabulkové hešování má při pevné rezervě konstantní očekávanou cenu navzdory nižšímu obecnému řádu nezávislosti. Rozhodují i další vlastnosti rodiny.</p><a class="doklad" href="pdf/L07-cuckoo-handout.pdf#page=13">J. Fink · L07 · s. 13 ↗</a></div></details>
+
+<details class="ustni" id="dotaz-10"><summary><span class="cislo">10</span><span>Co měří experiment poblíž devadesátiprocentního zaplnění?</span></summary><div class="reseni"><p>Nejprve se vloží přibližně <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>89</mn><mi>m</mi></mrow></math> klíčů. Poté se měří průměrná délka vkládání do zaplnění přibližně <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>91</mn><mi>m</mi></mrow></math>. Opakování s různými funkcemi ukáže rozptyl výsledků. Průměr přes tento úsek není nejhorší cena jedné operace.</p><a class="doklad" href="pdf/L07-cuckoo-handout.pdf#page=19">J. Fink · L07 · s. 19 ↗</a></div></details>
 
 <h2 id="prameny-a-souvisejici-vyklad">Prameny a související výklad</h2>
 <ul class="prameny"><li><a href="pdf/L06-universal-handout.pdf#page=2">Jirka Fink · L06 · handout, s. 2–8</a></li><li><a href="pdf/L07-cuckoo-handout.pdf#page=12">Jirka Fink · L07 · handout, s. 12–21</a></li><li><a href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=74">Martin Mareš · Lecture notes on data structures, s. 74–78</a></li><li><a href="06-01.html">6.1 Univerzalita a nezávislost</a></li><li><a href="07-03.html">7.3 Lineární přidávání</a></li><li><a href="07-04.html">7.4 Porovnání hešovacích funkcí</a></li></ul>

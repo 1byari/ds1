@@ -1,5 +1,5 @@
 Vícerozměrné intervalové stromy
-09:2-27 01:22-27 M:82-89
+09:2-29 01:22-27 M:82-89
 09-01 09-02 09-03 09-04 09-05 01-06
 # Zadání a jednorozměrný případ
 Máme $n$ bodů množiny $S\subset\mathbb R^d$, pevnou dimenzi $d$ a uzavřený osově rovnoběžný obdélník $Q=\prod_{i=1}^{d}[a_i,b_i]$. Operace QUERY vypíše všech $k$ bodů z $S\cap Q$, COUNT vrátí pouze jejich počet. Podle přednášky se žádné dva body neshodují v žádné souřadnici.
