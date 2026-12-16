@@ -3,25 +3,25 @@ M:102-108
 -
 !proof|Pramen odpovědi|V dostupné sadě L01–L09 chybí přednáška k tomuto tématu. Odpověď vychází z oddílu 9.4 poznámek Martina Mareše, zejména z pasáží o zásobníku, problému ABA a bezpečném uvolňování paměti.
 # Reprezentace a atomická operace
-!def|Zásobník LIFO|PUSH přidá prvek na vrchol. POP odebere a vrátí naposledy vložený dosud neodebraný prvek. Reprezentací je jednosměrný spojový seznam. Sdílený atomický registr head ukazuje na první uzel, prázdný zásobník má head = NIL. Uzel obsahuje hodnotu a odkaz next.
+!def|Zásobník LIFO|PUSH přidá prvek na vrchol. POP odebere a vrátí naposledy vložený dosud neodebraný prvek. Reprezentací je jednosměrný spojový seznam. Sdílený atomický registr stack.head ukazuje na první uzel, prázdný zásobník má stack.head = NIL. Uzel obsahuje hodnotu a odkaz next.
 Obyčejné načtení hlavy a následný zápis nejsou dohromady atomické. Pokud dva procesy přečtou tutéž hlavu a oba ji bez ověření nahradí vlastním uzlem, druhý zápis může ztratit první vložení.
 !def|Compare-and-swap|CAS(A, očekávaná, nová) v jediném atomickém kroku přečte původní hodnotu registru A, při shodě s očekávanou hodnotou zapíše novou a vždy vrátí původní hodnotu. Úspěch poznáme porovnáním návratové a očekávané hodnoty.
 Uvažujeme model atomických registrů z poznámek. Nejprve předpokládáme, že každé vložení používá nový uzel a žádný čtený uzel se předčasně neuvolní. Následně ukážeme, proč jsou tyto předpoklady důležité.
 # PUSH a POP
-@PUSH nového uzlu u
+@PUSH nového uzlu n
 opakuj:
-    h ← atomicky načti head
-    u.next ← h
-    pokud CAS(head,h,u) = h:
+    h ← atomicky načti stack.head
+    n.next ← h
+    pokud CAS(stack.head,h,n) = h:
         vrať úspěch
 @
 Dokud se CAS nezdaří, patří uzel výhradně vkládajícímu procesu. Zápis do jeho odkazu proto nemění sdílený seznam. Po neúspěchu se musí znovu načíst hlava a přepsat i odkaz next. Po úspěšném zveřejnění už vkládající proces odkaz v uzlu nemění.
 @POP s výslovným ošetřením prázdného seznamu
 opakuj:
-    h ← atomicky načti head
+    h ← atomicky načti stack.head
     pokud h = NIL: vrať PRÁZDNÝ
     s ← h.next
-    pokud CAS(head,h,s) = h:
+    pokud CAS(stack.head,h,s) = h:
         vrať h
 @
 Úspěšné odebrání nahradí hlavu jejím následníkem. Pokud se mezitím hlava změnila na jinou adresu, CAS nic nezapíše. Proces znovu načte oba odkazy. Větev pro NIL doplňuje základní zápis z poznámek, aby se nečetlo pole prázdného ukazatele.
@@ -48,7 +48,7 @@ Adresa hlavy je znovu $A$, ale jejím následníkem už není $B$. Pomalý proce
 # Jak odlišit dvě použití téže adresy
 **Verzování.** Ukládáme společně ukazatel a čítač změn. Dvojici čteme atomicky a každá úspěšná změna hlavy zvýší verzi. Potřebujeme atomický CAS nad celou dvojicí. Dvě samostatná porovnání nestačí.
 @Změna hlavy pomocí širokého CAS
-(h,v) ← atomicky načti dvojici (head,version)
+(h,v) ← atomicky načti dvojici (stack.head, stack.head_version)
 připrav nový odkaz s podle operace
 pokud WCAS(dvojice,(h,v),(s,v+1)) selže:
     opakuj od načtení dvojice
@@ -59,22 +59,22 @@ V uvedeném příkladu se při každé ze tří úspěšných změn zvýší ver
 Pomalý proces očekává $(A,v)$. První složka se sice shoduje, druhá se liší. Široký CAS tedy odmítne zapsat zastaralého následníka $B$.
 # Životnost uzlů a hazard pointers
 Verze neřeší čtení již uvolněné paměti. Proces může načíst $h$, jiný proces jej odpojí a uvolní a první teprve poté čte $h.\mathrm{next}$. Ani pozdější neúspěšný CAS nemůže toto čtení napravit.
-Každý proces má vlastní veřejně čitelné místo HP pro ochranu uzlu. Než přečte jeho obsah, zveřejní adresu a znovu ověří hlavu. Odpojené uzly čekají na seznamu k pozdějšímu uvolnění. V této variantě je do té doby ani znovu nevkládáme.
+Každý proces má vlastní veřejně čitelné místo hp pro ochranu uzlu. Než přečte jeho obsah, zveřejní adresu a znovu ověří hlavu. Odpojené uzly čekají na seznamu k pozdějšímu uvolnění. V této variantě je do té doby ani znovu nevkládáme.
 @POP s ochranou odkazu v modelu atomických registrů
 opakuj:
-    h ← head
+    h ← stack.head
     pokud h = NIL:
-        HP ← NIL
+        hp ← NIL
         vrať PRÁZDNÝ
-    HP ← h
-    pokud head ≠ h:
-        HP ← NIL
+    hp ← h
+    pokud stack.head ≠ h:
+        hp ← NIL
         pokračuj
     s ← h.next
-    pokud CAS(head,h,s) = h:
-        HP ← NIL
+    pokud CAS(stack.head,h,s) = h:
+        hp ← NIL
         vrať h vlastníkovi k pozdějšímu vyřazení
-    HP ← NIL
+    hp ← NIL
 @
 Při úklidu pořídíme snímek ochranných ukazatelů až po vyřazení kontrolovaných uzlů. Uvolníme jen uzly, které ve snímku nejsou. Pokud proces stihl potvrdit platnost hlavy před odpojením, jeho ochrana byla zveřejněna již před tímto odpojením a trvá po dobu čtení. Pokud se opozdil se zveřejněním, opakovaná kontrola mu zabrání číst mezitím odpojený uzel. Předpokládáme uspořádání atomických kroků jako v modelu poznámek.
 # Pokrok a složitost

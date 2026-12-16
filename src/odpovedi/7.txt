@@ -3,9 +3,9 @@ Multiply-mod-prime a konstrukce k-nezávislého systému
 06-01 06-02 06-03
 %hash
 # Afinní funkce nad prvočíselným tělesem
-Uvažujme $U=[u]$, prvočíslo $p\ge u$ a $m\le p$. Nezávisle rovnoměrně vybereme $a,b\in\mathbb Z_p$, včetně možnosti $a=0$. Nejprve spočítáme $g(x)=(ax+b)\bmod p$. Funkce multiply-mod-prime je $h(x)=g(x)\bmod m$.
-!theorem|Tvrzení před redukcí|Systém funkcí $g$ je silně 2-nezávislý a 1-univerzální do $[p]$.
-Pro různé vstupy $x_1,x_2$ a předepsané výsledky $y_1,y_2$ řešíme soustavu v tělese $\mathbb Z_p$.
+Uvažujme $U=[u]$, prvočíslo $p\ge u$ a $m<p$. Nezávisle rovnoměrně vybereme $a,b\in[p]$, včetně možnosti $a=0$. Nejprve spočítáme $h_{a,b}(x)=(ax+b)\bmod p$. Funkce multiply-mod-prime je $h(x)=h_{a,b}(x)\bmod m$.
+!theorem|Tvrzení před redukcí|Systém funkcí $\mathcal H=\{h_{a,b};\ a,b\in[p]\}$ je silně 2-nezávislý a 1-univerzální do $[p]$.
+Pro různé vstupy $x_1,x_2$ a předepsané výsledky $y_1,y_2$ řešíme soustavu v tělese $\mathrm{GF}(p)=\mathbb Z_p$.
 : ax_1+b&=y_1,
 : ax_2+b&=y_2.
 Odečtením druhého řádku od prvního odstraníme $b$. Rozdíl vstupů je nenulový v tělese, proto má právě jednu multiplikativní inverzi. Po vynásobení touto inverzí dopočítáme z první rovnice $b$.
@@ -18,27 +18,29 @@ Každá dvojice výsledků má tedy právě jeden vzor mezi $p^2$ dvojicemi para
 # Co změní druhé modulo
 Každý zbytek modulo $m$ má v $[p]$ nejvýše $t=\lceil p/m\rceil\le2p/m$ vzorů. Pokud $m$ nedělí $p$, jednotlivé třídy nemusí mít stejnou velikost.
 **Kolize.** Pro první mezivýsledek je $p$ možností a pro druhý nejvýše $t$ možností se stejným zbytkem. Proto
-= \Pr[h(x_1)=h(x_2)]\le\frac{pt}{p^2}\le\frac2m.
+= P[h(x_1)=h(x_2)]\le\frac{pt}{p^2}\le\frac2m.
 **Dva předepsané výsledky.** Každý z nich má nejvýše $t$ vzorů. Příslušné dvojice jsou disjunktní možnosti, a tak
-= \Pr[h(x_1)=z_1,\ h(x_2)=z_2]\le\frac{t^2}{p^2}\le\frac4{m^2}.
+= P[h(x_1)=z_1,\ h(x_2)=z_2]\le\frac{t^2}{p^2}\le\frac4{m^2}.
 Výsledkem je 2-univerzální a $(2,4)$-nezávislý systém. První odhad je přesnější než prosté sečtení druhého odhadu přes diagonálu.
 **Proč nelze obecně zaručit 3-nezávislost.** Pro tři různé klíče a předepsané samé nuly stačí volba $a=b=0$. Její pravděpodobnost je $1/p^2$. Vezměme přípustnou posloupnost $m=p-1$ s rostoucími prvočísly. Poměr $m^3/p^2$ roste bez omezení, takže žádná pevná konstanta $c$ nezaručí mez $c/m^3$. Jde o rozvedení cvičení z přednášky pro uvedenou volbu parametrů.
 # Poly-mod-prime
 Zvolíme rovnoměrně vektor $a=(a_0,\ldots,a_{k-1})\in\mathbb Z_p^k$. Použijeme polynom stupně nejvýše $k-1$.
-: g_a(x)&=\left(\sum_{j=0}^{k-1}a_jx^j\right)\bmod p,
-: h_a(x)&=g_a(x)\bmod m.
-
+: q(x)&=\sum_{i=0}^{k-1}a_ix^i,
+: h_a(x)&=q(x)\bmod p.
+Značení $P_k$ patří systému před druhou redukcí. Teprve $P_k\bmod m$ dává hodnoty v $M$.
+= P_k=\{h_a;\ a\in\mathbb Z_p^k\}.
+Hornerovo schéma používá pomocný akumulátor $v$.
 @Hornerovo schéma
 v ← 0
-pro j = k−1, …, 0:
-    v ← (v·x + a[j]) mod p
+pro i = k−1, …, 0:
+    v ← (v·x + a[i]) mod p
 vrať v mod m
 @
 Vyhodnocení stojí $O(k)$ aritmetických operací, popis vyžaduje $k$ koeficientů. Počítáme v aritmetice, která provede součin a redukci korektně.
 !proof|Silná k-nezávislost před redukcí|Dva různé polynomy stupně nejvýše $k-1$ nemohou souhlasit v $k$ různých bodech. Jejich rozdíl by byl nenulový polynom s více kořeny, než je jeho stupeň. Zobrazení vektoru koeficientů na vektor hodnot je tedy prosté. Obě množiny mají $p^k$ prvků, takže je i na. Každý vektor hodnot má pravděpodobnost $p^{-k}$.
 # Redukce obecného systému
 Pro $(k,c)$-nezávislý systém do $[r]$ připadá na zadanou výstupní $k$-tici po redukci nejvýše $\lceil r/m\rceil^k$ původních vektorů. Předpokládejme $r\ge2km$. Označme $E$ jev, že po redukci dostaneme právě zadanou $k$-tici. Každá původní možnost má pravděpodobnost nejvýše $c/r^k$. Zaokrouhlení nahoru zvětší podíl nejvýše o jedna.
-: \Pr[E]&\le\left\lceil\frac rm\right\rceil^k\frac{c}{r^k}
+: P[E]&\le\left\lceil\frac rm\right\rceil^k\frac{c}{r^k}
 : &\le\left(\frac rm+1\right)^k\frac{c}{r^k}
 : &=\frac{c}{m^k}\left(1+\frac mr\right)^k
 : &\le\frac{c}{m^k}e^{km/r}

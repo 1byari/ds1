@@ -38,3 +38,4 @@
 .md-typeset h3{margin-top:1.65em;margin-bottom:.6em;line-height:1.45}
 .md-typeset h3:has(+p){font-weight:600}
 @media(max-width:600px){.md-typeset .rovnice math{font-size:1.05em;padding:.2em .08em}.md-typeset .rovnice.vysledek{padding:.35em}.md-typeset .rovnice{overscroll-behavior-x:contain}}
+.md-typeset .znacky{margin:1em 0;line-height:1.9}.md-typeset .znacky a{white-space:nowrap}

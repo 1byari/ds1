@@ -14,11 +14,13 @@ FIND vybere syna binárním vyhledáváním mezi oddělovači a v listu ověří
 @INSERT zdola nahoru
 najdi pozici nového listu a vlož jej ve správném pořadí
 v ← otec nového listu
-dokud má v více než b synů:
-    pokud v je kořen: vytvoř nad ním nový kořen
-    u ← otec v
-    rozděl b+1 synů na dvě po sobě jdoucí poloviny
-    vlož do u odkaz na nový pravý vrchol a oddělovač
+dokud deg(v) > b:
+    pokud v je kořen: vytvoř nový kořen u se synem v
+    jinak: u ← otec v
+    vytvoř v′ hned napravo od v pod stejným otcem u
+    přesuň z v do v′ posledních ⌊(b+1)/2⌋ synů
+    spolu s nimi přesuň posledních ⌊(b+1)/2⌋ − 1 klíčů
+    přesuň poslední zbývající klíč z v do u
     v ← u
 @
 Menší polovina má $\lfloor(b+1)/2\rfloor\ge a$ synů. Ani větší nepřekročí $b$. Přetečení se tedy může přenést jen do otce. Rozdělení kořene zvětší hloubku všech listů o jedna.
@@ -26,15 +28,15 @@ Menší polovina má $\lfloor(b+1)/2\rfloor\ge a$ synů. Ani větší nepřekro�
 ~03-05-3|Po přidání listu má pravý vrchol pět synů.
 ~03-05-5|Po štěpení přibyl oddělovač v kořeni.
 # Mazání a oprava podtečení
-Po odstranění listu opravíme oddělovače. Má-li jeho otec méně než $a$ synů a není kořenem, zbývá mu přesně $a-1$ synů. Zvolíme sousedního sourozence se stejným otcem.
+List s hledaným klíčem označíme $l$ a jeho otce $v$. Po odstranění listu $l$ opravíme oddělovače. Má-li jeho otec méně než $a$ synů a není kořenem, zbývá mu přesně $a-1$ synů. Zvolíme sousedního sourozence $u$ vrcholu $v$ se stejným otcem.
 **Přesun.** Má-li sourozenec více než $a$ synů, převedeme k podteklému vrcholu krajního syna přiléhajícího ke společné hranici. Oba vrcholy jsou nyní přípustné. Opravíme oddělovače uvnitř obou vrcholů i v otci.
 **Sloučení.** Má-li sourozenec právě $a$ synů, spojíme oba seznamy. Výsledných $2a-1$ synů se vejde, neboť $2a-1\le b$. Otec ztratí jednoho syna a jeden oddělovač. Pokračujeme v otci. Zbývá-li kořeni jediný syn, stane se tento syn kořenem. Smazáním posledního prvku vznikne prázdný strom.
 # Cena změn
 Přesun, rozdělení nebo spojení polí uvnitř jednoho vrcholu stojí $O(b)$. Na úrovni vznikne nejvýše jedna oprava pokračující výše. Nejhorší čas obou změn je $O(b(1+\log_a n))$.
-!theorem|Huddleston a Mehlhorn|V $(a,2a)$-stromu je počet štěpení a sloučení při $k$ změnách z počáteční velikosti $n_0$ nejvýše $O(n_0+k)$. Jde o počet strukturálních oprav. Cestu k listu je stále třeba najít.
-Pro nekořenový vrchol použijeme potenciál podle počtu synů.
+!theorem|Huddleston a Mehlhorn|V $(a,2a)$-stromu je počet štěpení a sloučení při $k$ změnách z počáteční velikosti $n$ nejvýše $O(n+k)$. Jde o počet strukturálních oprav. Cestu k listu je stále třeba najít.
+V důkazu označíme opravovaný vrchol $u$, jeho otce $p$ a souseda $u^\prime$. Potenciál $\Phi(u)$ nekořenového vrcholu závisí na počtu synů $\deg(u)$.
 |Počet synů|$a-1$|$a$|$a+1,\ldots,2a-1$|$2a$|$2a+1$
-|Potenciál|2|1|0|2|4
+|$\Phi(u)$|2|1|0|2|4
 ## Jak se zaplatí kaskáda oprav
 **Štěpení.** Z $2a+1$ synů vzniknou skupiny velikostí $a$ a $a+1$. V tabulce přejdeme ze 4 na $1+0$. Otec získá syna. V jeho řádku potenciálu je největší vzestup při posunu o sloupec doprava roven dvěma.
 = \Delta\Phi_{\mathrm{split}}\le(1+0)-4+2=-1.
@@ -45,7 +47,7 @@ Je-li otcem kořen, jeho příspěvek je nulový. Změnu samotného kořene úč
 : \Phi_i-\Phi_{i-1}&\le C-u_i,
 : \sum_{i=1}^k u_i&\le Ck+\sum_{i=1}^k(\Phi_{i-1}-\Phi_i)
 : &=Ck+\Phi_0-\Phi_k\le Ck+\Phi_0.
-Každý vnitřní vrchol má alespoň dva syny. Při $v$ vnitřních vrcholech má neprázdný strom $n_0+v-1$ hran, tedy $2v\le n_0+v-1$. Proto $\Phi_0\le4v=O(n_0)$. Prázdný strom má potenciál nula. Připočtení nejvýše $k$ oprav kořene zachová mez $O(n_0+k)$.
+Každý vnitřní vrchol má alespoň dva syny. Při $v$ vnitřních vrcholech má neprázdný strom $n+v-1$ hran, tedy $2v\le n+v-1$. Proto $\Phi_0\le4v=O(n)$. Prázdný strom má potenciál nula. Připočtení nejvýše $k$ oprav kořene zachová mez $O(n+k)$.
 
 # Červeno-černý strom a ekvivalence
 !def|Červeno-černý strom|Binární vyhledávací strom s prvky ve skutečných vrcholech. Vrcholy jsou červené nebo černé. Všechny cesty od kořene k vnějším listům NIL mají stejný počet černých vrcholů. Červený vrchol nemá červeného otce. NIL považujeme za černé a kořen můžeme obarvit černě.

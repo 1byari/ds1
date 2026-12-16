@@ -3,14 +3,14 @@ Dynamické pole a BB[α]-stromy
 01-04 01-05 01-06
 # Dynamické pole
 !def|Reprezentace|V souvislém poli kapacity $p$ je uloženo $n$ prvků na pozicích $0,\ldots,n-1$. Uvažujeme zásobníkové operace na konci pole. Přístup k prvku podle indexu trvá $O(1)$. Změna kapacity vyžaduje nové pole a zkopírování obsahu.
-Při zaplnění kapacitu zdvojnásobíme. Při poklesu obsazenosti na čtvrtinu ji můžeme zmenšit na polovinu. Přednáška testuje hranici před příslušnou operací. Pro prázdné pole ponecháme konstantní minimální kapacitu.
-@PUSH a POP
-PUSH(x)
+Písmeno $p$ označuje velikost pole, tedy jeho kapacitu. Při zaplnění kapacitu zdvojnásobíme. Při poklesu obsazenosti na čtvrtinu ji můžeme zmenšit na polovinu. Přednáška testuje hranici před příslušnou operací. V pseudokódu je $A$ pomocné označení pole. Pro prázdné pole ponecháme konstantní minimální kapacitu.
+@INSERT a DELETE
+INSERT(x)
     pokud n = p: přesuň obsah do pole kapacity 2p
     A[n] ← x
     n ← n + 1
 
-POP()
+DELETE()
     pokud n = 0: ohlas prázdný zásobník
     pokud p = 4n a lze zmenšit: přesuň obsah do pole kapacity p/2
     n ← n − 1
@@ -18,11 +18,11 @@ POP()
 @
 Po realokaci před vlastní změnou počtu prvků je pole zaplněno z poloviny. Kdybychom pole půlili již při polovičním zaplnění, bylo by bezprostředně po realokaci plné. Střídání vkládání a mazání poblíž této hranice by mohlo opakovaně vyvolat lineární kopírování.
 # Agregovaná metoda
-!theorem|Co dokazujeme|Začínáme s $n_0$ prvky a provedeme $k$ platných operací PUSH a POP. Kopie jednoho prvku stojí konstantní čas. Ukážeme, že se zkopíruje nejvýše $n_0+2k$ prvků, i když jediná operace může zkopírovat celé pole.
+!theorem|Co dokazujeme|Začínáme s $n_0$ prvky a provedeme $k$ platných operací INSERT a DELETE. Kopie jednoho prvku stojí konstantní čas. Ukážeme, že se zkopíruje nejvýše $n_0+2k$ prvků, i když jediná operace může zkopírovat celé pole.
 ## 1. Rozdělení posloupnosti
-Označme počet realokací $r$ a jejich pozice v posloupnosti $j_1<\cdots<j_r$. Při $r=0$ je cena kopírování nulová. Jinak označme $C_i$ počet prvků kopírovaných při $i$-té realokaci. Počítáme změny velikosti **mezi okamžiky kopírování**. Operace nejprve případně kopíruje a až potom změní $n$.
+Označme počet realokací $r$ a jejich pozice v posloupnosti $j_1<\cdots<j_r$. Při $r=0$ je cena kopírování nulová. Pro podrobný výpočet zavedeme pomocnou veličinu $C_i$, tedy počet prvků kopírovaných při $i$-té realokaci. Počítáme změny velikosti **mezi okamžiky kopírování**. Operace nejprve případně kopíruje a až potom změní $n$.
 = k_1=j_1-1,\qquad k_i=j_i-j_{i-1}\quad(i\ge2).
-První úsek končí před první realokací. Každý další zahrnuje změnu provedenou při předchozí realokaci, ale nezahrnuje změnu při té nynější. Změna při posledním kopírování ani případné pozdější operace už do součtu nevstupují. Proto potřebujeme pouze nerovnost
+První úsek končí před první realokací. Každý další zahrnuje změnu provedenou při předchozí realokaci, ale nezahrnuje změnu při té nynější. Změna při posledním kopírování ani případné pozdější operace už do součtu nevstupují. Přidáme-li i poslední úsek po posledním kopírování, má délku $k_{r+1}=k-j_r+1$ a jako na přednášce platí $\sum_{i=1}^{r+1}k_i=k$. K odhadu kopií stačí první $r$ úseky, pro něž platí
 : \sum_{i=1}^{r}k_i &= (j_1-1)+\sum_{i=2}^{r}(j_i-j_{i-1})
 : &=j_r-1\le k.
 ## 2. První kopírování
@@ -46,46 +46,48 @@ Kromě kopírování vykonáme při každé operaci jen test kapacity, zápis ne
 # Potenciální metoda
 ## 1. Od požadovaných hodnot k definici
 Potenciál měří rezervu na budoucí kopírování. Uvažujme pevné $p$ a měňme $n$. Před zvětšením potřebujeme zaplatit $p$ kopií, před zmenšením $p/4$ kopií. Po realokaci je potřebná rezerva nulová. Graf tedy povedeme třemi body.
-|Zaplnění|Počet prvků $n$|Požadovaná hodnota $\Phi(n,p)$
+|Zaplnění|Počet prvků $n$|Požadovaná hodnota $\Phi$
 |Čtvrtina|$p/4$|$p/4$
 |Polovina|$p/2$|$0$
 |Celé pole|$p$|$p$
 **Hustá část.** Mezi polovičním a plným polem chceme přímku. Směrnice je rozdíl hodnot dělený rozdílem počtů prvků. Přímka prochází bodem $(p/2,0)$.
 : a_1 &=\frac{p-0}{p-p/2}=2,
-: \Phi(n,p)&=2\left(n-\frac p2\right)=2n-p.
+: \Phi&=2\left(n-\frac p2\right)=2n-p.
 **Řídká část.** Druhá přímka prochází týmž nulovým bodem, ale při růstu počtu prvků její hodnota klesá.
 : a_2 &=\frac{0-p/4}{p/2-p/4}=-1,
-: \Phi(n,p)&=-\left(n-\frac p2\right)=\frac p2-n.
+: \Phi&=-\left(n-\frac p2\right)=\frac p2-n.
 Podmínka $n\ge p/2$ je ekvivalentní $p\le2n$. Spojením obou předpisů dostáváme definici z přednášky.
-* \Phi(n,p)=\begin{cases}2n-p & p\le2n,\\\frac p2-n & p\ge2n.\end{cases}
+* \Phi=\begin{cases}2n-p & \text{pokud }p\le2n,\\p/2-n & \text{pokud }p\ge2n.\end{cases}
 V první oblasti je $2n-p\ge0$, ve druhé $p/2-n\ge0$. Pro $p=2n$ jsou oba výrazy rovny nule, takže překryv podmínek nevede k nejednoznačnosti.
 ## 2. Změna bez realokace
-Označme $\Delta\Phi=\Phi(n',p)-\Phi(n,p)$. V každém z následujících čtyř výpočtů leží oba koncové stavy v uvedené oblasti.
-**PUSH v husté části.** Dosadíme $n'=n+1$ do prvního předpisu.
+Označme $\Delta\Phi=\Phi'-\Phi$. V každém z následujících čtyř výpočtů leží oba koncové stavy v uvedené oblasti.
+**INSERT v husté části.** Dosadíme $n'=n+1$ do prvního předpisu.
 : \Delta\Phi &=[2(n+1)-p]-(2n-p)
 : &=2n+2-p-2n+p=2.
-**POP v husté části.** Tentokrát $n'=n-1$.
+**DELETE v husté části.** Tentokrát $n'=n-1$.
 : \Delta\Phi &=[2(n-1)-p]-(2n-p)
 : &=2n-2-p-2n+p=-2.
-**PUSH v řídké části.** Použijeme druhý předpis.
+**INSERT v řídké části.** Použijeme druhý předpis.
 : \Delta\Phi &=\left(\frac p2-n-1\right)-\left(\frac p2-n\right)
 : &=-1.
-**POP v řídké části.** Odečtení jedničky uvnitř závorky obrátí znaménko.
+**DELETE v řídké části.** Odečtení jedničky uvnitř závorky obrátí znaménko.
 : \Delta\Phi &=\left(\frac p2-(n-1)\right)-\left(\frac p2-n\right)
 : &=1.
 **Přechod přes polovinu.** Je-li $p$ sudé, změna o jedna přesný střed nepřeskočí. Z bodu $n=p/2$ použijeme větev podle směru pohybu. Pro liché $p$ lze jednotkový krok rozdělit v bodě $p/2$ na dva půlkroky. Při přidání je změna $-1/2+1=1/2$, při odebrání opačně $-1/2$. Vždy tedy $\Delta\Phi\le2$.
 ## 3. Realokace a vlastní změna prvku
 Rozlišíme tři okamžiky. Potenciál před operací označíme $\Phi_{i-1}$, po samotném zkopírování $\widetilde\Phi$ a po změně počtu $\Phi_i$. Písmeno $T_i$ nyní označuje počet kopií v operaci $i$, včetně nuly při operaci bez přesunu.
-**Zvětšení před PUSH.** Pole je plné, kopírujeme $n$ prvků a měníme kapacitu z $n$ na $2n$.
+**Zvětšení před INSERT.** Pole je plné, kopírujeme $n$ prvků a měníme kapacitu z $n$ na $2n$.
 : \Phi_{i-1}&=2n-n=n,
 : \widetilde\Phi&=2n-2n=0,
 : \Phi_i&=2(n+1)-2n=2.
 Celá operace má amortizovaný počet kopií $n+2-n=2$.
-**Zmenšení před POP.** Kopírujeme $n$ prvků z kapacity $4n$ do kapacity $2n$. Teprve poté prvek odebereme.
+**Zmenšení před DELETE.** Kopírujeme $n$ prvků z kapacity $4n$ do kapacity $2n$. Teprve poté prvek odebereme.
 : \Phi_{i-1}&=\frac{4n}{2}-n=n,
 : \widetilde\Phi&=\frac{2n}{2}-n=0,
 : \Phi_i&=\frac{2n}{2}-(n-1)=1.
 Zde vychází $n+1-n=1$. Bez realokace je $T_i=0$ a změnu jsme omezili v kroku 2. Všechny možnosti proto splňují
+= T+(\Phi'-\Phi)\le2.
+Při číslování operací je $T=T_i$, $\Phi=\Phi_{i-1}$ a $\Phi'=\Phi_i$. Tedy
 * T_i+\Phi_i-\Phi_{i-1}\le2.
 ## 4. Proč zůstane jen počáteční a konečný potenciál
 Sečteme jednu nerovnost za každou z $k$ operací. Na pravé straně se číslo dvě vyskytne právě $k$-krát.
@@ -135,10 +137,10 @@ Po konstrukci podstromu velikosti $s$ má těžší syn nejvýše $s/2$ vrcholů
 V posledním kroku dělíme kladným číslem $1+\alpha$. Čitatel je kladný právě díky $\alpha>1/2$.
 
 Pro pevné $\alpha$ je to $\Omega(s)$ změn. Nová velikost je nejvýše $s+t=O(t)$, takže lineární přestavba stojí v přepočtu konstantu na změnu v daném podstromu. Jedna operace mění jen $O(\log n)$ podstromů.
-!proof|Potenciál pro libovolný počáteční strom|Položme $D_u=|s_{\ell(u)}-s_{r(u)}|$. Příspěvek vrcholu je nula pro $D_u\le1$, jinak $D_u$. Změna jednoho syna o jedna zvýší příspěvek nejvýše o dvě. Při porušení je těžší syn větší než $\alpha s_u$, a tedy $D_u>(2\alpha-1)s_u$. Po obnově jsou všechny příspěvky uvnitř nulové. Vhodný konstantní násobek poklesu zaplatí celou obnovu.
-Pro přehlednost zapíšeme potenciál ze snímku L01, s. 26, samostatně. Pro rozdíl velikostí $D_u$ a příspěvek $\varphi(u)$ platí
-= D_u=|s_{\ell(u)}-s_{r(u)}|,\qquad\Phi=\sum_u\varphi(u).
-* \varphi(u)=\begin{cases}0&D_u\le1,\\D_u&D_u>1.\end{cases}
+!proof|Potenciál pro libovolný počáteční strom|Položme $D_u=|s_{l(u)}-s_{r(u)}|$. Příspěvek vrcholu je nula pro $D_u\le1$, jinak $D_u$. Změna jednoho syna o jedna zvýší příspěvek nejvýše o dvě. Při porušení je těžší syn větší než $\alpha s_u$, a tedy $D_u>(2\alpha-1)s_u$. Po obnově jsou všechny příspěvky uvnitř nulové. Vhodný konstantní násobek poklesu zaplatí celou obnovu.
+Pro přehlednost zapíšeme potenciál ze snímku L01, s. 26, samostatně. Pro rozdíl velikostí $D_u$ a příspěvek $\Phi(u)$ platí
+= D_u=|s_{l(u)}-s_{r(u)}|,\qquad\Phi=\sum_u\Phi(u).
+* \Phi(u)=\begin{cases}0&|s_{l(u)}-s_{r(u)}|\le1,\\|s_{l(u)}-s_{r(u)}|&\text{jinak}.\end{cases}
 Označme velikosti těžší a lehčí části $L,R$. Protože vrchol $u$ počítáme také, je $L+R=s_u-1$. Při porušení $L>\alpha s_u$ odtud vychází
 : D_u&=L-R=2L-s_u+1
 : &>(2\alpha-1)s_u+1.
@@ -146,6 +148,6 @@ Rozdíl je tedy větší než jedna, takže se skutečně uplatní druhá větev
 Součet velikostí podstromů je nejvýše $n(h+1)$, protože každý prvek přispívá jen svým předkům a sobě. Pro maximální velikost $N$ během posloupnosti je počáteční potenciál $O(n_0\log(N+2))$. Celková práce je $O((n_0+k)\log(N+2))$.
 # Shrnutí
 |Struktura a operace|Nejhorší případ|Amortizovaně
-|Pole, PUSH a POP|$O(n+1)$|$O(1)$
+|Pole, INSERT a DELETE|$O(n+1)$|$O(1)$
 |BB[α], FIND|$O(\log(n+2))$|$O(\log(n+2))$
 |BB[α], INSERT a DELETE|$O(n+1)$|$O(\log(n+2))$

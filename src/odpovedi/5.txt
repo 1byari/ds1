@@ -8,45 +8,45 @@ Je dána konečná posloupnost požadavků $s_1,\ldots,s_k$ na stránky stejné 
 # Přesné znění věty
 !theorem|Sleator a Tarjan, 1985|Nechť $P_{\rm LRU}>P_{\rm OPT}\ge1$ jsou kapacity vyjádřené v počtech stránek a $F_{\rm LRU},F_{\rm OPT}$ počty přenosů při zpracování téže posloupnosti. Pak platí následující nerovnost.
 = F_{\rm LRU}\le\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}F_{\rm OPT}+P_{\rm OPT}.
-Pišme $p=P_{\rm LRU}$, $q=P_{\rm OPT}$ a $\rho=p/(p-q)$. Koeficient $\rho$ je konečný díky $p>q$ a je větší než jedna. Aditivní člen $q$ nezávisí na délce posloupnosti.
+Pro opakující se faktor zavedeme pomocné označení $\rho$. Obě kapacity ponecháme ve značení věty.
+= \rho=\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}>1.
+V plném úseku značíme počty přenosů $F'_{\rm LRU},F'_{\rm OPT}$ a v posledním úseku $F''_{\rm LRU},F''_{\rm OPT}$.
 # Pomocné tvrzení pro jeden úsek
-!theorem|Lemma|Na libovolném souvislém úseku, na němž má LRU právě $f\le p$ přenosů, provede OPT alespoň $f-q$ přenosů. Stav obou keší na začátku úseku může záviset na dosavadním průběhu.
+!theorem|Lemma|Na libovolném souvislém úseku, na němž má LRU právě $f\le P_{\rm LRU}$ přenosů, provede OPT alespoň $f-P_{\rm OPT}$ přenosů. Stav obou keší na začátku úseku může záviset na dosavadním průběhu.
 **Důkaz.** Nejprve ukážeme, že úsek obsahuje alespoň $f$ různých požadovaných stránek. Jestliže se při všech přenosech LRU načítaly navzájem různé stránky, plyne tvrzení přímo. Jinak zvolme stránku $x$, kterou LRU načetla v úseku dvakrát.
-Po přístupu je $x$ nejnovější stránkou. Aby ji LRU před dalším načtením vyřadila, muselo se od posledního přístupu k $x$ před vyřazením požadovat alespoň $p$ různých jiných stránek včetně stránky, jejíž načtení vyvolalo vyřazení. Opakované požadavky na tutéž jinou stránku nezvyšují počet různých stránek novějších než $x$. V úseku se tedy objevilo alespoň $p\ge f$ různých stránek.
-Na začátku úseku mohlo být v keši OPT nejvýše $q$ z nich. Každou další musí OPT během úseku alespoň jednou načíst. Dostáváme $F_{\rm OPT}^{(I)}\ge\max\{0,f-q\}$, což dokazuje lemma.
+Po přístupu je $x$ nejnovější stránkou. Aby ji LRU před dalším načtením vyřadila, muselo se od posledního přístupu k $x$ před vyřazením požadovat alespoň $P_{\rm LRU}$ různých jiných stránek včetně stránky, jejíž načtení vyvolalo vyřazení. Opakované požadavky na tutéž jinou stránku nezvyšují počet různých stránek novějších než $x$. V úseku se tedy objevilo alespoň $P_{\rm LRU}\ge f$ různých stránek.
+Na začátku úseku mohlo být v keši OPT nejvýše $P_{\rm OPT}$ z nich. Každou další musí OPT během úseku alespoň jednou načíst. Počet přenosů OPT je tedy alespoň $\max\{0,f-P_{\rm OPT}\}$, což dokazuje lemma.
 # Rozklad posloupnosti
-Úsek ukončíme vždy bezprostředně po $p$-tém přenosu LRU od jeho začátku. Zbytek tvoří poslední, případně prázdný úsek. Keše na hranicích nemažeme. Hranice určuje počet přenosů LRU, nikoli počet požadavků.
+Úsek ukončíme vždy bezprostředně po $P_{\rm LRU}$-tém přenosu LRU od jeho začátku. Zbytek tvoří poslední, případně prázdný úsek. Keše na hranicích nemažeme. Hranice určuje počet přenosů LRU, nikoli počet požadavků.
 @Konstrukce úseků
 f ← 0
-pro každý požadavek s v původním pořadí:
-    zpracuj s strategií LRU
+pro i = 1, …, k:
+    zpracuj sᵢ strategií LRU
     pokud došlo k přenosu: f ← f + 1
-    pokud f = p:
+    pokud f = P_LRU:
         uzavři plný úsek
         f ← 0
 zpracuj zbývající úsek v odhadu samostatně
 @
-**Plné úseky.** Pro každý takový úsek $I$ máme podle lemmatu $F_{\rm OPT}^{(I)}\ge p-q$. Proto
-Protože $p>q$, můžeme násobit kladným koeficientem $\rho=p/(p-q)$. Dělíme rozdílem kapacit, nikoli počtem výpadků.
-: \rho F_{\rm OPT}^{(I)}&\ge\frac{p}{p-q}(p-q)
-: &=p=F_{\rm LRU}^{(I)}.
-
-**Poslední úsek.** Pro zbytek $J$ s $r<p$ přenosy nelze automaticky požadovat $p-q$ přenosů OPT. Z lemmatu přímo dostaneme
-: F_{\rm OPT}^{(J)}&\ge r-q,
-: F_{\rm LRU}^{(J)}=r&\le F_{\rm OPT}^{(J)}+q
-: &\le\rho F_{\rm OPT}^{(J)}+q.
-Poslední krok využívá $\rho\ge1$ a nezápornost počtu výpadků. I pro $r<q$ zůstává odhad platný, jen dolní mez $r-q$ je pak slabší než nula.
-
-**Sečtení.** Označme množinu plných úseků $\mathcal P$. Jednotlivé úseky jsou disjunktní a pokrývají celou posloupnost. Každý přenos každé strategie je započten právě jednou. Příplatek $q$ použijeme jen u posledního úseku.
-Pišme krátce $L_I=F_{\rm LRU}^{(I)}$ a $O_I=F_{\rm OPT}^{(I)}$, obdobně pro $J$. Nejdříve rozdělíme součet, pak použijeme obě různé meze.
-: F_{\rm LRU}&=\sum_{I\in\mathcal P}L_I+L_J
-: &\le\sum_{I\in\mathcal P}\rho O_I+\rho O_J+q
-: &=\rho\left(\sum_{I\in\mathcal P}O_I+O_J\right)+q.
+**Plné úseky.** V každém takovém úseku je $f=P_{\rm LRU}$. Pomocné tvrzení dává dolní mez. Vynásobíme ji kladným faktorem $\rho$.
+: F'_{\rm OPT}&\ge P_{\rm LRU}-P_{\rm OPT},
+: \rho F'_{\rm OPT}&\ge\rho(P_{\rm LRU}-P_{\rm OPT})
+: &=P_{\rm LRU}=F'_{\rm LRU}.
+Krátíme kladným rozdílem kapacit. Nepotřebujeme dělit naměřeným počtem přenosů.
+**Poslední úsek.** Nyní $f=F''_{\rm LRU}<P_{\rm LRU}$. Lemma dá slabší odhad, který platí i pro prázdný zbytek.
+: F''_{\rm OPT}&\ge F''_{\rm LRU}-P_{\rm OPT},
+: F''_{\rm LRU}&\le F''_{\rm OPT}+P_{\rm OPT}
+: &\le\rho F''_{\rm OPT}+P_{\rm OPT}.
+Poslední krok využívá $\rho\ge1$ a nezápornost počtu přenosů. Při $F''_{\rm LRU}<P_{\rm OPT}$ je první dolní mez záporná, ale stále platí.
+**Sečtení.** Součty s čárkou vedeme přes všechny plné úseky. Každý přenos je v právě jednom úseku. Člen s dvojitou čárkou se vyskytne pouze jednou.
+: F_{\rm LRU}&=\sum F'_{\rm LRU}+F''_{\rm LRU}
+: &\le\sum\rho F'_{\rm OPT}+\rho F''_{\rm OPT}+P_{\rm OPT}
+: &=\rho\left(\sum F'_{\rm OPT}+F''_{\rm OPT}\right)+P_{\rm OPT}.
 Výraz v závorce je počet výpadků jediné strategie OPT na celé posloupnosti. Na hranicích úseků její keš nevyprazdňujeme.
-* F_{\rm LRU}\le\frac{p}{p-q}F_{\rm OPT}+q.
+* F_{\rm LRU}\le\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}F_{\rm OPT}+P_{\rm OPT}.
 
 Tím je věta dokázána i v případě, že nevznikl žádný plný úsek.
 # Důsledek a interpretace
-!theorem|Dvojnásobná kapacita|Při $p=2q$ platí $\rho=2$ a $F_{\rm LRU}\le2F_{\rm OPT}+q$. Při pevném poměru $p/q>1$ je koeficient konstantní.
-= \rho=\frac{2q}{2q-q}=\frac{2q}{q}=2\qquad(q>0).
-Srovnáváme dvě různé kapacity. Pro $p=q$ nelze ve větě dělit nulou ani z ní odvodit faktor dvě. Má-li analyzovaný algoritmus asymptoticky stejný počet přenosů OPT při kapacitách $M$ a $M/2$, můžeme pro LRU s kapacitou $M$ využít odhad OPT pro poloviční keš a přičíst uvedený počáteční člen.
+!theorem|Dvojnásobná kapacita|Při $P_{\rm LRU}=2P_{\rm OPT}$ platí $\rho=2$ a $F_{\rm LRU}\le2F_{\rm OPT}+P_{\rm OPT}$. Při pevném poměru $P_{\rm LRU}/P_{\rm OPT}>1$ je koeficient konstantní.
+= \rho=\frac{2P_{\rm OPT}}{2P_{\rm OPT}-P_{\rm OPT}}=\frac{2P_{\rm OPT}}{P_{\rm OPT}}=2\qquad(P_{\rm OPT}>0).
+Srovnáváme dvě různé kapacity. Pro $P_{\rm LRU}=P_{\rm OPT}$ nelze ve větě dělit nulou ani z ní odvodit faktor dvě. Má-li analyzovaný algoritmus asymptoticky stejný počet přenosů OPT při kapacitách $M$ a $M/2$, můžeme pro LRU s kapacitou $M$ využít odhad OPT pro poloviční keš a přičíst uvedený počáteční člen.

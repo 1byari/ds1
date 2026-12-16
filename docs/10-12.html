@@ -2902,7 +2902,7 @@
 <div class="box proof"><div class="label">Pramen odpovědi</div><div class="copy"><p>V dostupné sadě L01–L09 chybí přednáška k tomuto tématu. Odpověď vychází z oddílu 9.4 poznámek Martina Mareše, zejména z pasáží o zásobníku, problému ABA a bezpečném uvolňování paměti.</p></div></div>
 
 <h2 id="reprezentace-a-atomicka-operace">Reprezentace a atomická operace</h2>
-<div class="box def"><div class="label">Zásobník LIFO</div><div class="copy"><p>PUSH přidá prvek na vrchol. POP odebere a vrátí naposledy vložený dosud neodebraný prvek. Reprezentací je jednosměrný spojový seznam. Sdílený atomický registr head ukazuje na první uzel, prázdný zásobník má head = NIL. Uzel obsahuje hodnotu a odkaz next.</p></div></div>
+<div class="box def"><div class="label">Zásobník LIFO</div><div class="copy"><p>PUSH přidá prvek na vrchol. POP odebere a vrátí naposledy vložený dosud neodebraný prvek. Reprezentací je jednosměrný spojový seznam. Sdílený atomický registr stack.head ukazuje na první uzel, prázdný zásobník má stack.head = NIL. Uzel obsahuje hodnotu a odkaz next.</p></div></div>
 
 <p>Obyčejné načtení hlavy a následný zápis nejsou dohromady atomické. Pokud dva procesy přečtou tutéž hlavu a oba ji bez ověření nahradí vlastním uzlem, druhý zápis může ztratit první vložení.</p>
 
@@ -2911,19 +2911,19 @@
 <p>Uvažujeme model atomických registrů z poznámek. Nejprve předpokládáme, že každé vložení používá nový uzel a žádný čtený uzel se předčasně neuvolní. Následně ukážeme, proč jsou tyto předpoklady důležité.</p>
 
 <h2 id="push-a-pop">PUSH a POP</h2>
-<div class="box alg"><div class="label">PUSH nového uzlu u</div><div class="copy"><pre><code>opakuj:
-    h ← atomicky načti head
-    u.next ← h
-    pokud CAS(head,h,u) = h:
+<div class="box alg"><div class="label">PUSH nového uzlu n</div><div class="copy"><pre><code>opakuj:
+    h ← atomicky načti stack.head
+    n.next ← h
+    pokud CAS(stack.head,h,n) = h:
         vrať úspěch</code></pre></div></div>
 
 <p>Dokud se CAS nezdaří, patří uzel výhradně vkládajícímu procesu. Zápis do jeho odkazu proto nemění sdílený seznam. Po neúspěchu se musí znovu načíst hlava a přepsat i odkaz next. Po úspěšném zveřejnění už vkládající proces odkaz v uzlu nemění.</p>
 
 <div class="box alg"><div class="label">POP s výslovným ošetřením prázdného seznamu</div><div class="copy"><pre><code>opakuj:
-    h ← atomicky načti head
+    h ← atomicky načti stack.head
     pokud h = NIL: vrať PRÁZDNÝ
     s ← h.next
-    pokud CAS(head,h,s) = h:
+    pokud CAS(stack.head,h,s) = h:
         vrať h</code></pre></div></div>
 
 <p>Úspěšné odebrání nahradí hlavu jejím následníkem. Pokud se mezitím hlava změnila na jinou adresu, CAS nic nezapíše. Proces znovu načte oba odkazy. Větev pro NIL doplňuje základní zápis z poznámek, aby se nečetlo pole prázdného ukazatele.</p>
@@ -2952,7 +2952,7 @@
 <h2 id="jak-odlisit-dve-pouziti-teze-adresy">Jak odlišit dvě použití téže adresy</h2>
 <p><strong>Verzování.</strong> Ukládáme společně ukazatel a čítač změn. Dvojici čteme atomicky a každá úspěšná změna hlavy zvýší verzi. Potřebujeme atomický CAS nad celou dvojicí. Dvě samostatná porovnání nestačí.</p>
 
-<div class="box alg"><div class="label">Změna hlavy pomocí širokého CAS</div><div class="copy"><pre><code>(h,v) ← atomicky načti dvojici (head,version)
+<div class="box alg"><div class="label">Změna hlavy pomocí širokého CAS</div><div class="copy"><pre><code>(h,v) ← atomicky načti dvojici (stack.head, stack.head_version)
 připrav nový odkaz s podle operace
 pokud WCAS(dvojice,(h,v),(s,v+1)) selže:
     opakuj od načtení dvojice</code></pre></div></div>
@@ -2968,33 +2968,33 @@ pokud WCAS(dvojice,(h,v),(s,v+1)) selže:
 <h2 id="zivotnost-uzlu-a-hazard-pointers">Životnost uzlů a hazard pointers</h2>
 <p>Verze neřeší čtení již uvolněné paměti. Proces může načíst <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math>, jiný proces jej odpojí a uvolní a první teprve poté čte <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0002E;</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></mrow></math>. Ani pozdější neúspěšný CAS nemůže toto čtení napravit.</p>
 
-<p>Každý proces má vlastní veřejně čitelné místo HP pro ochranu uzlu. Než přečte jeho obsah, zveřejní adresu a znovu ověří hlavu. Odpojené uzly čekají na seznamu k pozdějšímu uvolnění. V této variantě je do té doby ani znovu nevkládáme.</p>
+<p>Každý proces má vlastní veřejně čitelné místo hp pro ochranu uzlu. Než přečte jeho obsah, zveřejní adresu a znovu ověří hlavu. Odpojené uzly čekají na seznamu k pozdějšímu uvolnění. V této variantě je do té doby ani znovu nevkládáme.</p>
 
 <div class="box alg"><div class="label">POP s ochranou odkazu v modelu atomických registrů</div><div class="copy"><pre><code>opakuj:
-    h ← head
+    h ← stack.head
     pokud h = NIL:
-        HP ← NIL
+        hp ← NIL
         vrať PRÁZDNÝ
-    HP ← h
-    pokud head ≠ h:
-        HP ← NIL
+    hp ← h
+    pokud stack.head ≠ h:
+        hp ← NIL
         pokračuj
     s ← h.next
-    pokud CAS(head,h,s) = h:
-        HP ← NIL
+    pokud CAS(stack.head,h,s) = h:
+        hp ← NIL
         vrať h vlastníkovi k pozdějšímu vyřazení
-    HP ← NIL</code></pre></div></div>
+    hp ← NIL</code></pre></div></div>
 
 <p>Při úklidu pořídíme snímek ochranných ukazatelů až po vyřazení kontrolovaných uzlů. Uvolníme jen uzly, které ve snímku nejsou. Pokud proces stihl potvrdit platnost hlavy před odpojením, jeho ochrana byla zveřejněna již před tímto odpojením a trvá po dobu čtení. Pokud se opozdil se zveřejněním, opakovaná kontrola mu zabrání číst mezitím odpojený uzel. Předpokládáme uspořádání atomických kroků jako v modelu poznámek.</p>
 
 <h2 id="dve-nezavisle-podminky-spravnosti-pop">Dvě nezávislé podmínky správnosti POP</h2>
 <p>V okamžiku čtení odkazu next musí být uzel fyzicky dostupný. V okamžiku úspěšného CAS musí dříve načtený následník stále patřit k logicky témuž výskytu uzlu. První podmínka se týká životnosti paměti, druhá platnosti pozorovaného stavu.</p>
 
-<p><strong>Případ před zveřejněním ochrany.</strong> Proces načte adresu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math>, ale jiný ji odpojí dříve, než ji první zapíše do HP. První nesmí použít <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0002E;</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></mrow></math> bez opětovné kontroly. Při změně hlavy pokus opakuje. V základním modelu zde nepovolujeme okamžité znovuvkládání téhož uzlu.</p>
+<p><strong>Případ před zveřejněním ochrany.</strong> Proces načte adresu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math>, ale jiný ji odpojí dříve, než ji první zapíše do hp. První nesmí použít <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x0002E;</mo><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></mrow></math> bez opětovné kontroly. Při změně hlavy pokus opakuje. V základním modelu zde nepovolujeme okamžité znovuvkládání téhož uzlu.</p>
 
-<p><strong>Případ po úspěšné kontrole.</strong> Proces zveřejnil HP a znovu přečetl tutéž hlavu. Pokud jiný proces odpojí uzel až nyní, musí kontrola před uvolněním respektovat již zveřejněný ukazatel. Čtení odkazu je bezpečné, ale CAS může selhat. To je přípustný výsledek pokusu.</p>
+<p><strong>Případ po úspěšné kontrole.</strong> Proces zveřejnil hp a znovu přečetl tutéž hlavu. Pokud jiný proces odpojí uzel až nyní, musí kontrola před uvolněním respektovat již zveřejněný ukazatel. Čtení odkazu je bezpečné, ale CAS může selhat. To je přípustný výsledek pokusu.</p>
 
-<p><strong>Proč samotný čítač referencí vyžaduje opatrnost.</strong> Mezi načtením ukazatele a zvýšením čítače nesmí dojít k uvolnění samotné paměti čítače. Opakované ověření hlavy řeší platnost odkazu až po získání ochrany. Právě zde je výhoda samostatného pole HP, jehož buňky existují nezávisle na právě odpojovaném uzlu.</p>
+<p><strong>Proč samotný čítač referencí vyžaduje opatrnost.</strong> Mezi načtením ukazatele a zvýšením čítače nesmí dojít k uvolnění samotné paměti čítače. Opakované ověření hlavy řeší platnost odkazu až po získání ochrany. Právě zde je výhoda samostatného pole hp, jehož buňky existují nezávisle na právě odpojovaném uzlu.</p>
 
 <h2 id="pokrok-a-slozitost">Pokrok a složitost</h2>
 <div class="box theorem"><div class="label">Lock-free, nikoli wait-free</div><div class="copy"><p>Každý neúspěšný CAS na hlavě svědčí o mezilehlé úspěšné změně jiným procesem. Při pokračujících pokusech tedy postupuje systém jako celek. Jednotlivý proces může opakovaně prohrávat a nemá zaručený počet vlastních kroků do dokončení.</p></div></div>
@@ -3010,7 +3010,7 @@ pokud WCAS(dvojice,(h,v),(s,v+1)) selže:
 <h2 id="doplnujici">Doplňující otázky a odpovědi</h2>
 <div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>
 
-<details class="ustni" id="dotaz-1"><summary><span class="cislo">01</span><span>Jak se CAS liší od obyčejného testu následovaného zápisem?</span></summary><div class="reseni"><p>U dvou instrukcí může jiný proces změnit head po úspěšném testu a před zápisem. Zápis by jeho změnu přepsal. CAS spojí porovnání a podmíněnou změnu do jediného atomického kroku, do kterého nelze vsunout další změnu stejného registru.</p><a class="doklad" href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=103">M. Mareš · s. 103 ↗</a></div></details>
+<details class="ustni" id="dotaz-1"><summary><span class="cislo">01</span><span>Jak se CAS liší od obyčejného testu následovaného zápisem?</span></summary><div class="reseni"><p>U dvou instrukcí může jiný proces změnit stack.head po úspěšném testu a před zápisem. Zápis by jeho změnu přepsal. CAS spojí porovnání a podmíněnou změnu do jediného atomického kroku, do kterého nelze vsunout další změnu stejného registru.</p><a class="doklad" href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=103">M. Mareš · s. 103 ↗</a></div></details>
 
 <details class="ustni" id="dotaz-2"><summary><span class="cislo">02</span><span>Co se stane, když dvě operace PUSH přečtou stejnou hlavu?</span></summary><div class="reseni"><p>První úspěšný CAS zveřejní svůj uzel. Druhý porovnává se starou adresou a při změně hlavy selže. Po novém načtení musí také přepsat next svého soukromého uzlu. Jinak by přeskočil právě vložený prvek.</p><p>Označme původní obsah <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> a vkládané hodnoty <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi></mrow></math>. Vyhraje-li nejprve <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math>, musí druhý proces navázat svůj nový uzel na uzel s <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math>. Po úspěšném opakování je pořadí od vrcholu</p><div class="rovnice"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>S</mi><mi>&#x027F6;</mi><mi>x</mi><mo>&#x000B7;</mo><mi>S</mi><mi>&#x027F6;</mi><mi>y</mi><mo>&#x000B7;</mo><mi>x</mi><mo>&#x000B7;</mo><mi>S</mi><mo>&#x0002E;</mo></mrow></math></div><p>Původní odkaz druhého procesu přímo na <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> by první vložení vynechal.</p><a class="doklad" href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=104">M. Mareš · s. 104 ↗</a></div></details>
 
@@ -3030,7 +3030,7 @@ pokud WCAS(dvojice,(h,v),(s,v+1)) selže:
 
 <details class="ustni" id="dotaz-10"><summary><span class="cislo">10</span><span>Jak může jedno vlákno opakovaně prohrát bez zablokování systému?</span></summary><div class="reseni"><p>Po každém jeho čtení hlavy může jiné vlákno dokončit změnu těsně před jeho CAS. První pokus za pokusem selhává, ale ostatní úspěšně mění zásobník. To je přímo rozdíl mezi postupem systému a postupem jednotlivce.</p><a class="doklad" href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=108">M. Mareš · s. 108 ↗</a></div></details>
 
-<details class="ustni" id="dotaz-11"><summary><span class="cislo">11</span><span>Který předpoklad o paměti je skryt v důkazu publikace uzlu?</span></summary><div class="reseni"><p>Kdo pozoruje novou hlavu, musí vidět i dříve inicializovanou hodnotu a odkaz next. Stejnou pozornost vyžaduje pořadí zveřejnění HP a následné kontroly. Samotný matematický zápis CAS nenahrazuje pravidla paměťového modelu konkrétního jazyka a procesoru.</p><a class="doklad" href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=108">M. Mareš · s. 108 ↗</a></div></details>
+<details class="ustni" id="dotaz-11"><summary><span class="cislo">11</span><span>Který předpoklad o paměti je skryt v důkazu publikace uzlu?</span></summary><div class="reseni"><p>Kdo pozoruje novou hlavu, musí vidět i dříve inicializovanou hodnotu a odkaz next. Stejnou pozornost vyžaduje pořadí zveřejnění hp a následné kontroly. Samotný matematický zápis CAS nenahrazuje pravidla paměťového modelu konkrétního jazyka a procesoru.</p><a class="doklad" href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=108">M. Mareš · s. 108 ↗</a></div></details>
 
 <h2 id="prameny-a-souvisejici-vyklad">Prameny a související výklad</h2>
 <ul class="prameny"><li><a href="https://mj.ucw.cz/vyuka/dsnotes/ds.pdf#page=102">Martin Mareš · Lecture notes on data structures, s. 102–108</a></li></ul>

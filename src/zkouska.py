@@ -17,7 +17,7 @@ def tex(s,display=False):
  return v
 def line(t):
  a=t.split('$');assert len(a)%2==1,t
- return ''.join(tex(s) if i%2 else re.sub(r'\*\*(.*?)\*\*',r'<strong>\1</strong>',E(s)) for i,s in enumerate(a))
+ return ''.join(tex(s) if i%2 else re.sub(r'\*\*(.*?)\*\*',r'<strong>\1</strong>',E(s).replace("{dollar}", "&#36;")) for i,s in enumerate(a))
 def box(ty,h,b):
  return f'<div class="box {ty}"><div class="label">{E(h)}</div><div class="copy">{b}</div></div>'
 def equation(rows, result=False):
@@ -93,6 +93,13 @@ for i,q in enumerate(questions,1):
  index.append(f'<div class="chap examrow"><b>{i:02}</b><div><a href="{key}.html">{E(title)}</a><small>{E(q)}</small><a class="naotazky" href="{key}.html#doplnujici">{len(answers)} doplňujících otázek →</a></div></div>')
  md=['# '+ttl,f'<span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page={i}">Zkušební list {i} z 12 ↗</a></span>',box('zadani','Zadání',f'<p>{E(q)}</p>')]
  md.append(f'<a class="cvicit" href="#doplnujici">Procvičit ústní zkoušku · {len(answers)} otázek ↓</a>')
+ notation_pages={1:[(1,17),(1,19),(1,26)],2:[(2,6),(2,11),(2,15)],3:[(3,3),(3,6),(3,9),(3,16)],4:[(4,2),(4,12),(4,14),(4,17),(4,20)],5:[(4,24),(4,26)],6:[(5,3),(5,7),(5,17),(5,21)],7:[(6,3),(6,5),(6,9),(6,11),(6,17)],8:[(6,5),(7,2),(7,9),(7,24)],9:[(6,5),(7,12),(7,15)],10:[(6,5),(8,12),(8,16),(8,17),(8,19)],11:[(9,2),(9,13),(9,16),(9,19),(9,20)]}
+ if i in notation_pages:
+  anchors=[]
+  for lecture,pg in notation_pages[i]:
+   pdf=next((D/'pdf').glob(f'L{lecture:02}-*handout.pdf')).name
+   anchors.append(f'<a href="pdf/{pdf}#page={pg}">L{lecture:02} · s. {pg}</a>')
+  md.append('<div class="meta znacky">Značení v přednáškách J. Finka &nbsp; '+' &nbsp; / &nbsp; '.join(anchors)+'</div>')
  marker={5:'Důsledek a interpretace',9:'Analýza pro plně náhodnou funkci',10:'Mazání a složitost',12:'Pokrok a složitost'}.get(i,'Shrnutí')
  start='# '+marker
  assert start in txt

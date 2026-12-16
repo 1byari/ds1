@@ -6,7 +6,7 @@ Nezávislost a lineární přidávání
 **Snížení řádu.** Pro $k\le |U|$ doplníme $k-1$ klíčů dalším odlišným klíčem. Sečteme pravděpodobnosti přes jeho $m$ možných výstupů. Jevy jsou disjunktní a součet je nejvýše $m\cdot c/m^k=c/m^{k-1}$. Dostáváme $(k-1,c)$-nezávislost.
 **Od dvojic ke kolizím.** Pro různé $x,y$ sečteme přes společnou přihrádku. Z $(2,c)$-nezávislosti plyne
 Označme $E$ jev $h(x)=h(y)$. Pro různá $z$ jsou odpovídající jevy disjunktní.
-: \Pr[E]&=\sum_{z\in[m]}\Pr[h(x)=z,h(y)=z]
+: P[E]&=\sum_{z\in[m]}P[h(x)=z,h(y)=z]
 : &\le\sum_{z\in[m]}\frac{c}{m^2}
 : &=m\frac{c}{m^2}=\frac cm.
 
@@ -30,37 +30,44 @@ po úplném průchodu použij pro vložení volnou značku, nebo zvětši tabulk
 DELETE může zanechat značku. Hledání ji musí překročit, jinak by se vzdálenější klíč mohl jevit jako nepřítomný. Druhá možnost prochází zbytek souvislého úseku a přesouvá zpět ty klíče, jejichž cesta vede přes vzniklou mezeru. Značky se započítávají do obsazení, dokud je neodstraníme přestavbou.
 # Analýza pro plně náhodnou funkci
 !theorem|Tvrzení|Pro pevné $c>1$, $m\ge cn$ a úplně náhodné hešování má lineární přidávání při standardní konstrukci z prázdné tabulky očekávanou konstantní cenu operace. Konstanta závisí na rezervě v tabulce. Jeden dlouhý úsek může mít lineární délku.
-Analyzujme tabulku vytvořenou vložením pevné množiny bez značek. Pro cyklický interval $T$ délky $t$ nechť $X$ počítá klíče, jejichž **domovská** pozice padne do $T$. Je součtem nezávislých indikátorů se střední hodnotou $\mu=nt/m\le t/c$. Pro $t\ge1$ a $\mu>0$ použijeme Chernoffův odhad s prahem $t$ a poměrem $t/\mu$.
+Analyzujme tabulku vytvořenou vložením pevné množiny bez značek. Pro cyklický interval $T$ délky $t$ nechť $X$ počítá klíče, jejichž **domovská** pozice padne do $T$. Označme indikátory zásahu do $T$ jako $X_i$ a pravděpodobnost přesně $t$ zásahů jako $p_t$.
+: X&=\sum_{i=1}^{n}X_i,
+: p_t&=P[X=t]\le P[X\ge t].
+Součet nezávislých indikátorů má střední hodnotu $\mu=nt/m\le t/c$. Pro $t\ge1$ a $\mu>0$ použijeme Chernoffův odhad s prahem $t$ a poměrem $t/\mu$.
 Položme $\delta=t/\mu-1>0$. V Chernoffově nerovnosti je potom $(1+\delta)\mu=t$ a $\delta\mu=t-\mu$. Dosadíme oba vztahy ještě před odhadem střední hodnoty.
-: \Pr[X\ge t]&\le\left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu
+: P[X\ge t]&\le\left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu
 : &=e^{t-\mu}\left(\frac{\mu}{t}\right)^t.
 Označme pravou stranu $F(\mu)$. Abychom mohli nahradit $\mu$ větším číslem, musíme ověřit monotónnost celého součinu.
 : \ln F(\mu)&=t-\mu+t\ln(\mu/t),
 : \frac{d}{d\mu}\ln F(\mu)&=-1+t/\mu\ge0.
 Tedy pro $0<\mu\le t/c<t$ máme
-: \Pr[X\ge t]&\le F(\mu)\le F(t/c)
+: P[X\ge t]&\le F(\mu)\le F(t/c)
 : &=e^{t-t/c}(1/c)^t
 : &=\left(\frac{e^{1-1/c}}c\right)^t=q^t.
 
 Je-li $\mu=0$, je $X=0$ skoro jistě. Pro konvergenci následujících řad ještě potřebujeme $q<1$. Funkce $u(c)=\ln c-1+1/c$ má $u(1)=0$ a $u'(c)=(c-1)/c^2>0$ pro $c>1$. Proto $\ln q=-u(c)<0$ a $0<q<1$.
 
 # Od počtu klíčů k délce hledání
-Začněme v pevné přihrádce $b$. Nechť $K$ je počet obsazených míst před první volnou přihrádkou. Při $K=k>0$ začíná celý souvislý obsazený úsek na $b-s$ pro nějaké $s\ge0$ a končí na $b+k-1$. Před ním je volná pozice. Žádný z jeho $k+s$ klíčů ji nemohl přeskočit. Domovské pozice všech těchto klíčů proto patří do daného intervalu.
+Jako na snímku L07, s. 15, platí
+= q=\left(\frac{e^{c-1}}{c^c}\right)^{1/c}=\frac{e^{1-1/c}}c.
+Začněme v pevné přihrádce $b$. Označme $p'_k$ pravděpodobnost, že prvních $k$ přihrádek od $b$ je obsazených a $b+k$ je první volná. V tomto případě pro $k>0$ začíná celý souvislý obsazený úsek na $b-s$ pro nějaké $s\ge0$ a končí na $b+k-1$. Před ním je volná pozice. Žádný z jeho $k+s$ klíčů ji nemohl přeskočit. Domovské pozice všech těchto klíčů proto patří do daného intervalu.
 Sjednotíme možnosti pro $s$. Pro danou délku je pravý kraj pevný, takže pro každé $s$ uvažujeme jen jeden interval. Konečný součet zvětšíme na nekonečný.
-Pro pevné $k\ge1$ označme $E_s$ jev, že do uvedeného intervalu délky $k+s$ míří alespoň $k+s$ klíčů. Prodloužíme pouze součet číselných mezí, nikoli délku intervalu v tabulce.
-: \Pr[K=k]&\le\sum_{s=0}^{m-k}\Pr[E_s]
+V tabulce bez smazání přes levou volnou hranici nemohl žádný klíč přejít. Také přes pravou volnou hranici žádný klíč z intervalu neodešel. U celého obsazeného úseku proto počet domovských pozic uvnitř odpovídá přesně jeho délce.
+Pro pevné $k\ge1$ označme $E_s$ jev, že do uvedeného intervalu délky $k+s$ míří přesně $k+s$ klíčů. Z úplné náhodnosti plyne $P[E_s]=p_{s+k}$. Prodloužíme pouze součet číselných mezí, nikoli délku intervalu v tabulce.
+: p'_k&\le\sum_{s=0}^{m-k}P[E_s]
+: &=\sum_{s=0}^{m-k}p_{s+k}
 : &\le\sum_{s=0}^{m-k}q^{k+s}
 : &\le q^k\sum_{s=0}^{\infty}q^s=\frac{q^k}{1-q}.
 ## Od rozdělení ke střední hodnotě
 Hodnota $k=0$ do střední hodnoty nic nepřidá. Každou pravděpodobnost pro $k\ge1$ nahradíme právě odvozenou mezí.
-: \mathbb E[K]&=\sum_{k\ge1} k\Pr[K=k]
+: \sum_{k=0}^{m}kp'_k&=\sum_{k=1}^{m} kp'_k
 : &\le\frac{1}{1-q}\sum_{k\ge1}kq^k.
 Pro $0<q<1$ můžeme uvnitř poloměru konvergence derivovat geometrickou řadu člen po členu. Násobením $q$ obnovíme původní exponent.
 : \sum_{k=0}^{\infty}q^k&=\frac1{1-q},
 : \sum_{k=1}^{\infty}kq^{k-1}&=\frac1{(1-q)^2},
 : \sum_{k=1}^{\infty}kq^k&=\frac{q}{(1-q)^2}.
 Po dosazení přibude třetí faktor $1-q$ ve jmenovateli.
-* \mathbb E[K]\le\frac1{1-q}\cdot\frac{q}{(1-q)^2}=\frac q{(1-q)^3}.
+* \sum_{k=0}^{m}kp'_k\le\frac1{1-q}\cdot\frac{q}{(1-q)^2}=\frac q{(1-q)^3}.
 Za poslední test volného místa přičteme jedna. Nový klíč má domovskou pozici nezávislou na uložených klíčích. Úspěšné hledání v tabulce bez mazání zopakuje nejvýše cestu svého vložení. Líná varianta DELETE po vyhledání jen zapíše značku. Při opravě přesuny pracujeme až k první volné přihrádce. Pro dlouhé posloupnosti s mazáním je třeba řídit skutečné zaplnění včetně značek.
 # Shrnutí
-Důkaz využívá koncentraci počtu klíčů v celém intervalu. Samotný párový odhad kolizí ji nezajišťuje. Pro $m\ge(1+\varepsilon)n$ přednáška uvádí ostřejší odhad $O(1/\varepsilon^2)$ pro úplně náhodné i tabulkové hešování. Výše odvozená mez dokazuje konstantnost pro pevnou rezervu, nikoli tento ostřejší řád.
+Důkaz využívá koncentraci počtu klíčů v celém intervalu. Samotný párový odhad kolizí ji nezajišťuje. Pro $m\ge(1+\epsilon)n$ přednáška uvádí ostřejší odhad $O(1/\epsilon^2)$ pro úplně náhodné i tabulkové hešování. Výše odvozená mez dokazuje konstantnost pro pevnou rezervu, nikoli tento ostřejší řád.

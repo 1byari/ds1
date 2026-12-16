@@ -46,12 +46,12 @@ Výběr z haldy stojí $O(\log K)$ na prvek a úroveň. Větší větvení sniž
 # Přímá transpozice
 Matici $A$ rozměru $k\times k$ ukládáme po řádcích. Každou dvojici mimo diagonálu stačí vyměnit jednou.
 @Transpozice na místě
-pro i = 0, …, k−1:
-    pro j = i+1, …, k−1:
-        vyměň A[i,j] a A[j,i]
+pro i = 1, …, k:
+    pro j = i+1, …, k:
+        Swap(Aᵢⱼ, Aⱼᵢ)
 @
 ~04-15-1|Uložení matice po řádcích a hranice paměťových bloků
-Přístup k $A[i,j]$ je souvislý, kdežto $A[j,i]$ přeskakuje vždy celý řádek. Pro $B<k$ leží prvky jednoho sloupce v různých blocích. Na začátku $i$-tého kroku při číslování od jedné může keš uchovat nejvýše $P$ z $k-i$ potřebných bloků sloupce. I OPT proto potřebuje alespoň
+Přístup k $A_{ij}$ je souvislý, kdežto $A_{ji}$ přeskakuje vždy celý řádek. Pro $B<k$ leží prvky jednoho sloupce v různých blocích. Na začátku $i$-tého kroku při číslování od jedné může keš uchovat nejvýše $P$ z $k-i$ potřebných bloků sloupce. I OPT proto potřebuje alespoň
 = \sum_{i=1}^k\max\{0,k-i-P\}
 přenosů. Pro $P<k$ položme $d=k-P$. Kladné členy odpovídají $i=1,\ldots,d-1$. Substitucí $j=d-i$ obrátíme pořadí.
 : \sum_{i=1}^{d-1}(d-i)&=\sum_{j=1}^{d-1}j=\frac{d(d-1)}2
@@ -61,25 +61,31 @@ Při $P\ge k$ je každý člen původního součtu nulový.
 Pokud například $P\le k/2$, je to spolu s triviální horní mezí $\Theta(k^2)$. Samotná podmínka $P<k$ pro tento závěr z uvedeného součtu nestačí.
 # Bloková transpozice se znalostí B
 Rozdělíme matici na čtverce strany $z=B$. Diagonální čtverce transponujeme uvnitř. Každou dvojici mimo diagonálu zpracujeme společně. Na okrajích rozsahy ořízneme.
-@Blokový postup
-pro i = 0, B, 2B, … < k:
-    pro j = i, i+B, … < k:
-        pro r = i, …, min(k,i+B)−1:
-            pro s = max(j,r+1), …, min(k,j+B)−1:
-                vyměň A[r,s] a A[s,r]
+@Blokový postup se z = B
+pro i = 0, z, 2z, … < k:
+    pro j = i, i+z, … < k:
+        pro ii = i, …, min(k,i+z)−1:
+            pro jj = max(j,ii+1), …, min(k,j+z)−1:
+                Swap(A[ii,jj], A[jj,ii])
+
 @
 Jeden úsek délky $B$ protne nejvýše dva bloky i bez zarovnání. Dva čtverce tedy potřebují nejvýše $4B$ bloků. Za předpokladu $M\ge4B^2$ je lze držet současně. Pro $k\ge B$ stojí $O((k/B)^2)$ dvojic po $O(B)$ přenosech celkem $O(k^2/B)$. Pro $k<B$ je celá matice souvislá a vejde se do keše.
 # Rekurzivní transpozice bez znalosti B
 @Dvě vzájemně související procedury
-T(A):
+transpose_on_diagonal(A):
     je-li A malá: transponuj ji přímo a skonči
     rozděl A na čtyři kvadranty
-    T(A₁₁), T(A₂₂), S(A₁₂,A₂₁)
+    transpose_on_diagonal(A₁₁)
+    transpose_on_diagonal(A₂₂)
+    transpose_and_swap(A₁₂,A₂₁)
 
-S(A,C):
-    jsou-li části malé: vyměň A[i,j] s C[j,i] pro všechna i,j a skonči
+transpose_and_swap(A,B):
+    jsou-li části malé: vyměň A[i,j] s B[j,i] pro všechna i,j a skonči
     rozděl obě části ve vzájemně odpovídajících rozměrech
-    S(A₁₁,C₁₁), S(A₁₂,C₂₁), S(A₂₁,C₁₂), S(A₂₂,C₂₂)
+    transpose_and_swap(A₁₁,B₁₁)
+    transpose_and_swap(A₁₂,B₂₁)
+    transpose_and_swap(A₂₁,B₁₂)
+    transpose_and_swap(A₂₂,B₂₂)
 @
 Rekurze pracuje s pohledy do původního pole. Procedura S vymění části a současně je transponuje. Prohození indexů kvadrantů je přesně záměnou řádku a sloupce, což dokazuje správnost indukcí podle velikosti.
 !proof|Analýza při vysoké keši|Předpokládejme $M\ge4B^2$ a $k\ge B$. Rozbor zastavíme na první úrovni se stranou $z\le B$. Při přesném půlení je $B/2<z\le B$.

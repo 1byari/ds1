@@ -3,12 +3,19 @@ Tabulkové a kukačkové hešování, separované řetězce
 06-01 07-01 07-02 08-01
 %hash
 # Tabulkové hešování
-Předpokládejme $|U|=2^w$, $m=2^\ell$ a $d\ge2$ dělí $w$. Klíč rozložíme na $d$ částí po $w/d$ bitech. Pro každou část vytvoříme vlastní tabulku nezávislých rovnoměrných $\ell$-bitových čísel. Všechny položky ve všech tabulkách jsou nezávislé.
-= h(x)=T_1[x_1]\oplus T_2[x_2]\oplus\cdots\oplus T_d[x_d].
+Předpokládejme $u=2^w$, $m=2^l$ a $d\ge2$ dělí $w$. Klíč rozložíme na $d$ částí $x^1,\ldots,x^d$ po $w/d$ bitech. Pro každou část vytvoříme vlastní tabulku nezávislých rovnoměrných $l$-bitových čísel. Všechny položky ve všech tabulkách jsou nezávislé.
+= T_i:[2^{w/d}]\to M,\qquad M=[2^l].
+* h(x)=T_1(x^1)\oplus\cdots\oplus T_d(x^d).
 Operace $\oplus$ je bitový XOR. Připravíme $d\,2^{w/d}$ náhodných položek. Výpočet vyžaduje $d$ přístupů a $d-1$ operací XOR, tedy konstantní čas pro pevné $d$.
 ~07-04-0|Příklad z přednášky pro 12 bitů rozdělených na čtyři trojice
 # Přesná síla nezávislosti
 **Dva klíče.** Najdeme souřadnici, v níž se liší. Zafixujeme všechny tabulkové položky kromě dvou různých buněk této souřadnice, které klíče používají. Každý výsledek je XOR pevné hodnoty s jednou nezávislou rovnoměrnou hodnotou. Libovolná dvojice tedy nastane s pravděpodobností $1/m^2$.
+U klíčů $x_1,x_2$ rozlišujeme index klíče dole a index části nahoře. Zvolme $i$ tak, aby $x_1^i\ne x_2^i$. Funkce $h_i$ vynechává právě $i$-tou tabulku.
+= h_i(x)=\bigoplus_{j\ne i}T_j(x^j).
+Při pevných ostatních tabulkách je podmínka na první výstup ekvivalentní jediné podmínce na neodkrytou buňku.
+: h(x_1)=z_1&\iff h_i(x_1)\oplus T_i(x_1^i)=z_1
+: &\iff T_i(x_1^i)=z_1\oplus h_i(x_1).
+Pro $x_2$ dostaneme jinou buňku téže tabulky. Obě jsou nezávislé i po zafixování ostatních tabulek.
 **Tři klíče.** V souřadnici, kde se všechny tři hodnoty neshodují, se alespoň jedna z nich vyskytne právě jednou. Ponecháme její buňku neodkrytou. Výsledky druhých dvou klíčů na ní nezávisí a jako dvojice mají pravděpodobnost $1/m^2$. Po odkrytí ostatních buněk má zbývající klíč stále pravděpodobnost $1/m$ pro každý předepsaný výstup. Celkem dostáváme $1/m^3$. Tím je dokázána silná 3-nezávislost.
 **Čtyři klíče.** Zvolme první dvě části postupně $(0,0),(1,0),(0,1),(1,1)$ a zbývající části nulové. Každá použitá buňka se ve společném XOR objeví suděkrát. Proto
 = h(x_1)\oplus h(x_2)\oplus h(x_3)\oplus h(x_4)=0.
@@ -26,9 +33,10 @@ opakuj nejvýše ⌈6 log m⌉ krát:
     vyměň x a T[pos]
     pokud pos = h₁(x): pos ← h₂(x)
     jinak: pos ← h₁(x)
-znovu sestav tabulku s novými funkcemi ze všech prvků T i z x
+rehash()    # obnov tabulku ze všech prvků, které zůstaly v T
+INSERT(x)   # vlož poslední vytlačený prvek
 @
-Po výměně je nově uložený klíč na dovolené pozici. V ruce zůstává jediný vytlačený klíč, pro nějž zkoušíme druhou pozici. Opakování může vytvořit cyklus. Přehešování proto musí zahrnout i poslední vytlačený prvek a případně zvětšit tabulku.
+Po výměně je nově uložený klíč na dovolené pozici. V ruce zůstává jediný vytlačený klíč, pro nějž zkoušíme druhou pozici. Opakování může vytvořit cyklus. Při rehash() případně zvětšíme tabulku a obnovíme její obsah. Poslední vytlačený prvek není v tabulce, proto jej vložíme samostatným voláním INSERT(x).
 ~07-08-5|Jedno vložení po třech přesunech a případ, kdy řetězec přesunů nevede k volné pozici
 !theorem|Výsledek z přednášky L07, s. 11|Při $m\ge2cn$ pro pevné $c>1$ a při předpokladu $\lceil6\log n\rceil$-nezávislosti uvedeném v přednášce je očekávaná práce vložení bez přehešování konstantní a očekávaný počet přehešování při $n$ vloženích je $O(1)$. Očekávaná amortizovaná cena vložení je $O(1)$. Přednáška tento výsledek uvádí bez důkazu.
 Při lineární velikosti tabulky stojí jedna kompletní obnova v očekávání lineární práci za příslušných předpokladů. Samostatné vložení proto nemá konstantní záruku v nejhorším případě. Pro tabulkové hešování uvádí přednáška stejný výsledek na základě jeho zvláštních vlastností. Ze samotné 3-nezávislosti neplyne.
@@ -36,10 +44,10 @@ Při lineární velikosti tabulky stojí jedna kompletní obnova v očekávání
 Přihrádka $j$ obsahuje seznam všech $y\in S$ s $h(y)=j$. FIND prochází jediný seznam. INSERT po případné kontrole duplicity přidá položku a DELETE nalezenou položku odpojí.
 Pro pevné $x$ počítejme příspěvek každého $y\ne x$ indikátorem rovnosti hešů. Samotné $x$ přispívá nejvýše jedničkou. Použijeme linearitu střední hodnoty. Nechť $I_y$ je jedna při kolizi $y$ s $x$ a nula jinak. Označme $S'=S\setminus\{x\}$ a délku prohledávaného řetězce $L$.
 : L&=\mathbf{1}_{x\in S}+\sum_{y\in S'} I_y,
-: \mathbb E[L]&=\mathbf{1}_{x\in S}+\sum_{y\in S'}\mathbb E[I_y]
-: &\le1+\sum_{y\in S'}\Pr[h(y)=h(x)]
+: E[L]&=\mathbf{1}_{x\in S}+\sum_{y\in S'}E[I_y]
+: &\le1+\sum_{y\in S'}P[h(y)=h(x)]
 : &\le1+|S'|\frac cm\le1+\frac{cn}{m}.
-Prostřední krok vychází z $\mathbb E[I_y]=1\cdot\Pr[I_y=1]+0\cdot\Pr[I_y=0]$. Univerzalitu použijeme až v posledním řádku, kde už jsou klíče různé.
+Prostřední krok vychází z $E[I_y]=1\cdot P[I_y=1]+0\cdot P[I_y=0]$. Univerzalitu použijeme až v posledním řádku, kde už jsou klíče různé.
 
 Nezávislost jednotlivých kolizí není pro tento součet nutná. Při $m=\Omega(n)$ a konstantním $c$ je očekávaná délka konstantní. Při neznámém počtu položek udržujeme $m/4\le n\le m$ půlením a zdvojováním. Po obnově jsme poblíž polovičního zaplnění, takže se lineární práce rozloží mezi lineárně mnoho změn.
 # Shrnutí

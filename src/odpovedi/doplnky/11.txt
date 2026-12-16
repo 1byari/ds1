@@ -1,8 +1,8 @@
 # Dvourozměrný dotaz jako přesný rozklad množiny
-Pro dotaz $[a_1,b_1]\times[a_2,b_2]$ nechť $V$ obsahuje kořeny maximálních převzatých podstromů první dimenze a $C$ samostatně kontrolované body hraničních cest, jejichž první souřadnice vyhovuje. Při výběru každého celého podstromu se v něm již v první dimenzi nesestupuje. Proto jsou množiny $S_v$ pro $v\in V$ po dvou disjunktní a žádná neobsahuje bod z $C$.
+Pro dotaz $\langle a_1,b_1\rangle\times\langle a_2,b_2\rangle$ nechť $V$ obsahuje kořeny maximálních převzatých podstromů první dimenze a $C$ samostatně kontrolované body hraničních cest, jejichž první souřadnice vyhovuje. Při výběru každého celého podstromu se v něm již v první dimenzi nesestupuje. Proto jsou množiny $S_v$ pro $v\in V$ po dvou disjunktní a žádná neobsahuje bod z $C$.
 Pro druhou souřadnici definujme $R_v(t)$ jako počet bodů v $S_v$ s hodnotou nejvýše $t$ a $R_v^-(t)$ jako počet bodů s hodnotou ostře menší než $t$. Označme $A$ příspěvek celých podstromů a $B$ příspěvek samostatně testovaných bodů. Levou mez intervalu zahrneme tak, že odečteme pouze hodnoty ostře menší než $a_2$.
 : A&=\sum_{v\in V}(R_v(b_2)-R_v^-(a_2)),
-: B&=\sum_{p\in C}\mathbf{1}_{[a_2,b_2]}(p_2),
+: B&=\sum_{p\in C}\mathbf{1}_{\langle a_2,b_2\rangle}(p_2),
 : \mathrm{COUNT}(Q)&=A+B.
 
 Každou hodnost získáme jedním sestupem v příslušném druhém stromu. Při přechodu doprava přičteme velikost levého podstromu a samotný vrchol. Rozlišení ostré a neostré nerovnosti zajistí zahrnutí obou hranic. V první dimenzi je $O(\log n)$ převzatých podstromů a každý vyžaduje dvě logaritmická hledání. Celkem tedy $O(\log^2 n)$.

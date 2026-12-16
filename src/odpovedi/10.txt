@@ -3,7 +3,7 @@ Bloomovy filtry
 06-01 08-03 08-04 08-05
 %hash
 # Přibližná reprezentace množiny
-Rozlišíme řád nezávislosti systému a počet použitých funkcí. Počet funkcí filtru nyní označíme $k$. Máme množinu $S$ s $n$ různými prvky, bitové pole $M$ délky $m$ inicializované nulami a funkce $h_1,\ldots,h_k$ s hodnotami v $[m]$.
+Rozlišíme řád nezávislosti systému a počet použitých funkcí. V tomto oddílu $M$ označuje bitové pole, jeho pozice indexujeme prvky $[m]$. Počet funkcí filtru nyní označíme $k$. Máme množinu $S$ s $n$ různými prvky, bitové pole $M$ délky $m$ inicializované nulami a funkce $h_1,\ldots,h_k$ s hodnotami v $[m]$.
 @Operace nad jednou tabulkou
 INSERT(x):
     pro i = 1, …, k: M[hᵢ(x)] ← 1
@@ -19,29 +19,29 @@ Chybu definujeme pro pevné $y\notin S$ jako pravděpodobnost kladné odpovědi 
 Pro 1-univerzální systém nastává falešně kladná odpověď právě při kolizi alespoň s jedním uloženým prvkem. Použijeme sjednocovací odhad bez předpokladu nezávislosti jednotlivých kolizí.
 = E_x=\{h(x)=h(y)\}.
 Falešně kladná odpověď pro $y\notin S$ nastane právě tehdy, když nastane alespoň jeden z jevů $E_x$. Jejich průniky mohou být neprázdné, proto součet dává horní mez.
-: \Pr\left[\bigcup_{x\in S}E_x\right]&\le\sum_{x\in S}\Pr[E_x]
+: P\left[\bigcup_{x\in S}E_x\right]&\le\sum_{x\in S}P[E_x]
 : &\le\sum_{x\in S}\frac1m=\frac nm.
 
-Pro požadovanou chybu nejvýše $\varepsilon$ stačí $m\ge n/\varepsilon$. V příkladu z přednášky při $n=10^6$ a $\varepsilon=0{,}01$ potřebujeme podle této záruky $10^8$ bitů.
+Pro požadovanou chybu nejvýše $\epsilon$ stačí $m\ge n/\epsilon$. V příkladu z přednášky při $n=10^6$ a $\epsilon=0{,}01$ potřebujeme podle této záruky $10^8$ bitů.
 # Více samostatných tabulek
-Použijeme $k$ polí po $2n$ bitech. V každém poli nastavujeme jednu pozici určenou jeho funkcí. Dotaz přijmeme pouze při kladném výsledku ve všech polích. Zvolíme vzájemně nezávislé funkce, každou alespoň z 1-univerzálního systému. Pro pevné $S,y$ jsou pak chyby různých tabulek nezávislé, protože každá závisí jen na své funkci.
-= \Pr[\mathrm{chyba}]\le (1/2)^k\le\varepsilon,\qquad k=\lceil\log_2(1/\varepsilon)\rceil.
+Použijeme $k$ polí $M_1,\ldots,M_k$ po $2n$ bitech, celkem $m=2nk$. V poli $M_i$ pracujeme s funkcí $h_i$. V každém poli nastavujeme jednu pozici určenou jeho funkcí. Dotaz přijmeme pouze při kladném výsledku ve všech polích. Na snímku L08, s. 16, volíme nezávisle funkce z $(k,1)$-nezávislého systému. Pro $k\ge2$ stačí v každé tabulce využít důsledek pro dvojice, tedy 1-univerzalitu. Je-li $k=1$, požadujeme 1-univerzalitu přímo, protože samotná rovnoměrnost jednotlivých hodnot ke kontrole kolizí nestačí. Pro pevné $S,y$ jsou pak chyby různých tabulek nezávislé, protože každá závisí jen na své funkci.
+= P[\mathrm{chyba}]\le (1/2)^k\le\epsilon,\qquad k=\lceil\log_2(1/\epsilon)\rceil.
 Pro milion prvků a chybu jedno procento vychází $k=7$. Celkem stačí 14 milionů bitů. Násobení pravděpodobností zde využívá nezávislou volbu jednotlivých funkcí. Univerzalita jediné funkce sama tento krok neospravedlňuje.
 # Více funkcí v jednom poli
-Předpokládejme úplně náhodné nezávislé funkce. Při $kn$ nezávislých volbách konkrétní bit zůstane nulový s přesnou pravděpodobností
+Předpokládejme úplně náhodné nezávislé funkce. Pro přesnou hodnotu před aproximací zavedeme pomocně $p_0$. Symbol $p$ ponecháme pro exponenciální aproximaci z přednášky. Při $kn$ nezávislých volbách konkrétní bit zůstane nulový s přesnou pravděpodobností
 = p_0=\left(1-\frac1m\right)^{kn}.
 Každá volba mine bit s pravděpodobností $1-1/m$. Nezávislost voleb dovoluje tyto pravděpodobnosti násobit. Pro $m>1$ přepíšeme mocninu pomocí logaritmu. Pro velké $m$ použijeme rozvoj $\ln(1-x)=-x+O(x^2)$ v nule.
 : \ln p_0&=kn\ln(1-1/m)
 : &=-\frac{kn}{m}+O\left(\frac{kn}{m^2}\right).
-Je-li $kn/m^2$ malé, zanedbáním chyby v exponentu získáme $p_0\approx e^{-kn/m}$.
+Je-li $kn/m^2$ malé, zanedbáním chyby v exponentu získáme $p_0\approx e^{-kn/m}=:p$.
 **Druhá aproximace.** Nechť $Z$ je počet nastavených bitů. Každý z $m$ indikátorů nastavení má střední hodnotu $1-p_0$. Linearitou dostáváme
-= \mathbb E[Z]=m(1-p_0).
+= E[Z]=m(1-p_0).
 Pro pevný nevložený klíč a dané pole zasáhne každý nezávislý dotaz jedničku s pravděpodobností $Z/m$. Nejdříve podmíníme stavem pole a potom zprůměrujeme přes jeho možné stavy.
-: \Pr[\mathrm{chyba}\mid Z]&=(Z/m)^k,
-: f(k)&=\mathbb E[(Z/m)^k].
+: P[\mathrm{chyba}\mid Z]&=(Z/m)^k,
+: f(k)&=E[(Z/m)^k].
 Až nyní nahradíme náhodný podíl jeho průměrem a poté použijeme exponenciální aproximaci.
-: f(k)&\approx(\mathbb E[Z]/m)^k
-: &=(1-p_0)^k\approx(1-e^{-kn/m})^k.
+: f(k)&\approx(E[Z]/m)^k
+: &=(1-p_0)^k\approx(1-p)^k.
 Obsazenosti bitů společného pole obecně nejsou nezávislé. Tento vzorec proto nelze vydávat za přesnou rovnost ani za předchozí rigorózní horní mez pro oddělené tabulky.
 # Optimální počet funkcí
 Uvažujme reálné $k>0$ a $m,n>0$. Píšeme $\widetilde f$ pro aproximaci, abychom ji odlišili od přesné chyby. Substituce $p=e^{-kn/m}$ převádí kladná $k$ na $0<p<1$.
@@ -59,15 +59,17 @@ Jmenovatel je kladný. Čitatel označme $D(p)$. Při $p=1/2$ se jeho členy rov
 : D''(p)&=\frac1{1-p}-\frac1p=\frac{2p-1}{p(1-p)}.
 Na $(0,1/2)$ je druhá derivace záporná. Protože $p\ln p$ jde v nule k nule, můžeme spojitě doplnit $D(0)=0$. Přísně konkávní funkce leží uvnitř intervalu nad spojnicí nulových hodnot $D(0)$ a $D(1/2)$. Proto je tam $D>0$. Ze symetrie $D(1-p)=-D(p)$ je na $(1/2,1)$ záporná. Funkce $g$ nejprve roste a pak klesá.
 ## Od maxima k počtu bitů
-Dosadíme $p=1/2$ zpět do vztahu pro $k$ a do aproximace chyby.
+Optimální hodnotu počtu funkcí $k$ v tomto výpočtu odlišíme pomocnou hvězdičkou. Dosadíme $p=1/2$ zpět do vztahu pro $k$ a do aproximace chyby.
 : k_*&=-\frac mn\ln(1/2)=\frac mn\ln2,
 : \widetilde f(k_*)&=(1-1/2)^{k_*}=2^{-k_*}.
-Má-li být tato hodnota rovna $\varepsilon\in(0,1)$, logaritmujeme a vynásobíme obě strany číslem $-1$.
-: \ln\varepsilon&=-k_*\ln2,
-: \ln(1/\varepsilon)&=\frac mn(\ln2)^2.
+Má-li být tato hodnota rovna $\epsilon\in(0,1)$, logaritmujeme a vynásobíme obě strany číslem $-1$.
+: \ln\epsilon&=-k_*\ln2,
+: \ln(1/\epsilon)&=\frac mn(\ln2)^2.
 Pro spojitý model tedy dostáváme
-* m=\frac{n\ln(1/\varepsilon)}{(\ln2)^2},\qquad k_*=\log_2(1/\varepsilon).
-Přibližně polovina bitů má zůstat nulová. Pro pevné $m,n$ vybereme lepší z kladných celočíselných sousedů $k_*$. Pro cílovou chybu přednáška volí $k=\lceil\log_2(1/\varepsilon)\rceil$ a $m=\lceil kn/\ln2\rceil$.
+* m=\frac{n\ln(1/\epsilon)}{(\ln2)^2},\qquad k_*=\log_2(1/\epsilon).
+Ve značení přednášky má tedy optimální volba tvar
+* k=\frac mn\ln2,\qquad (1-p)^k=2^{-k}.
+Přibližně polovina bitů má zůstat nulová. Pro pevné $m,n$ vybereme lepší z kladných celočíselných sousedů $k_*$. Pro cílovou chybu přednáška volí $k=\lceil\log_2(1/\epsilon)\rceil$ a $m=\lceil kn/\ln2\rceil$.
 # Mazání a složitost
 Vynulováním sdíleného bitu bychom mohli způsobit falešně zápornou odpověď jinému prvku. Counting Bloom filtr používá malé čítače. Za každé vložení příslušné čítače zvýšíme, při odstranění odpovídajícího výskytu je snížíme. Dotaz vyžaduje kladnost všech čítačů. Mazat smíme skutečně vložený výskyt. Samotná kladná odpověď filtru jeho přítomnost nedokazuje. Čítače nesmějí přetéct.
 |Varianta|Paměť bez popisu funkcí|Čas operace
