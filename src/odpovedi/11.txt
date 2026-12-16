@@ -25,6 +25,15 @@ vrať v
 @
 Jeden bod se v daném $i$-stromu vyskytne jednou. Do další dimenze se zkopíruje pro každého předka svého vrcholu včetně vrcholu samotného, tedy nejvýše $O(\log n)$-krát. Indukcí leží ve všech $i$-stromech v $O(\log^{i-1}n)$ kopiích. Součet přes body a pevný počet dimenzí dává $O(n\log^{d-1}n)$ paměti.
 Samotný $i$-strom velikosti $s$ pro $i<d$ stojí bez přidružených stromů $O(s\log s)$, neboť na každé úrovni stačí lineární výběr mediánů a rozdělení. Přes všechny stromy této dimenze získáme $O(n\log^i n)$. Poslední dimenzi stavíme ze seřazených částí lineárně v počtu jejích vrcholů. Pro $d\ge2$ je celkový čas $O(n\log^{d-1}n)$ včetně počátečního třídění.
+## Součet přes dimenze
+Pišme $L=\max\{1,\log_2 n\}$ pro $n\ge1$ a $N_i$ pro celkový počet kopií bodů v dimenzi $i$. Každá kopie přispívá do přidružených stromů všech svých předků včetně vlastního vrcholu. Na cestě je nejvýše $CL$ vrcholů, kde $C$ je konstanta vyvážení.
+: N_1&=n,
+: N_{i+1}&\le CL\,N_i,
+: N_i&\le n(CL)^{i-1}.
+Pro pevné $d$ je každý z $d$ členů nejvýše řádu poslední horní meze. Pro paměť a pro stavbu při $d\ge2$ tak zvlášť vyjde
+: \sum_{i=1}^d N_i&=O(nL^{d-1}),
+: \sum_{i=1}^{d-1}O(LN_i)+O(N_d)&=O(nL^{d-1}).
+V poslední dimenzi už nenásobíme $L$, protože seřazené pořadí při dělení zachováváme.
 # Vyhodnocení dotazu
 V $i$-stromu již všechny body splňují předchozí souřadnice. Je-li hodnota v kořeni příliš malá, pokračujeme pouze vpravo. Je-li příliš velká, pouze vlevo. První vrchol uvnitř intervalu rozdělí hledání na levou a pravou hraniční cestu.
 @QUERY(v,i) a levá hranice
@@ -49,13 +58,25 @@ RIGHT pracuje zrcadlově. Při překročení $b_i$ jde doleva, jinak zkontroluje
 **COVER.** Prázdný podstrom ignorujeme. Pro $i<d$ spustíme QUERY v jeho přidruženém stromu pro $i+1$. Při $i=d$ vypíšeme celý podstrom. Pro COUNT místo výpisu samostatného bodu přičteme jedničku a místo výpisu celého posledního podstromu přičteme jeho uloženou velikost.
 !proof|Správnost|V levé větvi již platí horní mez díky rozdělujícímu vrcholu. Pokud bod navíc splňuje dolní mez, celý jeho pravý podstrom leží uvnitř v dané souřadnici. Při nesplnění dolní meze lze celý levý podstrom vyloučit. Symetricky postupujeme napravo. Přijaté podstromy a samostatné body jsou disjunktní a přesně pokrývají vyhovující body v aktuální souřadnici. Indukce přes zbývající dimenze dává úplnost bez duplicit.
 # Čas dotazu
-V jednom stromu sledujeme nejvýše dvě hraniční cesty a předáme $O(\log n)$ podstromů. Při $j$ zbývajících dimenzích tak pro režii platí $T_1=O(\log n)$ a $T_j=O(\log n)+O(\log n)T_{j-1}$. Odtud COUNT stojí $O(\log^d n)$. Konečné výpisy jsou disjunktní, proto QUERY stojí $O(\log^d n+k)$. Přednáška uvádí pro statické vyhledávání s fractional cascading také $O(\log^{d-1}n+k)$ pro $d\ge2$ při stejné asymptotické paměti.
+Na každé ze dvou hraničních cest můžeme na jedné úrovni předat nejvýše jeden celý sourozenecký podstrom. Cesty mají délku $O(L)$, takže vznikne nejvýše $CL$ poddotazů. V každém z nich zbývá o jednu dimenzi méně.
+: T_1&=O(L),
+: T_j&\le O(L)+CL\,T_{j-1}.
+Indukčně předpokládejme $T_{j-1}=O(L^{j-1})$. Režie za samotný průchod se přičítá jednou, cenu poddotazu násobíme jejich počtem.
+: T_j&\le O(L)+CL\cdot O(L^{j-1})
+: &=O(L)+O(L^j)=O(L^j).
+Při COUNT stačí sečíst uložené počty. Při QUERY každý vypsaný bod patří právě jednomu konečnému výpisu. Mají-li výpisy délky $k_t$, pak $\sum_t k_t=k$, takže čas na výstup přičteme jen jednou.
+* T_{\mathrm{COUNT}}=O(L^d),\qquad T_{\mathrm{QUERY}}=O(L^d+k).
+Přednáška uvádí pro statické vyhledávání s fractional cascading také $O(\log^{d-1}n+k)$ pro $d\ge2$ při stejné asymptotické paměti.
 # INSERT, DELETE a přebudování
 Každý vyhledávací strom implementujeme jako BB[α]-strom s pevnou konstantou $1/2<\alpha<1$. Při vložení projdeme cestu podle aktuální souřadnice, zvýšíme velikosti a vložíme bod také do všech přidružených stromů, jejichž množina se zvětšila. Při mazání provedeme opačnou změnu. Při náhradě vrcholu následníkem musíme sledovat, který bod skutečně opustil který podstrom. Nad nahrazeným vrcholem mizí mazaný bod, na cestě k odpojenému následníkovi pod ním mizí následník.
 Pokud syn překročí $\alpha s_u$, přebudujeme podstrom $u$ včetně všech přidružených struktur. Samotná změna ukazatelů by nezajistila správnost množin $S_v$.
 !proof|Amortizovaná cena|U vrcholu $u$ v $i$-stromu je cena přestavby $O(s_u\log^{d-i}s_u)$. V poslední dimenzi získáme seřazené pole symetrickým průchodem. Po vyvážení se velikosti synů liší nejvýše o jedna. Nové porušení proto vyžaduje $\Omega(s_u)$ změn v daném podstromu. Na jednu změnu připadá $O(\log^{d-i}n)$ práce za tento vrchol.
-Navštívíme $O(\log^{i-1}n)$ stromů dimenze $i$ a v každém $O(\log n)$ vrcholů. Sečtením příspěvků dostáváme
-= \sum_{i=1}^{d}O(\log^{i-1}n)\,O(\log n)\,O(\log^{d-i}n)=O(\log^d n).
+Navštívíme $O(\log^{i-1}n)$ stromů dimenze $i$ a v každém $O(\log n)$ vrcholů. Pro jednu dimenzi dostáváme součin počtu stromů, délky cesty a podílu na přestavbě v jednom vrcholu.
+: C_i&=O(L^{i-1})\cdot O(L)\cdot O(L^{d-i})
+: &=O(L^{(i-1)+1+(d-i)})=O(L^d).
+Exponent tedy nezávisí na $i$. Sčítáme přes dimenze, nikoli přes dalších $L$ úrovní. Ty už zahrnuje prostřední faktor.
+* \sum_{i=1}^{d}C_i=O(dL^d)=O(L^d).
+
 Jde o amortizovanou mez pro pevné $d$. Jedna změna může vyvolat přebudování celého stromu.
 # Shrnutí
 |Veličina pro pevné $d\ge2$|Mez

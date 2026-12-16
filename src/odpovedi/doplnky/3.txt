@@ -4,6 +4,9 @@
 **Volba reprezentace.** U stromu s daty v listech nesmí nalezení rovného oddělovače ukončit hledání hodnoty. Oddělovač určuje směr. Po změně maxima podstromu je třeba aktualizovat odpovídající hranici výše, i když se počet synů nezměnil.
 ?03:03|Odkud se bere podmínka $b\ge2a-1$?|Po vložení dělíme $b+1$ synů na dvě skupiny s alespoň $a$ syny. To vyžaduje $b+1\ge2a$. Při mazání slučujeme $a-1$ synů s $a$ sousedními, tedy potřebujeme $2a-1\le b$. Obě opravy vedou ke stejné podmínce.
 ?03:18|Proč musí mít preventivní opravy ještě jedno místo navíc?|Před vložením štěpíme dosud přípustný vrchol s $b$ syny. Před mazáním slučujeme dva vrcholy, které mají ještě oba $a$ synů. V obou případech potřebujeme $b\ge2a$. Pro strom (2,3) proto tato konkrétní varianta selže, pro (2,4) funguje.
+Rozdíl mezi opravou před vložením a po něm je právě jeden syn. Obě nové části potřebují alespoň $a$ synů.
+: b+1\ge2a&\iff b\ge2a-1,
+: b\ge2a&\iff b-a\ge a.
 ?03:10|Co přesně se přesouvá při půjčení od levého sourozence?|Jeho nejpravější syn se stane nejlevějším synem opravovaného vrcholu. V lineárním pořadí jde o dvě sousední oblasti. Po přesunu se změní hranice mezi nimi i místní seznamy oddělovačů. Přesun libovolného vzdálenějšího syna by pořadí porušil.
 ?03:17|Proč nemusíme kořeni přiřadit stejný potenciál?|Kořen může mít méně než $a$ synů. Upravujeme jej však nejvýše jednou za operaci. Při jeho rozdělení vznikne jen konstantně mnoho nových příspěvků omezené velikosti, při snížení výšky se příspěvek nového kořene vypustí. Tento rozdíl pokryje konstantní příplatek.
 ?03:11|Znamená konstantní počet štěpení konstantní cenu vložení?|Ne. Stále hledáme pozici v listu a na každé úrovni vybíráme syna. Navíc při proměnném $b$ může jediná oprava přesouvat $\Theta(b)$ položek. Věta o počtu štěpení měří jinou veličinu než čas celé operace.

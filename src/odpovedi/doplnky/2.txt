@@ -9,6 +9,10 @@ Nechť se při $k$ úspěšných přístupech každý klíč objeví $f_x\ge1$-k
 ?02:06|Proč potenciál obsahuje logaritmus?|Logaritmus převádí poměr velikostí před a po kroku na rozdíl hodností. U dvou disjunktních podstromů získáme z omezení součtu velikostí pokles o dvě v součtu logaritmů. Tento člen právě uhradí dvě rotace.
 ?02:06|Musí strom při změnách udržovat hodnoty s a Φ?|Pro běžnou implementaci SPLAY nikoli. Stačí rozpoznat vztah vrcholu, otce a děda a změnit odkazy. Hodnoty velikostí a potenciálů používáme při důkazu nad posloupností stavů. Mohou být známé až při zpětné analýze.
 ?02:07|Jak dokázat pomocné lemma pomocí Jensenovy nerovnosti?|Konkávnost logaritmu dává $(\log_2 a+\log_2 b)/2\le\log_2((a+b)/2)$. Monotónnost a $a+b\le c$ dávají horní mez $\log_2 c-1$. Po vynásobení dvěma dostaneme lemma. Rovnost vyžaduje $a=b=c/2$.
+Pro obě čísla zvolíme stejnou váhu $1/2$. Odčítaná jednička vzniká dělením argumentu logaritmu dvěma.
+: \frac{\log_2 a+\log_2 b}2&\le\log_2\frac{a+b}{2}
+: &\le\log_2\frac c2=\log_2 c-1.
+= \log_2 a+\log_2 b\le2\log_2 c-2.
 ?02:08|Proč se nemění potenciály vrcholů v zavěšených podstromech?|Celý zavěšený podstrom pouze změní otce svého kořene. Žádnému vrcholu uvnitř nepřibude ani neubude potomek. Také předci nad rotovanou oblastí mají stále stejnou množinu potomků. Ovlivněny jsou jen vrcholy účastnící se rotace.
 ?02:11|Proč nedostaneme příplatek jedna za každý krok?|Člen jedna zůstane po odhadu jednoduchého zig. Dvojité kroky mají díky lemmatu celou cenu dvou rotací pokrytou. Zig se provádí pouze v hloubce jedna a ihned ukončí SPLAY. Příplatek je proto nejvýše jeden za celý přístup.
 ?02:15|Co získáme, pokud opakovaně hledáme jen m prvků?|Pro $k$ hledání v podmnožině velikosti $m$ uvádí přednáška $O(n\log n+k+k\log m)$. První člen zohledňuje libovolný počáteční strom. Pro konstantní $m$ a dostatečně dlouhou posloupnost převládá lineární závislost na počtu přístupů.

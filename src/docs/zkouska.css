@@ -26,3 +26,15 @@
 .md-typeset .reseni p{margin:0}.md-typeset .reseni .doklad{margin-top:12px}
 @media(max-width:600px){.md-typeset .trenink{align-items:flex-start;flex-direction:column}.md-typeset details.ustni summary{font-size:15px;grid-template-columns:1.55em 1fr 1em;padding:12px 10px}.ustni .reseni{padding:12px}}
 @media print{.trenink,.cvicit,.naotazky{display:none!important}.md-typeset details.ustni{break-inside:avoid}.md-typeset details.ustni summary:after{display:none}}
+.md-typeset .rovnice{margin:1.15em auto;padding:.45em .2em;line-height:1.5;break-inside:avoid}
+.md-typeset .rovnice math{display:block math;math-style:normal;min-width:0;width:max-content;margin:auto;padding:.22em .4em;font-size:1.2em}
+.rovnice mtable.postup mtd{math-style:normal;padding:.3em .16em;text-align:left}
+.rovnice mtable.postup mtd:first-child{text-align:right}
+.rovnice mtable:not(.postup) mtd{text-align:left;padding:.32em .45em;math-style:normal}
+.md-typeset .rovnice.vysledek{width:fit-content;max-width:100%;padding:.46em .86em;border:1px solid var(--md-typeset-a-color);border-radius:6px;background:var(--md-code-bg-color)}
+.md-typeset .reseni p+p{margin-top:.85em}
+.md-typeset .reseni .rovnice{font-size:.96em}
+.md-typeset .reseni{min-width:0}
+.md-typeset h3{margin-top:1.65em;margin-bottom:.6em;line-height:1.45}
+.md-typeset h3:has(+p){font-weight:600}
+@media(max-width:600px){.md-typeset .rovnice math{font-size:1.05em;padding:.2em .08em}.md-typeset .rovnice.vysledek{padding:.35em}.md-typeset .rovnice{overscroll-behavior-x:contain}}

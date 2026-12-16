@@ -27,12 +27,26 @@ pro každý požadavek s v původním pořadí:
 zpracuj zbývající úsek v odhadu samostatně
 @
 **Plné úseky.** Pro každý takový úsek $I$ máme podle lemmatu $F_{\rm OPT}^{(I)}\ge p-q$. Proto
-= F_{\rm LRU}^{(I)}=p=\rho(p-q)\le\rho F_{\rm OPT}^{(I)}.
+Protože $p>q$, můžeme násobit kladným koeficientem $\rho=p/(p-q)$. Dělíme rozdílem kapacit, nikoli počtem výpadků.
+: \rho F_{\rm OPT}^{(I)}&\ge\frac{p}{p-q}(p-q)
+: &=p=F_{\rm LRU}^{(I)}.
+
 **Poslední úsek.** Pro zbytek $J$ s $r<p$ přenosy nelze automaticky požadovat $p-q$ přenosů OPT. Z lemmatu přímo dostaneme
-= F_{\rm LRU}^{(J)}=r\le F_{\rm OPT}^{(J)}+q\le\rho F_{\rm OPT}^{(J)}+q.
+: F_{\rm OPT}^{(J)}&\ge r-q,
+: F_{\rm LRU}^{(J)}=r&\le F_{\rm OPT}^{(J)}+q
+: &\le\rho F_{\rm OPT}^{(J)}+q.
+Poslední krok využívá $\rho\ge1$ a nezápornost počtu výpadků. I pro $r<q$ zůstává odhad platný, jen dolní mez $r-q$ je pak slabší než nula.
+
 **Sečtení.** Označme množinu plných úseků $\mathcal P$. Jednotlivé úseky jsou disjunktní a pokrývají celou posloupnost. Každý přenos každé strategie je započten právě jednou. Příplatek $q$ použijeme jen u posledního úseku.
-= F_{\rm LRU}\le\sum_{I\in\mathcal P}\rho F_{\rm OPT}^{(I)}+\rho F_{\rm OPT}^{(J)}+q=\rho F_{\rm OPT}+q.
+Pišme krátce $L_I=F_{\rm LRU}^{(I)}$ a $O_I=F_{\rm OPT}^{(I)}$, obdobně pro $J$. Nejdříve rozdělíme součet, pak použijeme obě různé meze.
+: F_{\rm LRU}&=\sum_{I\in\mathcal P}L_I+L_J
+: &\le\sum_{I\in\mathcal P}\rho O_I+\rho O_J+q
+: &=\rho\left(\sum_{I\in\mathcal P}O_I+O_J\right)+q.
+Výraz v závorce je počet výpadků jediné strategie OPT na celé posloupnosti. Na hranicích úseků její keš nevyprazdňujeme.
+* F_{\rm LRU}\le\frac{p}{p-q}F_{\rm OPT}+q.
+
 Tím je věta dokázána i v případě, že nevznikl žádný plný úsek.
 # Důsledek a interpretace
 !theorem|Dvojnásobná kapacita|Při $p=2q$ platí $\rho=2$ a $F_{\rm LRU}\le2F_{\rm OPT}+q$. Při pevném poměru $p/q>1$ je koeficient konstantní.
+= \rho=\frac{2q}{2q-q}=\frac{2q}{q}=2\qquad(q>0).
 Srovnáváme dvě různé kapacity. Pro $p=q$ nelze ve větě dělit nulou ani z ní odvodit faktor dvě. Má-li analyzovaný algoritmus asymptoticky stejný počet přenosů OPT při kapacitách $M$ a $M/2$, můžeme pro LRU s kapacitou $M$ využít odhad OPT pro poloviční keš a přičíst uvedený počáteční člen.

@@ -19,29 +19,61 @@ Dvojitý krok sníží hloubku $x$ o dvě. Jednoduchý krok nastane nejvýše je
 # Potenciál a pomocné lemma
 Označme $s(v)$ počet vrcholů v podstromu včetně $v$, $r(v)=\log_2 s(v)$ jeho potenciál a $\Phi=\sum_v r(v)$. Značení $r(v)$ odpovídá $\Phi(v)$ na snímcích. Čárka označuje stav po kroku. Počítáme jednotku za jednoduchou rotaci a amortizovanou cenu $A=T+\Phi'-\Phi$. Velikosti slouží pouze k analýze.
 !theorem|Lemma|Pro $a,b,c>0$ a $a+b\le c$ platí $\log_2 a+\log_2 b\le 2\log_2 c-2$.
-!proof|Důkaz|Z identity $4ab=(a+b)^2-(a-b)^2$ dostaneme $4ab\le c^2$. Logaritmování základem dvě a odečtení $\log_2 4=2$ dává tvrzení.
+!proof|Důkaz|Čtverec rozdílu je nezáporný. Předpoklad o součtu smíme umocnit, neboť obě strany jsou kladné.
+: 4ab&=(a+b)^2-(a-b)^2\le c^2,
+: \log_2(4ab)&\le 2\log_2 c,
+: 2+\log_2 a+\log_2 b&\le 2\log_2 c.
+Odečtením dvou dostaneme lemma. Právě tato dvojka později uhradí dvě rotace.
+
 V každém kroku označme $\Delta=r'(x)-r(x)\ge0$. Vrcholy mimo $x,p,g$ mají stejné množiny potomků jako dříve. Jejich příspěvky se proto odečtou.
 # Zig
 ~02-08-0|Zig. Otec p je kořen.
 Platí $r'(x)=r(p)$ a $r'(p)\le r'(x)$. Po zrušení stejných členů vyjde
-= A=1+r'(p)-r(x)\le 1+\Delta\le 1+3\Delta.
+: A&=1+r'(x)+r'(p)-r(x)-r(p)
+: &=1+r'(p)-r(x)
+: &\le1+r'(x)-r(x)=1+\Delta.
+Protože $\Delta\ge0$, lze pro společný odhad všech kroků použít i $1+3\Delta$.
+
 # Zig-zag
 ~02-09-0|Zig-zag. Vrchol x se dvakrát otočí nad svým aktuálním otcem.
 Máme $r'(x)=r(g)$. Nové podstromy $p$ a $g$ jsou disjunktní a oba leží pod $x$. Aplikací lemmatu na jejich velikosti dostáváme $r'(p)+r'(g)\le2r'(x)-2$. Před krokem platilo $r(p)\ge r(x)$. Proto
-= A=2+r'(p)+r'(g)-r(p)-r(x)\le 2\Delta\le 3\Delta.
+= \Phi'-\Phi=r'(p)+r'(g)-r(p)-r(x).
+V tomto rozdílu už se vyrušily $r'(x)$ a $r(g)$. Nejprve použijeme lemma, potom nahradíme odečítanou hodnost otce menší hodnotou.
+: A&=2+r'(p)+r'(g)-r(p)-r(x)
+: &\le 2+2r'(x)-2-r(p)-r(x)
+: &\le 2r'(x)-2r(x)=2\Delta\le3\Delta.
+
 # Zig-zig
 ~02-10-0|Zig-zig. Nejprve se otáčí otec p, poté x.
 Opět $r'(x)=r(g)$. Tentokrát jsou disjunktní původní podstrom $x$ a nový podstrom $g$. Oba jsou obsaženy v novém podstromu $x$, takže $r(x)+r'(g)\le 2r'(x)-2$. Navíc $r'(p)\le r'(x)$ a $r(p)\ge r(x)$. Dosazením dostáváme
-= A\le 2+r'(x)+(2r'(x)-2-r(x))-2r(x)=3\Delta.
+: A&=2+r'(p)+r'(g)-r(p)-r(x)
+: &\le2+r'(x)+r'(g)-2r(x).
+Z lemmatu nyní izolujeme jediný člen $r'(g)\le2r'(x)-2-r(x)$. Po dosazení se odečte stará hodnost $x$ ještě jednou.
+: A&\le2+r'(x)+2r'(x)-2-r(x)-2r(x)
+: &=3r'(x)-3r(x)=3\Delta.
+
 Rozhodující rozdíl mezi dvojitými kroky je ve volbě dvojice disjunktních podstromů. V případě zig-zig se porovnávají dva různé stavy stromu.
 # Součet přes celý SPLAY
 !theorem|Přístupové lemma|Je-li počáteční velikost podstromu $x$ rovna $s_0(x)$ a strom má $n$ vrcholů, amortizovaný počet rotací je nejvýše $1+3\log_2(n/s_0(x))$.
 Součet rozdílů hodností teleskopuje. Konečný podstrom $x$ obsahuje celý strom a jednotkový příplatek vznikne nejvýše jednou.
-= \sum_i A_i\le1+3\sum_i(r_i(x)-r_{i-1}(x))=1+3(\log_2 n-r_0(x)).
-Pro posloupnost $k$ přístupů platí $\sum_i T_i=\sum_i A_i+\Phi_0-\Phi_k$. Jelikož $0\le\Phi\le n\log_2 n$, skutečný čas pro libovolný počáteční strom je $O((n+k)\log(n+1))$. Cena sestupu je úměrná počtu rotací plus jedna, takže ji pokryje konstantní přenásobení odhadu i potenciálu.
+Označme počet kroků $l$. Každé vnitřní $r_i(x)$ přičítáme v kroku $i$ a odečítáme v kroku $i+1$.
+: \sum_{i=1}^{l} A_i&\le 1+3\sum_{i=1}^{l}(r_i(x)-r_{i-1}(x))
+: &=1+3(r_l(x)-r_0(x))
+: &=1+3(\log_2 n-\log_2 s_0(x)).
+* \sum_{i=1}^{l} A_i\le1+3\log_2\frac{n}{s_0(x)}.
+
+Pro posloupnost $k$ přístupů nyní sčítáme přes celé operace, ne přes kroky jednoho SPLAY. Každý z $n$ vrcholů má hodnost mezi nulou a $\log_2 n$. Tedy $0\le\Phi\le n\log_2 n$ pro $n\ge1$. Použijeme $s_0(x)\ge1$ při každém přístupu.
+: \sum_{i=1}^k T_i&=\sum_{i=1}^k A_i+\Phi_0-\Phi_k
+: &\le k(1+3\log_2 n)+n\log_2 n.
+Cena sestupu je úměrná počtu rotací plus jedna. Po započtení sestupů je čas $O((n+k)\log(n+1))$.
+
 # FIND, INSERT a DELETE
 **FIND.** Sestupujeme jako v BVS. Při úspěchu přesuneme nalezený vrchol do kořene. Při neúspěchu přesuneme poslední navštívený vrchol. V prázdném stromu okamžitě vrátíme neúspěch.
-**INSERT.** Vložíme nový list a provedeme na něm SPLAY. List přispívá nulou. Staré velikosti předků $s_1,\ldots,s_h$ směrem vzhůru rostou alespoň o jedna. Přírůstek potenciálu před rotacemi je proto nejvýše
+**INSERT.** Vložíme nový list a provedeme na něm SPLAY. List přispívá nulou. Staré velikosti předků $s_1,\ldots,s_h$ směrem vzhůru rostou alespoň o jedna. Přírůstek každého předka je rozdíl logaritmů nové a staré velikosti, tedy logaritmus jejich podílu.
+Pro neprázdnou cestu převedeme součet logaritmů na logaritmus součinu. V něm seskupíme čitatele s následujícími jmenovateli.
+: \prod_{i=1}^{h}\frac{s_i+1}{s_i}&=\frac{s_h+1}{s_1}\prod_{i=1}^{h-1}\frac{s_i+1}{s_{i+1}}
+: &\le\frac{s_h+1}{s_1}.
+Každý vnitřní zlomek je nejvýše jedna, protože další předek obsahuje i sebe. Nyní použijeme rostoucí logaritmus a $s_1\ge1$, $s_h\le n$.
 = \sum_{i=1}^{h}\log_2\frac{s_i+1}{s_i}\le\log_2\frac{s_h+1}{s_1}\le\log_2(n+1).
 **DELETE.** Při dvou synech přeneseme prvek následníka na mazané místo. Odpojíme vrchol s nejvýše jedním synem a jeho případného syna připojíme k otci. Velikosti zbývajících podstromů se nezvětší. Na nejhlubším zbývajícím vrcholu navštívené cesty provedeme SPLAY, pokud existuje. Jeho hloubka pokryje cenu sestupu až na konstantu.
 # Shrnutí

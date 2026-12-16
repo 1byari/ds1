@@ -11,6 +11,8 @@ Operace $\oplus$ je bitový XOR. Připravíme $d\,2^{w/d}$ náhodných položek.
 **Dva klíče.** Najdeme souřadnici, v níž se liší. Zafixujeme všechny tabulkové položky kromě dvou různých buněk této souřadnice, které klíče používají. Každý výsledek je XOR pevné hodnoty s jednou nezávislou rovnoměrnou hodnotou. Libovolná dvojice tedy nastane s pravděpodobností $1/m^2$.
 **Tři klíče.** V souřadnici, kde se všechny tři hodnoty neshodují, se alespoň jedna z nich vyskytne právě jednou. Ponecháme její buňku neodkrytou. Výsledky druhých dvou klíčů na ní nezávisí a jako dvojice mají pravděpodobnost $1/m^2$. Po odkrytí ostatních buněk má zbývající klíč stále pravděpodobnost $1/m$ pro každý předepsaný výstup. Celkem dostáváme $1/m^3$. Tím je dokázána silná 3-nezávislost.
 **Čtyři klíče.** Zvolme první dvě části postupně $(0,0),(1,0),(0,1),(1,1)$ a zbývající části nulové. Každá použitá buňka se ve společném XOR objeví suděkrát. Proto
+= h(x_1)\oplus h(x_2)\oplus h(x_3)\oplus h(x_4)=0.
+Přičteme pomocí XOR první tři hodnoty na obou stranách. Každá dvojice shodných členů se zruší.
 = h(x_4)=h(x_1)\oplus h(x_2)\oplus h(x_3).
 Pro první tři předepsané výstupy zvolíme čtvrtý jako jejich XOR. Pravděpodobnost této čtveřice je $1/m^3$, což pro $m>c$ převyšuje $c/m^4$. Systém tedy není ani 4-nezávislý s konstantním faktorem.
 # Kukačkové hešování
@@ -32,8 +34,13 @@ Po výměně je nově uložený klíč na dovolené pozici. V ruce zůstává je
 Při lineární velikosti tabulky stojí jedna kompletní obnova v očekávání lineární práci za příslušných předpokladů. Samostatné vložení proto nemá konstantní záruku v nejhorším případě. Pro tabulkové hešování uvádí přednáška stejný výsledek na základě jeho zvláštních vlastností. Ze samotné 3-nezávislosti neplyne.
 # Separované řetězce
 Přihrádka $j$ obsahuje seznam všech $y\in S$ s $h(y)=j$. FIND prochází jediný seznam. INSERT po případné kontrole duplicity přidá položku a DELETE nalezenou položku odpojí.
-Pro pevné $x$ počítejme příspěvek každého $y\ne x$ indikátorem rovnosti hešů. Samotné $x$ přispívá nejvýše jedničkou. Linearitou střední hodnoty
-= \mathbb E[|T[h(x)]|]\le1+\sum_{y\in S,\ y\ne x}\Pr[h(y)=h(x)]\le1+\frac{cn}{m}.
+Pro pevné $x$ počítejme příspěvek každého $y\ne x$ indikátorem rovnosti hešů. Samotné $x$ přispívá nejvýše jedničkou. Použijeme linearitu střední hodnoty. Nechť $I_y$ je jedna při kolizi $y$ s $x$ a nula jinak. Označme $S'=S\setminus\{x\}$ a délku prohledávaného řetězce $L$.
+: L&=\mathbf{1}_{x\in S}+\sum_{y\in S'} I_y,
+: \mathbb E[L]&=\mathbf{1}_{x\in S}+\sum_{y\in S'}\mathbb E[I_y]
+: &\le1+\sum_{y\in S'}\Pr[h(y)=h(x)]
+: &\le1+|S'|\frac cm\le1+\frac{cn}{m}.
+Prostřední krok vychází z $\mathbb E[I_y]=1\cdot\Pr[I_y=1]+0\cdot\Pr[I_y=0]$. Univerzalitu použijeme až v posledním řádku, kde už jsou klíče různé.
+
 Nezávislost jednotlivých kolizí není pro tento součet nutná. Při $m=\Omega(n)$ a konstantním $c$ je očekávaná délka konstantní. Při neznámém počtu položek udržujeme $m/4\le n\le m$ půlením a zdvojováním. Po obnově jsme poblíž polovičního zaplnění, takže se lineární práce rozloží mezi lineárně mnoho změn.
 # Shrnutí
 |Vlastnost|Kukačkové hešování|Separované řetězce

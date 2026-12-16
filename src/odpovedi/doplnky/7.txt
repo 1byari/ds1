@@ -2,13 +2,24 @@
 Rozvedeme cvičení z L06, s. 10–12. Zvolme $a$ rovnoměrně z nenulových prvků tělesa a $b$ z celého tělesa. Pro dva různé klíče jsou mezivýsledky vždy různé. Každé uspořádané dvojici různých výsledků odpovídá právě jedna volba parametrů, protože rozdíl výstupů je nenulový. Máme tedy $p(p-1)$ stejně pravděpodobných dvojic.
 **Kolize po redukci.** Podmiňme prvním mezivýsledkem. Druhý má $p-1$ možností a stejný zbytek má nejvýše $\lceil p/m\rceil-1=\lfloor(p-1)/m\rfloor$ z nich. Pravděpodobnost je nejvýše $1/m$.
 **Dvojice výstupů.** Pišme $p=tm+r$, $0\le r<m$. Třídy zbytků mají velikosti $t$ nebo $t+1$. Při $r=0$ je nejvýše $t^2$ přípustných dvojic na konkrétní dvojici zbytků. Při $r=1$ existuje jediná větší třída a dostaneme nejvýše $t(t+1)$ dvojic i pro shodné zbytky. Pro $r\ge2$ použijeme nejvýše $(t+1)^2$. Jednoduchá mez $2/m^2$ z poznámky na s. 10 proto vyžaduje kontrolu parametrů.
-!proof|Ověření konstanty z poznámky na s. 10|Pro $m=p-2$ a prvočíslo $p\ge7$ mají zbytky 0 a 1 každý po dvou vzorech. Pro předepsanou dvojici $(0,1)$ tak vyjde $4/(p(p-1))>2/(p-2)^2$, protože $p^2-7p+8>0$. Obecně máme $\lceil p/m\rceil\le 2p/m$ a také $\lceil p/m\rceil\le 2(p-1)/m$ pro $m<p$, neboť $p+m-1\le 2(p-1)$. Součin obou mezí dělený $p(p-1)$ zaručuje $4/m^2$. Systém tedy zůstává 2-nezávislý v definici s konstantou. Toto ověření se týká jen varianty $a\ne0$, nikoli základní konstrukce.
+!proof|Ověření konstanty z poznámky na s. 10|Pouze ve variantě $a\ne0$ máme $p(p-1)$ stejně pravděpodobných dvojic parametrů. Pro $m=p-2$ a prvočíslo $p\ge7$ mají zbytky 0 a 1 každý dva vzory, totiž $0,p-2$ a $1,p-1$. Všechny čtyři dvojice mají různé složky, takže jsou přípustné.
+Porovnejme pravděpodobnost této předepsané dvojice s navrženou mezí. Jmenovatele jsou kladné.
+: \frac4{p(p-1)}>\frac2{(p-2)^2}&\iff 2(p-2)^2>p(p-1)
+: &\iff p^2-7p+8>0.
+Poslední rozdíl je $p(p-7)+8\ge8$. Konstanta dvě zde tedy nestačí. Pro $m<p$ však při $t=\lceil p/m\rceil$ dostaneme
+= t\le\frac{p+m-1}{m}\le\frac{2(p-1)}m\le\frac{2p}m.
+Jeden faktor $t$ omezíme předposledním výrazem, druhý posledním. Pro jakoukoli předepsanou dvojici tak platí
+= \frac{t^2}{p(p-1)}\le\frac{2(p-1)\cdot2p}{m^2p(p-1)}=\frac4{m^2}.
+Pro $m=p$ je pravděpodobnost nejvýše $1/(p(p-1))\le2/p^2$. Systém tedy zůstává 2-nezávislý s konstantním faktorem.
+
 ?06:11|Proč musí být vstupy různé už v tělese?|Rovnice používá inverzi $x_1-x_2$. Dvě různá celá čísla shodná modulo $p$ dávají nulový rozdíl v tělese a jejich výstupy by byly vždy stejné. Volba $U=[u]$ a $p\ge u$ takovou dvojici vyloučí.
 ?06:11|Kde přesně se využívá prvočíselnost?|Zaručuje existenci inverze každého nenulového rozdílu. Pro složený modul může mít nenulový rozdíl s modulem společného dělitele. Násobení tímto rozdílem pak není prosté a soustava nemusí mít právě jedno řešení.
 ?06:12|Proč ponechat i konstantní funkce s a = 0?|Pro dvě různé vstupní hodnoty a stejné výstupy je právě $a=0$ jediná možnost. Bez těchto funkcí by uvedené dvojice měly pravděpodobnost nula. Rovnoměrnost všech dvojic před redukcí by se ztratila, i když pravděpodobnost kolize by klesla.
 ?06:13|Proč je jednou počet možností $pt$ a podruhé $t^2$?|U kolize nepředepisujeme, který zbytek výsledky sdílejí. První mezivýsledek je libovolný a omezuje až druhý. U předepsaných zbytků je naproti tomu každý mezivýsledek omezen na vlastní třídu s nejvýše $t$ členy.
 ?06:13|Kdy redukce zachová přesnou rovnoměrnost?|Pokud $m$ dělí velikost původního rozsahu $r$, má každý zbytek přesně $r/m$ vzorů. Každá výstupní $k$-tice má $(r/m)^k$ vzorů se stejnou pravděpodobností $r^{-k}$. Výsledná pravděpodobnost je přesně $m^{-k}$.
 ?06:15|K čemu slouží faktor k v podmínce $r\ge2km$?|Při zaokrouhlení velikostí tříd dostaneme faktor nejvýše $(1+m/r)^k$. Hrubá mez $2^k$ roste s řádem nezávislosti. Podmínka udrží exponent $km/r$ nejvýše na polovině, a tedy celý faktor pod dvěma.
+Při $r\ge2km$ získáme po vynásobení kladným $k/r$ přímo $km/r\le1/2$. Proto
+= (1+m/r)^k\le(e^{m/r})^k=e^{km/r}\le\sqrt e<2.
 ?06:17|Proč má polynom stupeň nejvýše k−1 a nikoli přesně k−1?|Pro rovnoměrný výběr všech $p^k$ vektorů hodnot musí být přípustné i polynomy nižšího stupně. Například stejné předepsané hodnoty ve všech $k$ bodech vyžadují konstantní interpolační polynom. Omezení vedoucího koeficientu by jej mohlo vyloučit.
 ?06:17|Proč obecně nezískáme silnou nezávislost řádu k+1?|Po zafixování hodnot v $k$ různých bodech je polynom jednoznačný. Hodnota v dalším bodě je tudíž určena. Při alespoň $k+1$ vstupech má slučitelná $(k+1)$-tice před redukcí pravděpodobnost $p^{-k}$ místo $p^{-(k+1)}$.
 ?06:08|Kolik náhodných bitů potřebuje popis funkce?|Z $|\mathcal H|\ge m^k/c$ plyne dolní mez $k\log_2m-\log_2c$ bitů pro identifikaci. Polynom vyžaduje $k$ koeficientů po přibližně $\log_2p$ bitech. Je-li $p$ mnohem větší než $m$, nelze tyto dvě hodnoty automaticky ztotožnit.

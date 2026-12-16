@@ -10,6 +10,11 @@ V komprimovaném sufixovém stromu seřazeném podle znaků je $L[j]$ znaková h
 # Konstrukce zdvojováním
 Označme $R_k[i]$ počet pozic s lexikograficky menším prefixem délky $k$ než má sufix na pozici $i$. Krátké sufixy doplňujeme nejmenším symbolem. Shodné prefixy musí získat stejnou hodnost. Pro $k=1$ stačí setřídit znaky včetně koncového symbolu.
 !theorem|Indukční krok|Uspořádání prefixů délky $2k$ je právě lexikografické uspořádání dvojic $(R_k[i],R_k[i+k])$. Mimo konec používáme hodnost doplnění nula.
+Označme doplněný prefix délky $k$ na pozici $i$ jako $P_k(i)$. Tečka značí zřetězení. Přechod vychází z rozkladu
+= P_{2k}(i)=P_k(i)\cdot P_k(i+k).
+Pro dvojici $D_i=(R_k[i],R_k[i+k])$ tak po setřídění platí
+= R_{2k}[i]=|\{j:D_j<D_i\}|.
+Do počtu vstupují pozice, nikoli počet různých dvojic. Proto při shodě ponecháme hodnost první pozice celé skupiny.
 Nejprve se porovnají první poloviny. Jen při jejich rovnosti rozhodnou druhé poloviny. Toto pravidlo platí i pro rovnost obou dvojic. Indukcí tedy po každém kole známe správné pořadí i všechny třídy shodných prefixů.
 @Konstrukce X a R
 X ← pozice 0 až n seřazené podle prvního znaku
@@ -30,7 +35,15 @@ Po dosažení $k\ge n$ jsou všechny sufixy rozlišeny. První třídění porov
 # Lineární konstrukce LCP
 Přímé porovnávání každé sousední dvojice od začátku může stát $\Theta(n^2)$ pro slovo tvořené jedním opakovaným znakem. Kasaiův algoritmus zpracovává sufixy podle pozic ve slově. Položme $H_i=L[R[i]]$.
 !theorem|Klíčová nerovnost|Pro $0\le i<n$ platí $H_{i+1}\ge H_i-1$.
-!proof|Důkaz|Pro $H_i\le1$ stačí nezápornost. Jinak označme $j=X[R[i]+1]$. Sufixy na $i,j$ začínají stejným znakem. Jeho odstraněním se zachová jejich ostré pořadí a zbude společný prefix délky $H_i-1$. Všechny sufixy s tímto prefixem tvoří souvislý lexikografický interval. Bezprostřední následník sufixu na $i+1$ tedy leží nejpozději u sufixu na $j+1$ a sdílí alespoň tento prefix.
+!proof|Důkaz|Pokud $R[i]=n$, nemá sufix následníka a podle konvence $H_i=0$. Pro všechny případy $H_i\le1$ stačí $H_{i+1}\ge0\ge H_i-1$.
+Předpokládejme $H_i\ge2$ a položme $S_i=\alpha[i:]$, $j=X[R[i]+1]$. Oba sufixy začínají stejným znakem. Jeho odebráním zachováme ostré pořadí a zkrátíme společný prefix právě o jedna.
+: S_i<S_j&\ \Longrightarrow\ S_{i+1}<S_{j+1},
+: \mathrm{LCP}(S_{i+1},S_{j+1})&=H_i-1.
+Index $j+1$ nemusí být indexem bezprostředního následníka. Takový následník $S_t$ ale existuje, protože známe větší sufix $S_{j+1}$. Podle definice
+= S_{i+1}<S_t\le S_{j+1}.
+Kdyby se $S_t$ od společného prefixu obou krajů odchýlil dříve, byl by menší než oba nebo větší než oba. Totéž vylučuje předčasný konec $S_t$. Proto
+* H_{i+1}=\mathrm{LCP}(S_{i+1},S_t)\ge H_i-1.
+
 @Kasai s porovnáním vůči následníkovi
 l ← 0
 L[n] ← 0
@@ -45,7 +58,12 @@ pro i = 0, …, n−1:
     L[R[i]] ← l
 @
 Na začátku porovnávání je $l$ podle lemmatu dolní mez. Cyklus najde první neshodu nebo konec slova. Při chybějícím následníkovi musí být po odečtení jedničky dolní mez již nulová. Výslovná kontrola zabraňuje přístupu za konec $X$.
-Hodnota $l$ klesá v každém kroku nejvýše o jedna a nikdy nepřevýší $n$. Celkem tedy vzroste nejvýše $2n$-krát. Neúspěšných testů je nejvýše jeden na pozici. Čas je $O(n)$ a nad výstup a již dostupná pole potřebujeme $O(1)$ pomocné paměti.
+## Součet průchodů vnitřním cyklem
+Nechť $U$ počítá všechna zvýšení $l$ o jedna a $D$ všechna skutečná snížení. První krok začíná nulou, mezi $n+1$ pozicemi je jen $n$ přechodů. Proto $D\le n$. Vynulování při chybějícím následníkovi už nic neodečítá.
+: l_{\rm end}&=0+U-D,
+: U&=l_{\rm end}+D\le n+n=2n.
+Každý úspěšný test zvýší $l$. Navíc je na každé pozici nejvýše jeden ukončující test. Celkem jich tedy je nejvýše $2n+(n+1)$. Čas je $O(n)$ a nad výstup a již dostupná pole potřebujeme $O(1)$ pomocné paměti.
+
 # Příklad použití
 Ve slově banana je $X=(6,5,3,1,0,4,2)$. Sufixy ana a anana mají pořadí 2 a 3 a společný prefix délky 3. Příslušná počáteční místa jsou $X[2]=3$ a $X[3]=1$. Vzor ana tedy začíná na pozicích 1 a 3.
 Obecně dvěma binárními vyhledáváními najdeme první a poslední sufix začínající vzorem $\beta$. Při porovnání bereme shodu celého vzoru jako rovnost. Cena jednoho porovnání je $O(\lvert\beta\rvert)$, vypsání $p$ výskytů tedy stojí celkem $O(\lvert\beta\rvert\log(n+1)+p)$.

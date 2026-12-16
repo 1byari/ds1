@@ -5,6 +5,10 @@
 !def|Vyhledávací (a,b)-strom|Celá čísla splňují $a\ge2$ a $b\ge2a-1$. Každý vnitřní vrchol kromě kořene má od $a$ do $b$ synů. Kořen má nejvýše $b$ synů, zbytečný kořen s jediným synem potlačíme. Listy leží ve stejné hloubce. Podle přednášky ukládáme vlastní prvky do listů.
 Vrchol s $t$ syny má $t-1$ uspořádaných oddělovačů. Lze použít maxima prvních $t-1$ synovských podstromů. První oddělovač větší nebo rovný hledanému klíči určí syna. Je-li klíč větší než všechny oddělovače, použijeme posledního syna.
 Strom výšky $h\ge1$ má nejvýše $b^h$ listů a alespoň $a^{h-1}$ listů, protože pod kořenem se každá další vnitřní úroveň větví alespoň $a$-krát. Odtud $\log_b n\le h\le1+\log_a n$. Jediný list má výšku nula.
+Pro $h\ge1$ počítáme $h$ větvení na cestě. Pro dolní odhad počtu listů stačí v kořeni započítat jedinou větev. Z obou stran pak logaritmujeme s jiným základem.
+: n\le b^h&\ \Longrightarrow\ \log_b n\le h,
+: a^{h-1}\le n&\ \Longrightarrow\ h-1\le\log_a n.
+Oba logaritmy jsou rostoucí, neboť $b\ge a>1$.
 # Vyhledání a vložení
 FIND vybere syna binárním vyhledáváním mezi oddělovači a v listu ověří rovnost. Cena je $O((1+\log_a n)\log b)$. Pro $b$ polynomiální v $a$ a $n\ge a$ je to $O(\log n)$.
 @INSERT zdola nahoru
@@ -31,7 +35,18 @@ Přesun, rozdělení nebo spojení polí uvnitř jednoho vrcholu stojí $O(b)$. 
 Pro nekořenový vrchol použijeme potenciál podle počtu synů.
 |Počet synů|$a-1$|$a$|$a+1,\ldots,2a-1$|$2a$|$2a+1$
 |Potenciál|2|1|0|2|4
-Při štěpení se příspěvek 4 změní na $1+0$. Otec získá nejvýše dvě jednotky, takže celkový pokles je alespoň jedna. Při sloučení se $2+1$ změní na nulu a otec při ztrátě syna získá nejvýše jednu jednotku. Základní změna listu a případný přesun mezi sourozenci stojí konstantní změnu potenciálu. Kořen vynecháme a jeho případnou závěrečnou opravu započítáme samostatně, nejvýše jednu na operaci. Počáteční součet je lineární a konečný nezáporný.
+## Jak se zaplatí kaskáda oprav
+**Štěpení.** Z $2a+1$ synů vzniknou skupiny velikostí $a$ a $a+1$. V tabulce přejdeme ze 4 na $1+0$. Otec získá syna. V jeho řádku potenciálu je největší vzestup při posunu o sloupec doprava roven dvěma.
+= \Delta\Phi_{\mathrm{split}}\le(1+0)-4+2=-1.
+**Sloučení.** Sourozenec nemůže půjčit, má tedy právě $a$ synů. Spolu s $a-1$ syny podteklého vrcholu vznikne $2a-1$ synů. Otec ztratí syna. Při posunu doleva je největší vzestup jedna.
+= \Delta\Phi_{\mathrm{merge}}\le0-(2+1)+1=-2.
+Je-li otcem kořen, jeho příspěvek je nulový. Změnu samotného kořene účtujeme zvlášť. V jedné operaci nastane nejvýše jedna. Také půjčení ukončí opravy, protože počet synů otce zůstane stejný.
+**Součet.** Označme $u_i$ počet účtovaných oprav mimo kořen při změně $i$. Základní úprava, případné půjčení a změna kořene ovlivní jen konstantně mnoho dalších příspěvků omezených čtyřmi. Jejich vzestup omezíme konstantou $C$.
+: \Phi_i-\Phi_{i-1}&\le C-u_i,
+: \sum_{i=1}^k u_i&\le Ck+\sum_{i=1}^k(\Phi_{i-1}-\Phi_i)
+: &=Ck+\Phi_0-\Phi_k\le Ck+\Phi_0.
+Každý vnitřní vrchol má alespoň dva syny. Při $v$ vnitřních vrcholech má neprázdný strom $n_0+v-1$ hran, tedy $2v\le n_0+v-1$. Proto $\Phi_0\le4v=O(n_0)$. Prázdný strom má potenciál nula. Připočtení nejvýše $k$ oprav kořene zachová mez $O(n_0+k)$.
+
 # Červeno-černý strom a ekvivalence
 !def|Červeno-černý strom|Binární vyhledávací strom s prvky ve skutečných vrcholech. Vrcholy jsou červené nebo černé. Všechny cesty od kořene k vnějším listům NIL mají stejný počet černých vrcholů. Červený vrchol nemá červeného otce. NIL považujeme za černé a kořen můžeme obarvit černě.
 Sloučíme každý černý vnitřní vrchol s jeho červenými syny. Nula, jeden nebo dva červení synové dávají skupinu s jedním, dvěma nebo třemi klíči a dvěma, třemi nebo čtyřmi výstupy. Stejná černá výška znamená stejnou hloubku vnějších listů. V opačném směru rozložíme vícenásobný vrchol na černý vrchol a případné červené syny při zachování pořadí.

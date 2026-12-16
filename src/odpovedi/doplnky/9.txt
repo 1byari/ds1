@@ -14,6 +14,9 @@ dokud T[i] není prázdná:
 Po každém kroku mají už zpracované klíče průchodnou cestu od svého domova. Nová mezera vzniká nejvýše na právě zpracovaném místě. První původně volná pozice průchod ukončí, protože žádný klíč za ní ji nemohl přeskočit. Cena je lineární v délce prohlédnutého úseku.
 ?06:07|Proč nesmějí být v definici výstupy povinně různé?|Při takové podmínce by systém náhodných konstantních funkcí prošel testem pro každé $k\ge2$, protože pravděpodobnost různých výstupů je nula. Právě kombinace se stejnými hodnotami však odhalují kolize.
 ?06:07|Kdy lze z nepodmíněných pravděpodobností odvodit přesnou podmíněnou hodnotu $1/m$?|U silné $k$-nezávislosti vydělíme pravděpodobnost celé předepsané kombinace $m^{-k}$ pravděpodobností prvních $k-1$ hodnot $m^{-(k-1)}$. Pro pouhé horní meze nelze stejným způsobem dělit dva horní odhady.
+Nechť $A$ značí shodu prvních $k-1$ předepsaných hodnot a $B$ shodu poslední. Jmenovatel získáme sečtením přes všech $m$ možností poslední hodnoty.
+: \Pr[A]&=m\cdot m^{-k}=m^{1-k},
+: \Pr[B\mid A]&=\frac{\Pr[A\cap B]}{\Pr[A]}=\frac{m^{-k}}{m^{1-k}}=\frac1m.
 ?07:12|Proč FIND nekončí na značce po smazání?|Značka dokládá, že místo bývalo obsazené. Hledaný klíč proto mohl při vkládání pokračovat dál. Skutečně volná buňka naopak podle invariantu vylučuje, že by hledaný klíč ležel až za ní.
 ?07:12|Proč si INSERT značku zapamatuje a přesto pokračuje?|V množině nesmíme uložit stejný klíč dvakrát. Další kopie může ležet za značkou. První značku využijeme až po vyloučení duplicity. Při zaručené nepřítomnosti klíče tento důvod odpadá.
 ?07:14|Co počítáme do zaplnění se značkami?|Při odhadu vzdálenosti k první skutečně volné buňce započítáme živé klíče i značky. Mazání tedy samo nemusí zkrátit neúspěšné hledání. Přestavba bez značek obnoví souvislost mezi počtem živých položek a efektivním zaplněním.

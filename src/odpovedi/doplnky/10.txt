@@ -1,10 +1,19 @@
 # Přesná pravděpodobnost a kontrola aproximace
 Předpokládejme stejné nezávislé rovnoměrné volby jako při rozboru společného pole. Pro každou buňku $j$ zaveďme indikátor $I_j$, že je po všech vloženích jedničková. Platí $Z=\sum_j I_j$ a linearitou očekávání $\mathbb E[Z]=m(1-p_0)$. Žádnou nezávislost buněk jsme při výpočtu střední hodnoty nepoužili.
 Pro dvě dotazované pozice je přesná pravděpodobnost chyby $\mathbb E[(Z/m)^2]$. Z definice rozptylu proto vyplývá
+: \mathrm{Var}(Z)&=\mathbb E[Z^2]-(\mathbb E[Z])^2,
+: \mathbb E[Z^2]&=\mathrm{Var}(Z)+(\mathbb E[Z])^2.
+Vydělíme oba členy číslem $m^2$ a za $\mathbb E[Z]/m$ dosadíme $1-p_0$.
 = \mathbb E[(Z/m)^2]=(1-p_0)^2+\frac{\mathrm{Var}(Z)}{m^2}.
+
 Tento rozklad ukazuje, který člen se při náhradě náhodného podílu jedniček jeho průměrem ztratí. Obecně je pro $k\ge1$ funkce $z^k$ na nezáporných číslech konvexní. Jensenova nerovnost tedy dává $\mathbb E[(Z/m)^k]\ge(1-p_0)^k$. To se týká prvního aproximačního kroku, kde $p_0$ ještě ponecháváme přesné.
-**Cvičení o přetečení z L08, s. 20.** Pro $n$ různých vkládaných prvků bez mazání a při započtení každého z $kn$ zásahů má pevný čítač rozdělení $\mathrm{Bin}(kn,1/m)$. Je-li jeho maximem $C$, pak sjednocením přes všechna místa získáme
-= \Pr[\text{přetečení}]\le m\sum_{j=C+1}^{kn}\binom{kn}{j}(1/m)^j(1-1/m)^{kn-j}.
+**Cvičení o přetečení z L08, s. 20.** Pro $n$ různých vkládaných prvků bez mazání a při započtení každého z $kn$ zásahů má pevný čítač rozdělení $\mathrm{Bin}(kn,1/m)$. Je-li jeho maximem $C$, pak sjednocením přes všechna místa získáme následující mez. Pišme $N=kn$, $u=1/m$ a $X_i$ pro hodnotu čítače $i$. Z $N$ zásahů vybereme $j$ zásahů do místa $i$, ostatní se mu musejí vyhnout.
+= \Pr[X_i=j]=\binom Nj u^j(1-u)^{N-j}.
+Přetečení nastane až při zásahu číslo $C+1$. Sečteme nejprve disjunktní hodnoty jednoho čítače. Poté použijeme sjednocovací odhad přes čítače.
+Pro $E=\{\max_i X_i>C\}$ tedy platí
+: \Pr[E]&\le\sum_{i=1}^m\Pr[X_i>C]
+: &\le m\sum_{j=C+1}^N\binom Nj u^j(1-u)^{N-j}.
+
 Je to horní mez pro tuto posloupnost vložení. Při opakovaném vkládání stejného klíče se znovu použijí tytéž hodnoty funkcí, takže předpoklad nezávislých zásahů je třeba přezkoumat.
 ?08:12|Která odpověď je jistá a proč?|Nulový bit dokládá, že žádné dosavadní vložení nenastavilo danou pozici. Dotazovaný klíč by ji při vložení nastavil. Všechny jedničky naopak mohou pocházet od různých jiných klíčů, tudíž potvrzují jen možnost členství.
 ?08:14|Je pravděpodobnost chyby totéž co podíl chybných kladných odpovědí?|Není. Zde podmiňujeme tím, že klíč nebyl vložen. Podíl chyb mezi kladnými odpověďmi závisí také na tom, jak často přicházejí dotazy na přítomné klíče. Tuto četnost model filtru neurčuje.
@@ -13,6 +22,11 @@ Je to horní mez pro tuto posloupnost vložení. Při opakovaném vkládání st
 ?08:17|Proč příliš mnoho funkcí může chybu zvýšit?|Více testů zpřísní přijetí, ale každé vložení současně nastaví více pozic. Při pevném $m,n>0$ roste obsazenost k jedné. V aproximaci jde $k\ln(1-e^{-kn/m})$ k nule, takže falešně kladná pravděpodobnost směřuje k jedné.
 ?08:18|Proč samotná symetrie nepředstavuje důkaz optima?|Symetrie kolem poloviny vysvětlí nulovou derivaci v tomto bodě. Neurčí však, zda jde o maximum, minimum nebo zda existují další extrémy. Znaménko derivace na obou stranách ve výpočtu výše dokazuje globální maximum příslušného součinu logaritmů.
 ?08:19|Kolik bitů na prvek vychází pro chybu jedno procento?|Spojitá aproximace dává $\ln(100)/(\ln 2)^2\approx9{,}59$ bitu na prvek a $k_*\approx6{,}64$. Při přednáškové volbě sedmi funkcí a přesném nastavení poloviční očekávané obsazenosti podle exponenciální aproximace dostaneme $7/\ln 2\approx10{,}10$ bitu na prvek. Obě hodnoty je třeba odlišit od 14 bitů v oddělených tabulkách.
+Při $\varepsilon=0{,}01$ dosazujeme $1/\varepsilon=100$. Zaokrouhlení provedeme až po výpočtu spojitého optima.
+: k_*&=\frac{\ln100}{\ln2}\approx6{,}64,
+: m/n&=\frac{k_*}{\ln2}\approx9{,}59,
+: \lceil k_*\rceil/\ln2&=7/\ln2\approx10{,}10.
+V oddělených tabulkách připadá na jednu funkci $2n$ bitů, tedy $7\cdot2n/n=14$ bitů na prvek.
 ?08:20|Co když dvě funkce téhož klíče ukážou na stejnou pozici?|V bitové verzi opakovaný zápis jedničky nic nezmění. V počítací verzi podle přednášky zvýšíme čítač za každý zásah. Při mazání musíme použít stejnou násobnost, aby se příspěvek klíče přesně odečetl.
 ?08:20|Proč nesmíme mazat jen na základě odpovědi možná ano?|Kladná odpověď může být falešná. Odečet by v takovém případě snížil čítače patřící jiným prvkům. Pokud některý poklesne na nulu, můžeme později chybně odmítnout skutečně vložený prvek.
 ?08:20|Kolik paměti vyžadují čítače s maximem C?|Každý čítač rozlišuje $C+1$ stavů včetně nuly. Při pevném počtu bitů je tedy třeba $m\lceil\log_2(C+1)\rceil$ bitů bez popisu funkcí. Oproti bitovému poli platíme za možnost bezpečně odečítat sdílené příspěvky.

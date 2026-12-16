@@ -15,7 +15,16 @@ SORT(A):
 @
 Nejmenší zbývající prvek je vždy na čele jedné ze setříděných částí. Po jeho přesunu zůstává stejný invariant. Slévání potřebuje dva vstupní a jeden výstupní blok. Pro délky $n_1,n_2$ stojí přečtení i zapsání dohromady nejvýše $2(n_1+n_2)/B+O(1)$ přenosů při jednom slévání. Kopie zpět mění jen konstantu.
 **Analýza podle velikosti keše.** Pro $n\le M/2$ se vejde vstup i pomocné pole. Uvnitř rekurze se již bloky nemusí znovu načítat. Při větším vstupu zvolme pro analýzu největší velikost podproblému $z$ na úrovni rekurze s $z\le M/2<2z$. Zanedbáváme zaokrouhlení nebo doplníme velikost na mocninu dvou.
-Na úrovni s úseky délky $s\ge z$ je $n/s$ slévání. Za celou úroveň zaplatíme $O(n/B+n/s)=O(n/B)$ pro $M=\Omega(B)$. Nad hranicí je $\log_2(n/z)$ úrovní. Podproblémy na hranici dohromady stojí jeden průchod. Proto
+## Cena úrovně a hloubka rekurze
+Na úrovni s úseky délky $s$ je při přesném dělení $n/s$ úseků. Jednička v ceně slévání pokrývá neúplné krajní bloky.
+: Q_{\mathrm{level}}&=\frac ns\,O(1+s/B)
+: &=O(n/s+n/B)=O(n/B).
+Poslední krok platí nad hranicí $z=\Theta(M)$, neboť $s\ge z=\Omega(B)$. Po $j$ půleních má úsek délku $n/2^j$. Pro $n>z$ hledáme první $j$ splňující
+: n/2^j&\le z,
+: 2^j&\ge n/z,
+: j_{\min}&=\lceil\log_2(n/z)\rceil.
+Pro $n\le z$ je počet půlení nula. Na hranici rekurze načteme všechny úseky dohromady za $O(1+n/B)$. Nahrazení $z$ hodnotou $M$ uvnitř logaritmu přidá nejvýše konstantu.
+
 = Q_2(n)=O\left(1+\frac nB\left(1+\max\{0,\log_2(n/M)\}\right)\right).
 Algoritmus velikosti $M,B$ nečte. Hranici $z$ používá pouze důkaz. Čas v RAM je $O(n\log n)$.
 # Vícecestný Mergesort
@@ -29,6 +38,9 @@ dokud halda není prázdná:
 @
 Potřebujeme $K$ vstupních bloků, jeden výstupní a prostor pro haldu. Stačí $M\ge2BK$. Zvolíme $K=\lfloor M/(2B)\rfloor\ge2$. Jeden průchod přes souvisle uložené běhy stojí $O(1+n/B)$. U krátkých běhů v témže bloku nemusíme blok načítat pro každý běh zvlášť.
 Začneme-li setříděním částí velikosti $\Theta(M)$ v keši, zbývá pro $n>M$ řádově $1+\log_K(n/M)$ průchodů včetně počátečního. Pro $P=M/B$ a $K=\Theta(P)$ tak dostáváme
+Po $j$ průchodech spojíme až $K^j$ původních běhů. Je-li jejich počet $r\ge1$, skončíme při $K^j\ge r$, tedy po $\lceil\log_K r\rceil$ průchodech. Pro $n>M$ je $r=\Theta(n/M)$. Změna základu dává
+= \log_K r=\frac{\log_P r}{\log_P K}.
+Protože $K=\Theta(P)$ a $K\ge2$, je jmenovatel řádu jedna. Započteme ještě první průchod.
 = Q_K(n)=O\left(1+\frac nB\left(1+\max\{0,\log_P(n/M)\}\right)\right).
 Výběr z haldy stojí $O(\log K)$ na prvek a úroveň. Větší větvení snižuje počet průchodů, celkový čas v RAM zůstává $O(n\log n)$. Volba $K$ využívá parametry keše.
 # Přímá transpozice
@@ -40,7 +52,12 @@ pro i = 0, …, k−1:
 @
 ~04-15-1|Uložení matice po řádcích a hranice paměťových bloků
 Přístup k $A[i,j]$ je souvislý, kdežto $A[j,i]$ přeskakuje vždy celý řádek. Pro $B<k$ leží prvky jednoho sloupce v různých blocích. Na začátku $i$-tého kroku při číslování od jedné může keš uchovat nejvýše $P$ z $k-i$ potřebných bloků sloupce. I OPT proto potřebuje alespoň
-= \sum_{i=1}^{k}\max\{0,k-i-P\}=\frac{(k-P)(k-P-1)}2\quad(P<k).
+= \sum_{i=1}^k\max\{0,k-i-P\}
+přenosů. Pro $P<k$ položme $d=k-P$. Kladné členy odpovídají $i=1,\ldots,d-1$. Substitucí $j=d-i$ obrátíme pořadí.
+: \sum_{i=1}^{d-1}(d-i)&=\sum_{j=1}^{d-1}j=\frac{d(d-1)}2
+: &=\frac{(k-P)(k-P-1)}2.
+Při $P\ge k$ je každý člen původního součtu nulový.
+
 Pokud například $P\le k/2$, je to spolu s triviální horní mezí $\Theta(k^2)$. Samotná podmínka $P<k$ pro tento závěr z uvedeného součtu nestačí.
 # Bloková transpozice se znalostí B
 Rozdělíme matici na čtverce strany $z=B$. Diagonální čtverce transponujeme uvnitř. Každou dvojici mimo diagonálu zpracujeme společně. Na okrajích rozsahy ořízneme.
@@ -65,7 +82,14 @@ S(A,C):
     S(A₁₁,C₁₁), S(A₁₂,C₂₁), S(A₂₁,C₁₂), S(A₂₂,C₂₂)
 @
 Rekurze pracuje s pohledy do původního pole. Procedura S vymění části a současně je transponuje. Prohození indexů kvadrantů je přesně záměnou řádku a sloupce, což dokazuje správnost indukcí podle velikosti.
-!proof|Analýza při vysoké keši|Předpokládejme $M\ge4B^2$. V důkazu zastavíme rozbor na první úrovni se stranou $z\le B$, tedy $B/2<z\le B$ při půlení mocnin dvou. Dva čtverce zaberou nejvýše $4z$ bloků. Všechny hlubší výpočty nad nimi lze dokončit bez dalšího načítání. Pro $k\ge B$ dostáváme nejvýše $(k/z)^2\,4z\le8k^2/B$ přenosů.
+!proof|Analýza při vysoké keši|Předpokládejme $M\ge4B^2$ a $k\ge B$. Rozbor zastavíme na první úrovni se stranou $z\le B$. Při přesném půlení je $B/2<z\le B$.
+Řádek čtverce délky $z$ může překročit jednu hranici bloku. Pro dva čtverce potřebujeme nejvýše $2\cdot z\cdot2$ bloků. Vejdou se současně, protože
+= 4z\le4B\le M/B.
+Hlubší volání pracují už jen s těmito bloky. Čtverců je $(k/z)^2$, což omezuje shora i počet zpracovaných dvojic včetně diagonály. Pro počet načtení tedy platí
+: Q&\le(k/z)^2\cdot4z=4k^2/z
+: &\le8k^2/B.
+Poslední nerovnost používá dolní mez na $z$, zatímco pro vejití do keše jsme potřebovali horní mez.
+
 # Shrnutí
 |Postup|Přenosy pro velký vstup|Znalost parametrů
 |Dvoucestné slévání|$O((n/B)(1+\log_2(n/M)))$|ne

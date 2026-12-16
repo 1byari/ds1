@@ -4,6 +4,10 @@ Pro pevné $c>1$ lze stejný princip použít s růstem na $cp$ při zaplnění 
 **Stejný princip u BB[α].** Po sestavení má větší syn nejvýše polovinu vrcholů. Rezerva k porušení je alespoň $(\alpha-1/2)s$. Jedna změna může zároveň měnit velikost syna i hranici $\alpha s$. Právě proto se v dolní mezi počtu změn objeví jmenovatel $1+\alpha$.
 ?01:13|Je amortizovaný čas průměrem přes náhodné vstupy?|Ne. Pro každou přípustnou posloupnost sečteme skutečné ceny a omezíme jejich součet. Pak jej můžeme vydělit počtem operací. Není zapotřebí žádné rozdělení vstupů. U očekávané ceny musíme naopak uvést, vzhledem k jaké náhodě očekávání počítáme.
 ?01:14|K čemu slouží nezápornost potenciálu?|Po sečtení dostaneme $\sum T_i=\sum A_i+\Phi_0-\Phi_k$. Nezápornost dovoluje poslední člen zahodit při horním odhadu. Stačila by známá dolní mez, po jejím odečtení bychom opět dostali nezáporný potenciál. Bez dolní meze by šlo skutečnou práci skrývat v neomezeném poklesu.
+Z definice amortizované ceny nejprve izolujeme skutečnou cenu a pak sečteme.
+: T_i&=A_i+\Phi_{i-1}-\Phi_i,
+: \sum_{i=1}^k T_i&=\sum_{i=1}^k A_i+\Phi_0-\Phi_k
+: &\le\sum_{i=1}^k A_i+\Phi_0.
 ?01:19|Jak vznikly oba předpisy potenciálu pole?|Při polovičním zaplnění požadujeme nulu. Při plném poli má být k dispozici $p$ jednotek a při čtvrtinovém $p/4$. Lineární interpolace mezi body $(p/4,p/4)$, $(p/2,0)$ a $(p,p)$ má směrnice $-1$ a $2$. Dostaneme $p/2-n$ a $2n-p$.
 ?01:20|Jak se změní potenciál bez přesunu pole?|V husté části vložení přidá dvě jednotky a smazání dvě ubere. V řídké části vložení jednu ubere a smazání jednu přidá. Obě větve se ve středu shodují. Maximum přírůstku je tedy dvě, ačkoli skutečná cena změny je vždy kladná.
 ?01:17|Platí konstantní čas i pro vložení doprostřed?|Analýza platí pro konec pole. Uprostřed by při zachování souvislosti a pořadí bylo třeba posunout všechny následující prvky. I bez realokace tak může jedno vložení stát lineární čas.

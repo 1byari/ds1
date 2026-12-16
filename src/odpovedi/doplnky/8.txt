@@ -1,7 +1,21 @@
 # Od jedné přihrádky k nejdelšímu řetězci
-Pro $m=\Theta(n)$ a úplně nezávislé rovnoměrné hešování označme délku přihrádky $j$ symbolem $A_j$ a její střední hodnotu $\mu=n/m$. Pro pevné $j$ je $A_j$ součtem nezávislých indikátorů. Z Chernoffova odhadu pro $t>\mu$ a ze sjednocovacího odhadu dostaneme
-= \Pr[\max_j A_j\ge t]\le m e^{-\mu}(e\mu/t)^t.
-Položme $t=(1+\varepsilon)\ln n/\ln\ln n$. Logaritmus pravé strany je $\ln m-\mu+t(1+\ln\mu-\ln t)$. Protože $\ln t=\ln\ln n-\ln\ln\ln n+O(1)$, hlavní příspěvek je $-\varepsilon\ln n+o(\ln n)$. Pro dostatečně velké $n$ tedy pravděpodobnost nepřekročí $n^{-\varepsilon/3}$. Volbou $\varepsilon=3$ a použitím triviální meze $n$ na neúspěšném jevu dostaneme $\mathbb E[\max_j A_j]\le4\ln n/\ln\ln n+1$. Jde o horní mez. Dolní mez stejného řádu přednáška uvádí bez důkazu.
+Pro $m=\Theta(n)$ a úplně nezávislé rovnoměrné hešování označme délku přihrádky $j$ symbolem $A_j$ a její střední hodnotu $\mu=n/m$. Pro pevné $j$ je $A_j$ součtem nezávislých indikátorů. Z Chernoffova odhadu pro $t>\mu$ a ze sjednocovacího odhadu dostaneme následující mez.
+Označme $Y=\max_j A_j$. Jev $Y\ge t$ znamená, že alespoň jedna z $m$ přihrádek dosáhla prahu. Nejprve sečteme meze pro jednotlivé přihrádky.
+: \Pr[Y\ge t]&\le\sum_{j=0}^{m-1}\Pr[A_j\ge t]
+: &\le m e^{-\mu}(e\mu/t)^t.
+
+Pro pevné $\varepsilon>0$ položme $t=(1+\varepsilon)\ln n/\ln\ln n$. Protože $\mu=\Theta(1)$, je pro dost velké $n$ splněno $t>\mu$. Pravou stranu označme $B_t$. Součin převedeme na součet.
+: \ln B_t&=\ln m-\mu+t(1+\ln\mu)-t\ln t,
+: \ln t&=\ln\ln n-\ln\ln\ln n+\ln(1+\varepsilon).
+Podíl $\ln\ln\ln n/\ln\ln n$ jde k nule. Proto $t\ln t=(1+\varepsilon)\ln n+o(\ln n)$. Současně $t=o(\ln n)$ a $\ln m=\ln n+O(1)$. Po dosazení
+: \ln B_t&=\ln n-(1+\varepsilon)\ln n+o(\ln n)
+: &=-\varepsilon\ln n+o(\ln n)
+: &\le-(\varepsilon/3)\ln n.
+Poslední krok platí pro dost velké $n$, kdy je absolutní hodnota zbytku nejvýše $(2\varepsilon/3)\ln n$. Exponenciálou dostaneme $\Pr[Y\ge t]\le n^{-\varepsilon/3}$. Volme $\varepsilon=3$. Pod prahem použijeme mez $t$, nad ním triviální mez $n$.
+: \mathbb E[Y]&\le t\Pr[Y<t]+n\Pr[Y\ge t]
+: &\le\frac{4\ln n}{\ln\ln n}+n\cdot\frac1n.
+Dolní mez stejného řádu přednáška uvádí bez důkazu.
+
 ?06:21|Proč XOR s pevnou hodnotou zachovává rovnoměrnost?|Zobrazení $u\mapsto u\oplus a$ je samo sobě inverzí. Pro každý výstup $z$ existuje právě jeden vstup $z\oplus a$. Rovnoměrný vstup proto dává rovnoměrný výstup i po zafixování ostatních buněk.
 ?06:23|Vadí, že dva klíče sdílejí většinu buněk?|Sdílené příspěvky mohou být závislé. Po podmínění všemi ostatními buňkami zbývají ve zvolené rozdílné souřadnici dvě různé nezávislé položky. Podmíněná pravděpodobnost dvojice je stále $1/m^2$. Zprůměrování přes všechny podmínky ji nezmění.
 ?07:07|Proč nelze důkaz pro trojici opakovat u libovolné čtveřice?|Ve čtveřici z protipříkladu se v každé souřadnici každá použitá hodnota vyskytne suděkrát. Žádný klíč proto nemá soukromou buňku. Společný XOR všech výstupů je nula, takže poslední výstup určí první tři.
@@ -10,5 +24,8 @@ Položme $t=(1+\varepsilon)\ln n/\ln\ln n$. Logaritmus pravé strany je $\ln m-\
 ?07:10|Proč při přehešování nestačí projít obsazené buňky?|Po každém vytlačení je jeden prvek mimo tabulku. Je součástí množiny, kterou chceme uložit. Při zastavení po limitu kroků jej musíme uchovat i při případném dalším selhání obnovy. Jinak by se jeden klíč ztratil.
 ?07:11|Proč je INSERT očekávaně amortizovaný, ale FIND má nejhorší konstantní čas?|FIND prověří jen dvě kandidátní pozice. INSERT může vyvolat dlouhou řadu výměn a obnovu všech prvků. Očekávání se vztahuje k volbě funkcí a amortizace rozděluje cenu obnovy mezi více vložení. Ani jedno neomezuje nejhorší cenu jediného vložení konstantou.
 ?07:23|Proč nestačí analyzovat očekávanou délku pevné přihrádky?|Zvolme náhodnou konstantní funkci. Předem určená přihrádka obsahuje všech $n$ prvků s pravděpodobností $1/m$ a jinak žádný. Její očekávaná délka je $n/m$. Přihrádka $h(x)$ však obsahuje všech $n$ prvků vždy. Při hledání rozhoduje druhá veličina.
+Pro pevnou přihrádku $j$ a délku $A_j$ tedy platí
+: \mathbb E[A_j]&=n\cdot\frac1m+0\cdot(1-1/m)=n/m,
+: \mathbb E[A_{h(x)}]&=n\cdot1=n.
 ?08:04|Proč se ve vzorci objevuje jednička?|Pro $x\in S$ je kolize se sebou jistá. Přesná horní mez je tehdy $1+c(n-1)/m$. Pro $x\notin S$ stačí $cn/m$. Výraz $1+cn/m$ bezpečně pokrývá obě situace.
 ?08:08|Vyžaduje sjednocení odhadů nezávislost délek řetězců?|Ne. Délky jsou dokonce svázány součtem $n$. Sjednocovací odhad platí pro libovolné jevy. Nezávislost jednotlivých klíčů používáme uvnitř Chernoffova odhadu pro jedinou pevnou přihrádku.

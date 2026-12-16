@@ -20,6 +20,21 @@ def line(t):
  return ''.join(tex(s) if i%2 else re.sub(r'\*\*(.*?)\*\*',r'<strong>\1</strong>',E(s)) for i,s in enumerate(a))
 def box(ty,h,b):
  return f'<div class="box {ty}"><div class="label">{E(h)}</div><div class="copy">{b}</div></div>'
+def equation(rows, result=False):
+ # An aligned derivation uses one MathML table with a column for each side.
+ if len(rows)==1 and ('&' not in rows[0] or 'begin{cases}' in rows[0]):
+  formula=tex(rows[0],True)
+ else:
+  cells=[]
+  for row in rows:
+   lhs,rhs=row.split('&',1)
+   def inner(x):
+    return tex(x.strip(),True).split('>',1)[1].rsplit('</math>',1)[0] if x.strip() else ''
+   cells.append('<mtr><mtd>'+inner(lhs)+'</mtd><mtd>'+inner(rhs)+'</mtd></mtr>')
+  formula='<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable class="postup" displaystyle="true">'+''.join(cells)+'</mtable></math>'
+ cls='rovnice vysledek' if result else 'rovnice'
+ return f'<div class="{cls}">{formula}</div>'
+
 def render(txt):
  lines=txt.splitlines();out=[]
  while lines:
@@ -28,7 +43,11 @@ def render(txt):
   if l.startswith('# '):out.append('## '+l[2:])
   elif l.startswith('!'):
    ty,h,b=l[1:].split('|',2);out.append(box(ty,h,'<p>'+line(b)+'</p>'))
-  elif l.startswith('= '):out.append('<div class="rovnice">'+tex(l[2:],True)+'</div>')
+  elif l.startswith('## '):out.append('### '+l[3:])
+  elif l.startswith(('= ',': ','* ')):
+   rows=[l[2:]]
+   while lines and lines[0].startswith(': '):rows.append(lines.pop(0)[2:])
+   out.append(equation(rows,l.startswith('* ')))
   elif l.startswith('@'):
    code=[]
    while lines[0]!='@':code.append(lines.pop(0))
@@ -62,7 +81,8 @@ def supplement(i):
   else:
    href='pdf/'+next((D/'pdf').glob('L'+n+'-*handout.pdf')).name
    label='J. Fink · L'+n
-  answers.append(f'<details class="ustni" id="dotaz-{j}"><summary><span class="cislo">{j:02}</span><span>{line(question)}</span></summary><div class="reseni"><p>{line(answer)}</p><a class="doklad" href="{href}#page={page}">{label} · s. {page} ↗</a></div></details>')
+  solution="".join(render(answer))
+  answers.append(f'<details class="ustni" id="dotaz-{j}"><summary><span class="cislo">{j:02}</span><span>{line(question)}</span></summary><div class="reseni">{solution}<a class="doklad" href="{href}#page={page}">{label} · s. {page} ↗</a></div></details>')
  assert len(answers)>=10
  return body,answers
 
