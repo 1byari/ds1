@@ -7,24 +7,25 @@ V jedné dimenzi stačí pro statická data setříděné pole. Dvojím binárn�
 Pro změny množiny použijeme vyvážený binární vyhledávací strom s velikostmi podstromů. Na cestách k oběma hranicím odlišíme podstromy celé uvnitř intervalu, celé mimo něj a podstromy, kde ještě musíme pokračovat.
 ~09-05-0|Dvě krajní cesty v jedné dimenzi a jejich společný předek
 # Definice přidružených stromů
-!def|Intervalový strom v d dimenzích|Základem je vyvážený binární strom podle první souřadnice. Každý vrchol $u$ obsahuje bod point, velikost podstromu size a pro $i<d$ odkaz na $(i+1)$-strom nad všemi body $S_u$ svého podstromu včetně vlastního bodu. V $i$-stromu jsou body uspořádány podle souřadnice $i$. V poslední dimenzi další odkaz nepotřebujeme.
+!def|Intervalový strom v d dimenzích|$i$-strom je binární vyhledávací strom podle $i$-té souřadnice pro $i=1,\ldots,d$ • Pro $i<d$ má každý vrchol $u$ $i$-stromu ukazatel na $(i+1)$-strom obsahující $S_u$ • Intervalovým stromem rozumíme soustavu všech výše popsaných stromů
 ~09-06-2|Přiřazení stromů podle druhé souřadnice jednotlivým podstromům první dimenze
 Ve dvou dimenzích tak nejprve rozložíme interval první souřadnice na disjunktní podstromy a samostatné body. V přidruženém stromu každého vybraného podstromu ověříme druhou souřadnici. Obecná konstrukce opakuje tento postup.
 # BUILD a paměť
 V poslední dimenzi získáme medián přímo ze seřazeného úseku. Jeho části předáváme pomocí mezí bez kopírování. Vstup předem seřadíme podle poslední souřadnice. Při rozdělení podle mediánu zachováme toto pořadí v obou částech. Jednobodový případ lze reprezentovat jedním listem a zbývající souřadnice při dotazu ověřit přímo.
 V jednom volání označíme vstupní množinu $M$, na začátku $M=S$ a $i=1$. Doplňujeme větev pro prázdnou část po rozdělení.
 @BUILD(M,d,i)
-pokud M je prázdná: vrať NIL
-pokud |M| = 1: vrať list s jediným bodem M a velikostí 1
-v ← nový vrchol
-pokud i < d: v.tree ← BUILD(M,d,i+1)
-v.point ← bod z M s mediánovou i-tou souřadnicí
-Mₗ, Mᵣ ← stabilně rozděl ostatní body podle v.point[i]
-v.left ← BUILD(Mₗ,d,i)
-v.right ← BUILD(Mᵣ,d,i)
-v.size ← |M|
-vrať v
-
+Procedure BUILD(množina bodů M, dimenze stromu d, aktuální souřadnice i)
+    if |M| = 1 then
+        return nový list obsahující jediný bod množiny M
+    v ← nový vrchol
+    if i < d then
+        v.tree ← BUILD(M, d, i + 1)
+    v.point ← bod z M, jehož i-tá souřadnice je mediánem i-tých souřadnic bodů M
+    Mₗ, Mᵣ ← rozděl M na body mající i-tou souřadnici menší a větší než v.point[i]
+    v.left ← BUILD(Mₗ, d, i)
+    v.right ← BUILD(Mᵣ, d, i)
+    v.size ← |M|
+    return v
 @
 Jeden bod se v daném $i$-stromu vyskytne jednou. Do další dimenze se zkopíruje pro každého předka svého vrcholu včetně vrcholu samotného, tedy nejvýše $O(\log n)$-krát. Indukcí leží ve všech $i$-stromech v $O(\log^{i-1}n)$ kopiích. Součet přes body a pevný počet dimenzí dává $O(n\log^{d-1}n)$ paměti.
 Samotný $i$-strom velikosti $s$ pro $i<d$ stojí bez přidružených stromů $O(s\log s)$, neboť na každé úrovni stačí lineární výběr mediánů a rozdělení. Přes všechny stromy této dimenze získáme $O(n\log^i n)$. Poslední dimenzi stavíme ze seřazených částí lineárně v počtu jejích vrcholů. Pro $d\ge2$ je celkový čas $O(n\log^{d-1}n)$ včetně počátečního třídění.
@@ -40,24 +41,35 @@ V poslední dimenzi už nenásobíme $L$, protože seřazené pořadí při děl
 # Vyhodnocení dotazu
 V $i$-stromu již všechny body splňují předchozí souřadnice. Je-li hodnota v kořeni příliš malá, pokračujeme pouze vpravo. Je-li příliš velká, pouze vlevo. První vrchol uvnitř intervalu rozdělí hledání na levou a pravou hraniční cestu.
 @Query(v,i)
-pokud v = NIL: skonči
-pokud v.point[i] < aᵢ: Query(v.right,i)
-jinak pokud v.point[i] > bᵢ: Query(v.left,i)
-jinak:
-    pokud v.point leží v obdélníku: vypiš v.point
-    Query_left(v.left,i)
-    Query_right(v.right,i)
+Procedure Query(vrchol v, aktuální souřadnice i)
+    if v = NIL then
+        return
+    if v.point[i] < aᵢ then
+        Query(v.right, i)
+    else if v.point[i] > bᵢ then
+        Query(v.left, i)
+    else
+        if v.point leží v obdélníku then
+            Vypiš v.point
+        Query_left(v.left, i)
+        Query_right(v.right, i)
 @
 @Query_left(v,i)
-pokud v = NIL: skonči
-pokud v.point[i] < aᵢ: Query_left(v.right,i)
-jinak:
-    pokud v.point leží v obdélníku: vypiš v.point
-    Query_left(v.left,i)
-    pokud v.right ≠ NIL:
-        pokud i = d: vypiš celý podstrom v.right
-        jinak pokud v.right je list: ověř a případně vypiš jeho bod
-        jinak: Query(v.right.tree,i+1)
+Procedure Query_left(vrchol v, aktuální souřadnice i)
+    if v = NIL then
+        return
+    if v.point[i] < aᵢ then
+        Query_left(v.right, i)
+    else
+        if v.point leží v obdélníku then
+            Vypiš v.point
+        Query_left(v.left, i)
+        if i < d then
+            if v.right ≠ NIL then
+                Query(v.right.tree, i + 1)
+        else
+            if v.right ≠ NIL then
+                Vypiš všechny body v podstromu vrcholu v.right
 @
 Query_right pracuje zrcadlově. Při překročení $b_i$ jde doleva, jinak zkontroluje vlastní bod, předá celý levý podstrom a pokračuje doprava.
 **Převzatý podstrom.** Prázdný podstrom ignorujeme. Je-li kořenem list, ověříme jeho bod přímo. Jinak pro $i<d$ spustíme Query v jeho přidruženém stromu pro $i+1$. Při $i=d$ vypíšeme celý podstrom. Pro COUNT místo výpisu samostatného bodu přičteme jedničku a místo výpisu celého posledního podstromu přičteme jeho uloženou velikost.

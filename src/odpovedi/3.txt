@@ -2,7 +2,7 @@
 03:2-24 M:38-39 M:100-102
 03-01 03-02 03-03 03-04 03-05
 # Definice a výška
-!def|Vyhledávací (a,b)-strom|Celá čísla splňují $a\ge2$ a $b\ge2a-1$. Každý vnitřní vrchol kromě kořene má od $a$ do $b$ synů. Kořen má nejvýše $b$ synů, zbytečný kořen s jediným synem potlačíme. Listy leží ve stejné hloubce. Podle přednášky ukládáme vlastní prvky do listů.
+!def|Vyhledávací (a,b)-strom|$a,b$ jsou celá čísla splňující $a\ge2$ a $b\ge2a-1$. $(a,b)$-strom je vyhledávací strom. Všechny vnitřní vrcholy kromě kořene mají alespoň $a$ synů a nejvýše $b$ synů. Kořen má nejvýše $b$ synů. Všechny listy jsou ve stejné výšce. Pro zjednodušení uvažujeme, že prvky jsou jen v listech. ①
 Vrchol s $t$ syny má $t-1$ uspořádaných oddělovačů. Lze použít maxima prvních $t-1$ synovských podstromů. První oddělovač větší nebo rovný hledanému klíči určí syna. Je-li klíč větší než všechny oddělovače, použijeme posledního syna.
 Strom výšky $h\ge1$ má nejvýše $b^h$ listů a alespoň $a^{h-1}$ listů, protože pod kořenem se každá další vnitřní úroveň větví alespoň $a$-krát. Odtud $\log_b n\le h\le1+\log_a n$. Jediný list má výšku nula.
 Pro $h\ge1$ počítáme $h$ větvení na cestě. Pro dolní odhad počtu listů stačí v kořeni započítat jedinou větev. Z obou stran pak logaritmujeme s jiným základem.
@@ -12,15 +12,17 @@ Oba logaritmy jsou rostoucí, neboť $b\ge a>1$.
 # Vyhledání a vložení
 FIND vybere syna binárním vyhledáváním mezi oddělovači a v listu ověří rovnost. Cena je $O((1+\log_a n)\log b)$. Pro $b$ polynomiální v $a$ a $n\ge a$ je to $O(\log n)$.
 @INSERT zdola nahoru
-najdi pozici nového listu a vlož jej ve správném pořadí
-v ← otec nového listu
-dokud deg(v) > b:
-    pokud v je kořen: vytvoř nový kořen u se synem v
-    jinak: u ← otec v
-    vytvoř v′ hned napravo od v pod stejným otcem u
-    přesuň z v do v′ posledních ⌊(b+1)/2⌋ synů
-    spolu s nimi přesuň posledních ⌊(b+1)/2⌋ − 1 klíčů
-    přesuň poslední zbývající klíč z v do u
+Najít otce v, kterému nový prvek patří
+Přidat nový list do v
+while deg(v) > b do
+    if v je kořen then
+        Vytvořit nový kořen u s jediným synem v
+    else
+        u ← otec v
+    Vytvořit nového syna v′ otci u vpravo vedle v
+    Přesunout ⌊(b + 1)/2⌋ nejpravějších synů v do v′
+    Přesunout ⌊(b + 1)/2⌋ − 1 nejpravějších klíčů v do v′
+    Přesunout poslední klíč vrcholu v do u
     v ← u
 @
 Menší polovina má $\lfloor(b+1)/2\rfloor\ge a$ synů. Ani větší nepřekročí $b$. Přetečení se tedy může přenést jen do otce. Rozdělení kořene zvětší hloubku všech listů o jedna.
@@ -33,7 +35,7 @@ List s hledaným klíčem označíme $l$ a jeho otce $v$. Po odstranění listu 
 **Sloučení.** Má-li sourozenec právě $a$ synů, spojíme oba seznamy. Výsledných $2a-1$ synů se vejde, neboť $2a-1\le b$. Otec ztratí jednoho syna a jeden oddělovač. Pokračujeme v otci. Zbývá-li kořeni jediný syn, stane se tento syn kořenem. Smazáním posledního prvku vznikne prázdný strom.
 # Cena změn
 Přesun, rozdělení nebo spojení polí uvnitř jednoho vrcholu stojí $O(b)$. Na úrovni vznikne nejvýše jedna oprava pokračující výše. Nejhorší čas obou změn je $O(b(1+\log_a n))$.
-!theorem|Huddleston a Mehlhorn|V $(a,2a)$-stromu je počet štěpení a sloučení při $k$ změnách z počáteční velikosti $n$ nejvýše $O(n+k)$. Jde o počet strukturálních oprav. Cestu k listu je stále třeba najít.
+!theorem|Huddleston a Mehlhorn|Amortizovaný počet štěpení a slučování v libovolné posloupnosti $k$ operací INSERT a DELETE v $(a,2a)$-stromu je $O(1)$ a celkový počet je $O(n+k)$.
 V důkazu označíme opravovaný vrchol $u$, jeho otce $p$ a souseda $u^\prime$. Potenciál $\Phi(u)$ nekořenového vrcholu závisí na počtu synů $\deg(u)$.
 |Počet synů|$a-1$|$a$|$a+1,\ldots,2a-1$|$2a$|$2a+1$
 |$\Phi(u)$|2|1|0|2|4
@@ -50,7 +52,7 @@ Je-li otcem kořen, jeho příspěvek je nulový. Změnu samotného kořene úč
 Každý vnitřní vrchol má alespoň dva syny. Při $v$ vnitřních vrcholech má neprázdný strom $n+v-1$ hran, tedy $2v\le n+v-1$. Proto $\Phi_0\le4v=O(n)$. Prázdný strom má potenciál nula. Připočtení nejvýše $k$ oprav kořene zachová mez $O(n+k)$.
 
 # Červeno-černý strom a ekvivalence
-!def|Červeno-černý strom|Binární vyhledávací strom s prvky ve skutečných vrcholech. Vrcholy jsou červené nebo černé. Všechny cesty od kořene k vnějším listům NIL mají stejný počet černých vrcholů. Červený vrchol nemá červeného otce. NIL považujeme za černé a kořen můžeme obarvit černě.
+!def|Červeno-černý strom|① Binární vyhledávací strom s prvky uloženými ve všech vrcholech ② Každý vrchol je černý nebo červený ③ Všechny cesty od kořene do listů obsahují stejný počet černých vrcholů ④ Otec červeného vrcholu musí být černý ⑤ Listy jsou černé
 Sloučíme každý černý vnitřní vrchol s jeho červenými syny. Nula, jeden nebo dva červení synové dávají skupinu s jedním, dvěma nebo třemi klíči a dvěma, třemi nebo čtyřmi výstupy. Stejná černá výška znamená stejnou hloubku vnějších listů. V opačném směru rozložíme vícenásobný vrchol na černý vrchol a případné červené syny při zachování pořadí.
 ~03-22-0|Tři případy převodu mezi červeno-černým stromem a (2,4)-stromem
 Korespondence se týká větvení a oddělovacích klíčů. V listové variantě z úvodu jsou vlastní záznamy v listech. V červeno-černé reprezentaci jsou v reálných vrcholech. Mezi dvěma černými vrcholy je nejvýše jeden červený. Výška je tedy nejvýše dvojnásobkem výšky odpovídajícího stromu až na konstantu. FIND, INSERT i DELETE stojí $O(\log n)$.

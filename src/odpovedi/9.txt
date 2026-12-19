@@ -29,7 +29,7 @@ po úplném průchodu použij pro vložení volnou značku, nebo zvětši tabulk
 @
 DELETE může zanechat značku. Hledání ji musí překročit, jinak by se vzdálenější klíč mohl jevit jako nepřítomný. Druhá možnost prochází zbytek souvislého úseku a přesouvá zpět ty klíče, jejichž cesta vede přes vzniklou mezeru. Značky se započítávají do obsazení, dokud je neodstraníme přestavbou.
 # Analýza pro plně náhodnou funkci
-!theorem|Tvrzení|Pro pevné $c>1$, $m\ge cn$ a úplně náhodné hešování má lineární přidávání při standardní konstrukci z prázdné tabulky očekávanou konstantní cenu operace. Konstanta závisí na rezervě v tabulce. Jeden dlouhý úsek může mít lineární délku.
+!theorem|Tvrzení|Pro libovolné $c>1$ a $m\ge cn$ a pro úplně náhodný systém hešovacích funkcí je očekávaná složitost operací FIND, INSERT a DELETE konstantní.
 Analyzujme tabulku vytvořenou vložením pevné množiny bez značek. Pro cyklický interval $T$ délky $t$ nechť $X$ počítá klíče, jejichž **domovská** pozice padne do $T$. Označme indikátory zásahu do $T$ jako $X_i$ a pravděpodobnost přesně $t$ zásahů jako $p_t$.
 : X&=\sum_{i=1}^{n}X_i,
 : p_t&=P[X=t]\le P[X\ge t].

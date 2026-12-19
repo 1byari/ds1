@@ -13,7 +13,7 @@ FIND(y):
         pokud M[hᵢ(y)] = 0: vrať „určitě ne“
     vrať „možná ano“
 @
-!theorem|Jednostranná chyba|Bez mazání filtr nikdy neodmítne vložený prvek. Každý bit vyžadovaný jeho dotazem byl při vložení nastaven a další vkládání jej nemůže změnit na nulu. U nevloženého prvku mohou všechny požadované bity nastavit jiné klíče.
+!theorem|Jednostranná chyba|Jestliže pro $y\in U$ je některý z $h_1(y),\ldots,h_k(y)$ nulový, pak určitě $y$ nebyl vložen • Jestliže jsou všechny bity $h_1(y),\ldots,h_k(y)$ jedničkové, tak prvek mohl být vložen
 Chybu definujeme pro pevné $y\notin S$ jako pravděpodobnost kladné odpovědi vzhledem k náhodné volbě funkcí. Není to pravděpodobnost nepřítomnosti za podmínky kladné odpovědi.
 # Jedna funkce
 Pro 1-univerzální systém nastává falešně kladná odpověď právě při kolizi alespoň s jedním uloženým prvkem. Použijeme sjednocovací odhad bez předpokladu nezávislosti jednotlivých kolizí.

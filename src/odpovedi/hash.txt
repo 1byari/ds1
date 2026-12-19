@@ -1,9 +1,9 @@
 # Univerzalita a nezávislost
 Píšeme $U=[u]$, $M=[m]=\{0,\ldots,m-1\}$. Z univerza $U$ ukládáme množinu $S$ velikosti $n$. Funkci $h:U\to M$ volíme rovnoměrně ze systému $\mathcal H$, případně rovnoměrnou volbou jeho parametrů. Pravděpodobnost se vztahuje k této volbě. Vstupy jsou pevné a předem zvolené.
-!def|Univerzalita|Systém je $c$-univerzální, jestliže pro každé dva různé klíče $x,y\in U$ platí následující mez. Pro univerzalitu požadujeme konstantu $c$ nezávislou na velikosti tabulky.
+!def|Univerzalita|Systém hešovacích funkcí $\mathcal H$ je $c$-univerzální, jestliže pro všechna různá $x,y\in U$ ① je počet hešovacích funkcí $h\in\mathcal H$ splňujících $h(x)=h(y)$ nejvýše $c|\mathcal H|/m$. Ekvivalentně náhodně zvolená $h\in\mathcal H$ splňuje $P[h(x)=h(y)]\le c/m$. ② ③
 * P[h(x)=h(y)]\le\frac cm.
 
-!def|Nezávislost|Nechť $k\in\mathbb N$, $K=\{1,\ldots,k\}$ a $c\ge1$. Pro $(k,c)$-nezávislost pevně zvolíme libovolných $k$ po dvou různých klíčů $x_1,\ldots,x_k$ a libovolné výstupy $z_1,\ldots,z_k\in M$. Výstupy se smějí opakovat. Pro každou takovou volbu požadujeme
+!def|Nezávislost|Nechť $k\in\mathbb N$, $K=\{1,\ldots,k\}$ a $c\ge1$. Systém hešovacích funkcí $\mathcal H$ je $(k,c)$-nezávislý, pokud náhodně zvolená $h\in\mathcal H$ splňuje $P[h(x_i)=z_i\ \forall i\in K]\le\frac{c}{m^k}$ pro všechna po dvou různá $x_1,\ldots,x_k\in U$ a všechna $z_1,\ldots,z_k\in M$.
 * P[h(x_i)=z_i\ \forall i\in K]\le\frac{c}{m^k}.
 Pro konstantní $c$ mluvíme o $k$-nezávislosti, pro $c=1$ o silné $k$-nezávislosti.
 

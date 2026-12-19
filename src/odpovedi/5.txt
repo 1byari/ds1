@@ -6,13 +6,13 @@ Je dána konečná posloupnost požadavků $s_1,\ldots,s_k$ na stránky stejné 
 **LRU (Least Recently Used)** vyřadí stránku, jejíž poslední použití leží nejdále v minulosti. Při každém přístupu, tedy i při zásahu, přesune použitou stránku na první místo v pořadí podle aktuálnosti.
 **OPT** zná předem celou posloupnost a minimalizuje celkový počet přenosů. Slouží jako srovnávací optimum. V důkazu využijeme pouze omezenou kapacitu této keše.
 # Přesné znění věty
-!theorem|Sleator a Tarjan, 1985|Nechť $P_{\rm LRU}>P_{\rm OPT}\ge1$ jsou kapacity vyjádřené v počtech stránek a $F_{\rm LRU},F_{\rm OPT}$ počty přenosů při zpracování téže posloupnosti. Pak platí následující nerovnost.
+!theorem|Sleator a Tarjan, 1985|Nechť $s_1,\ldots,s_k$ je posloupnost přístupů do paměti • Nechť $P_{\rm OPT}$ a $P_{\rm LRU}$ jsou počty bloků v keši pro strategie OPT a LRU • Nechť $F_{\rm OPT}$ a $F_{\rm LRU}$ jsou počty přenesených bloků • $P_{\rm LRU}>P_{\rm OPT}$ • Pak
 = F_{\rm LRU}\le\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}F_{\rm OPT}+P_{\rm OPT}.
 Pro opakující se faktor zavedeme pomocné označení $\rho$. Obě kapacity ponecháme ve značení věty.
 = \rho=\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}>1.
 V plném úseku značíme počty přenosů $F'_{\rm LRU},F'_{\rm OPT}$ a v posledním úseku $F''_{\rm LRU},F''_{\rm OPT}$.
 # Pomocné tvrzení pro jeden úsek
-!theorem|Lemma|Na libovolném souvislém úseku, na němž má LRU právě $f\le P_{\rm LRU}$ přenosů, provede OPT alespoň $f-P_{\rm OPT}$ přenosů. Stav obou keší na začátku úseku může záviset na dosavadním průběhu.
+!theorem|Lemma|Pokud LRU má $f\le P_{\rm LRU}$ přenesených bloků v podposloupnosti $s$, pak OPT přenese alespoň $f-P_{\rm OPT}$ bloků v podposloupnosti $s$
 **Důkaz.** Nejprve ukážeme, že úsek obsahuje alespoň $f$ různých požadovaných stránek. Jestliže se při všech přenosech LRU načítaly navzájem různé stránky, plyne tvrzení přímo. Jinak zvolme stránku $x$, kterou LRU načetla v úseku dvakrát.
 Po přístupu je $x$ nejnovější stránkou. Aby ji LRU před dalším načtením vyřadila, muselo se od posledního přístupu k $x$ před vyřazením požadovat alespoň $P_{\rm LRU}$ různých jiných stránek včetně stránky, jejíž načtení vyvolalo vyřazení. Opakované požadavky na tutéž jinou stránku nezvyšují počet různých stránek novějších než $x$. V úseku se tedy objevilo alespoň $P_{\rm LRU}\ge f$ různých stránek.
 Na začátku úseku mohlo být v keši OPT nejvýše $P_{\rm OPT}$ z nich. Každou další musí OPT během úseku alespoň jednou načíst. Počet přenosů OPT je tedy alespoň $\max\{0,f-P_{\rm OPT}\}$, což dokazuje lemma.
@@ -47,6 +47,6 @@ Výraz v závorce je počet výpadků jediné strategie OPT na celé posloupnost
 
 Tím je věta dokázána i v případě, že nevznikl žádný plný úsek.
 # Důsledek a interpretace
-!theorem|Dvojnásobná kapacita|Při $P_{\rm LRU}=2P_{\rm OPT}$ platí $\rho=2$ a $F_{\rm LRU}\le2F_{\rm OPT}+P_{\rm OPT}$. Při pevném poměru $P_{\rm LRU}/P_{\rm OPT}>1$ je koeficient konstantní.
+!theorem|Dvojnásobná kapacita|Pokud LRU může uložit dvojnásobný počet bloků v keši oproti OPT, pak má LRU nejvýše dvojnásobný počet přenesených bloků oproti OPT (plus $P_{\rm OPT}$).
 = \rho=\frac{2P_{\rm OPT}}{2P_{\rm OPT}-P_{\rm OPT}}=\frac{2P_{\rm OPT}}{P_{\rm OPT}}=2\qquad(P_{\rm OPT}>0).
 Srovnáváme dvě různé kapacity. Pro $P_{\rm LRU}=P_{\rm OPT}$ nelze ve větě dělit nulou ani z ní odvodit faktor dvě. Má-li analyzovaný algoritmus asymptoticky stejný počet přenosů OPT při kapacitách $M$ a $M/2$, můžeme pro LRU s kapacitou $M$ využít odhad OPT pro poloviční keš a přičíst uvedený počáteční člen.

@@ -2,7 +2,7 @@ Splay stromy
 02:2-19 M:25-28
 02-01 02-02 02-03 02-04 02-05
 # Definice a přístup k prvku
-!def|Splay strom|Binární vyhledávací strom, který po přístupu přesune navštívený vrchol do kořene operací SPLAY. V každém vrcholu jsou klíče levého podstromu menší a klíče pravého podstromu větší. Výšku neomezujeme dodatečnou vyvažovací podmínkou.
+!def|Splay strom|Splay strom se při přístupu mění. Ve variantě zdola nahoru nejprve najdeme vrchol $x$ a pak jej rotacemi přesuneme do kořene.
 Používáme variantu zdola nahoru. Vrchol $x$ označuje po celou dobu tentýž objekt. Jednoduchá rotace vymění postavení syna a otce. Je-li $x$ levý syn $p$, dostane $p$ jako levý podstrom dosavadní pravý podstrom $x$ a stane se pravým synem $x$. Všechny klíče přesunutého podstromu leží mezi klíči $x$ a $p$. Symetrický případ je obdobný. Rotace tedy zachovává symetrické pořadí klíčů.
 @SPLAY(x)
 dokud má x otce p:
@@ -18,7 +18,7 @@ dokud má x otce p:
 Dvojitý krok sníží hloubku $x$ o dvě. Jednoduchý krok nastane nejvýše jednou, na konci. Původní hloubka se rovná počtu jednoduchých rotací.
 # Potenciál a pomocné lemma
 Označme $s(x)$ počet vrcholů v podstromu včetně $x$, $\Phi(x)=\log_2(s(x))$ jeho potenciál a $\Phi=\sum_v \Phi(v)$. Čárka označuje stav po kroku. Počítáme jednotku za jednoduchou rotaci a amortizovanou cenu $A=T+\Phi'-\Phi$. Velikosti slouží pouze k analýze.
-!theorem|Lemma|Pro $a,b,c>0$ a $a+b\le c$ platí $\log_2 a+\log_2 b\le 2\log_2 c-2$.
+!theorem|Lemma|Pro $a,b,c\in\mathbb R^+$ splňující $a+b\le c$ platí $\log_2(a)+\log_2(b)\le2\log_2(c)-2$.
 !proof|Důkaz|Čtverec rozdílu je nezáporný. Předpoklad o součtu smíme umocnit, neboť obě strany jsou kladné.
 : 4ab&=(a+b)^2-(a-b)^2\le c^2,
 : \log_2(4ab)&\le 2\log_2 c,
@@ -54,7 +54,7 @@ Z lemmatu nyní izolujeme jediný člen $\Phi'(g)\le2\Phi'(x)-2-\Phi(x)$. Po dos
 
 Rozhodující rozdíl mezi dvojitými kroky je ve volbě dvojice disjunktních podstromů. V případě zig-zig se porovnávají dva různé stavy stromu.
 # Součet přes celý SPLAY
-!theorem|Přístupové lemma|Je-li počáteční velikost podstromu $x$ rovna $s_0(x)$ a strom má $n$ vrcholů, amortizovaný počet rotací je nejvýše $1+3\log_2(n/s_0(x))$.
+!theorem|Přístupové lemma|Amortizovaný čas (počet jednoduchých rotací) jedné operace SPLAY: $\sum_{i\text{-tá rotace}}(T_i+\Phi_i-\Phi_{i-1})$ $\le1+\sum_{i\text{-tá rotace}}3(\Phi_i(x)-\Phi_{i-1}(x))$ $\le1+3(\Phi_{\mathrm{konec}}(x)-\Phi_0(x))$ $\le1+3\log_2 n=O(\log n)$
 Součet rozdílů potenciálů teleskopuje. Konečný podstrom $x$ obsahuje celý strom a jednotkový příplatek vznikne nejvýše jednou.
 Označme pomocně počet kroků $l$, takže $\Phi_l(x)=\Phi_{\mathrm{konec}}(x)$. V každém kroku je $A_i=T_i+\Phi_i-\Phi_{i-1}$. Každé vnitřní $\Phi_i(x)$ přičítáme v kroku $i$ a odečítáme v kroku $i+1$.
 : \sum_{i=1}^{l} A_i&\le 1+3\sum_{i=1}^{l}(\Phi_i(x)-r_{i-1}(x))

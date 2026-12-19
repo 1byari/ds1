@@ -3,13 +3,13 @@ Sufixové pole, LCP a jejich konstrukce
 05-01 05-02 05-03 05-04 05-05
 # Definice a indexování
 Nechť $\alpha\in\Sigma^\star$ je slovo délky $n=|\alpha|$ nad uspořádanou abecedou $\Sigma$. Prázdné slovo značíme $\varepsilon$. Indexujeme od nuly. Sufix $\alpha[i:]$ začíná na pozici $i$, pro $i=n$ je prázdný. Při konstrukci jej reprezentuje koncový symbol {dollar} menší než všechny znaky abecedy. Celkem řadíme $n+1$ sufixů.
-!def|Sufixové a rankové pole|Permutace $X[0..n]$ splňuje $\alpha[X[0]:]<\cdots<\alpha[X[n]:]$. Inverzní permutace $R$ je určena rovností $X[R[i]]=i$, ekvivalentně $R[X[j]]=j$. Pozice ve slově a pořadí v setříděném seznamu jsou různé veličiny.
-!def|LCP pole|$\mathrm{LCP}(u,v)$ je délka nejdelšího společného prefixu slov $u,v$. Pro $0\le j<n$ klademe $L[j]=\mathrm{LCP}(\alpha[X[j]:],\alpha[X[j+1]:])$. Poslední sufix nemá následníka. Pro výpočty používáme pomocnou hodnotu $L[n]=0$.
+!def|Sufixové a rankové pole|Sufixové pole $X$ udává lexikografické pořadí sufixů daného slova $\alpha$. $X[i]$ udává počáteční pozici $i$-tého sufixu v lexikografickém pořadí. Rankové pole $R$ je inverzní k $X$, takže platí $X[R[i]]=i$. Hodnota $R[i]$ říká, kolikátý v lexikografickém pořadí je sufix $\alpha[i:]$.
+!def|LCP pole|$\mathrm{LCP}(\alpha,\beta)$ udává délku nejdelšího společného prefixu $\alpha$ a $\beta$. Pole společných prefixů (LCP) $L$ udává délku společného prefixu dvou sufixů sousedících v lexikografickém pořadí. Tedy $L[i]=\mathrm{LCP}(\alpha[X[i]:],\alpha[X[i+1]:])$.
 ~05-09-0|Příklad banana s koncovým znakem. Listy v pořadí DFS odpovídají X.
 V komprimovaném sufixovém stromu seřazeném podle znaků je $L[j]$ znaková hloubka nejnižšího společného předka příslušných sousedních listů. Délka cesty se měří počtem znaků na hranách.
 # Konstrukce zdvojováním
 Označme $R_k[i]$ počet pozic s lexikograficky menším prefixem délky $k$ než má sufix na pozici $i$. Krátké sufixy doplňujeme nejmenším symbolem. Shodné prefixy musí získat stejnou hodnost. Pro $k=1$ stačí setřídit znaky včetně koncového symbolu.
-!theorem|Indukční krok|Uspořádání prefixů délky $2k$ je právě lexikografické uspořádání dvojic $(R_k[i],R_k[i+k])$. Mimo konec používáme hodnost doplnění nula.
+!theorem|Indukční krok|$R_{2k}[i]<R_{2k}[j]$ právě tehdy, když $R_k[i]<R_k[j]$ $\vee(R_k[i]=R_k[j]\ \&\ R_k[i+k]<R_k[j+k])$
 Označme doplněný prefix délky $k$ na pozici $i$ jako $P_k(i)$. Tečka značí zřetězení. Přechod vychází z rozkladu
 = P_{2k}(i)=P_k(i)\cdot P_k(i+k).
 Pro pomocnou dvojici $D_i=(R_k[i],R_k[i+k])$ tak po setřídění platí
@@ -18,25 +18,31 @@ Do počtu vstupují pozice, nikoli počet různých dvojic. Proto při shodě po
 Nejprve se porovnají první poloviny. Jen při jejich rovnosti rozhodnou druhé poloviny. Toto pravidlo platí i pro rovnost obou dvojic. Indukcí tedy po každém kole známe správné pořadí i všechny třídy shodných prefixů.
 Pole $D$ níže obsahuje i původní pozici jako poslední složku. Ta nerozhoduje o shodě hodností. Pro $i+k>n$ čteme místo $R[i+k]$ nulu.
 @Konstrukce X a R
-D ← lexikograficky setříděné dvojice (α[i], i) pro i = 0, …, n
-pro j = 0, …, n:
-    X[j] ← D[j][1]
-    pokud j = 0 nebo D[j][0] ≠ D[j−1][0]: R[X[j]] ← j
-    jinak: R[X[j]] ← R[X[j−1]]
-pro k = 1, 2, 4, … < n:
-    D ← setříděné trojice (R[i], R[i+k], i) pro i = 0, …, n
-    pro j = 0, …, n:
-        X[j] ← D[j][2]
-        pokud j = 0 nebo (D[j][0], D[j][1]) ≠ (D[j−1][0], D[j−1][1]):
-            R[X[j]] ← j
-        jinak: R[X[j]] ← R[X[j−1]]
+Vytvoříme pole X[0 … n] a R[0 … n] pro slovo α doplněné znakem $ na délku n + 1.
+# Báze: vytvoření R₁
+D = {(α[i], i); i = 0, …, n}, setříděné lexikograficky
+for j = 0, …, n do
+    X[j] = D[j][1]
+    if j = 0 nebo D[j][0] ≠ D[j − 1][0] then
+        R[X[j]] = j
+    else
+        R[X[j]] = R[X[j − 1]]
 
+# Indukční krok: vytvoření R₂ₖ z Rₖ
+for k = 1, 2, 4, … < n do
+    D = {(R[i], R[i + k], i); i = 0, …, n}, setříděné lexikograficky
+    for j = 0, …, n do
+        X[j] = D[j][2]
+        if j = 0 nebo (D[j][0], D[j][1]) ≠ (D[j − 1][0], D[j − 1][1]) then
+            R[X[j]] = j
+        else
+            R[X[j]] = R[X[j − 1]]
 @
 ~05-18-0|Vývoj hodností pro délky 1, 2, 4 a 8 na slově banana
 Po dosažení $k\ge n$ jsou všechny sufixy rozlišeny. První třídění porovnáváním stojí $O(n\log n)$. V dalších kolech jsou obě složky v rozsahu od nuly do $n$. Dva stabilní průchody přihrádkovým tříděním stojí $O(n)$ na kolo. Máme $O(\log n)$ kol a přepisujeme pole lineární velikosti. Celkový čas je $O(n\log n)$, paměť $O(n)$.
 # Lineární konstrukce LCP
 Přímé porovnávání každé sousední dvojice od začátku může stát $\Theta(n^2)$ pro slovo tvořené jedním opakovaným znakem. Kasaiův algoritmus zpracovává sufixy podle pozic ve slově.
-!theorem|Klíčová nerovnost|Pro $0\le i<n$ platí $L[R[i+1]]\ge L[R[i]]-1$.
+!theorem|Klíčová nerovnost|Pro každé slovo $\alpha$ a pro všechna $i=0,\ldots,|\alpha|-1$ platí $L[R[i+1]]\ge L[R[i]]-1$.
 !proof|Důkaz|Pokud $R[i]=n$, nemá sufix následníka a podle konvence $L[R[i]]=0$. Pro všechny případy $L[R[i]]\le1$ stačí $L[R[i+1]]\ge0\ge L[R[i]]-1$.
 Předpokládejme $L[R[i]]\ge2$ a položme $S_i=\alpha[i:]$, $j=X[R[i]+1]$. Oba sufixy začínají stejným znakem. Jeho odebráním zachováme ostré pořadí a zkrátíme společný prefix právě o jedna.
 : S_i<S_j&\ \Longrightarrow\ S_{i+1}<S_{j+1},
@@ -47,17 +53,13 @@ Kdyby se $S_t$ od společného prefixu obou krajů odchýlil dříve, byl by men
 * L[R[i+1]]=\mathrm{LCP}(S_{i+1},S_t)\ge L[R[i]]-1.
 
 @Kasai s porovnáním vůči následníkovi
-l ← 0
-L[n] ← 0
-pro i = 0, …, |α|−1:
-    l ← max(0, l−1)
-    pokud R[i] = n:
-        l ← 0
-        pokračuj
-    j ← X[R[i]+1]
-    dokud i+l < |α| a j+l < |α| a α[i+l] = α[j+l]:
-        l ← l+1
-    L[R[i]] ← l
+l = 0
+for i = 0, …, |α| − 1 do
+    l = max(0, l − 1)
+    j = X[R[i] + 1]
+    while i+l < |α| && j+l < |α| && α[i+l] == α[j+l] do
+        l = l + 1
+    L[R[i]] = l
 @
 Na začátku porovnávání je $l$ podle lemmatu dolní mez. Cyklus najde první neshodu nebo konec slova. Při chybějícím následníkovi musí být po odečtení jedničky dolní mez již nulová. Výslovná kontrola zabraňuje přístupu za konec $X$.
 ## Součet průchodů vnitřním cyklem

@@ -4,7 +4,7 @@ Multiply-mod-prime a konstrukce k-nezávislého systému
 %hash
 # Afinní funkce nad prvočíselným tělesem
 Uvažujme $U=[u]$, prvočíslo $p\ge u$ a $m<p$. Nezávisle rovnoměrně vybereme $a,b\in[p]$, včetně možnosti $a=0$. Nejprve spočítáme $h_{a,b}(x)=(ax+b)\bmod p$. Funkce multiply-mod-prime je $h(x)=h_{a,b}(x)\bmod m$.
-!theorem|Tvrzení před redukcí|Systém funkcí $\mathcal H=\{h_{a,b};\ a,b\in[p]\}$ je silně 2-nezávislý a 1-univerzální do $[p]$.
+!theorem|Tvrzení před redukcí|Nechť $p\ge|U|$ je prvočíslo, kde $U=[u]$ • Uvažujme hešovací funkci $h_{a,b}(x)=ax+b\bmod p$ z $U$ do $[p]$ • Pak systém $\mathcal H=\{h_{a,b};\ a,b\in[p]\}$ je $(2,1)$-nezávislý
 Pro různé vstupy $x_1,x_2$ a předepsané výsledky $y_1,y_2$ řešíme soustavu v tělese $\mathrm{GF}(p)=\mathbb Z_p$.
 : ax_1+b&=y_1,
 : ax_2+b&=y_2.

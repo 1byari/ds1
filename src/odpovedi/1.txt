@@ -2,7 +2,7 @@ Dynamické pole a BB[α]-stromy
 01:17-27
 01-04 01-05 01-06
 # Dynamické pole
-!def|Reprezentace|V souvislém poli kapacity $p$ je uloženo $n$ prvků na pozicích $0,\ldots,n-1$. Uvažujeme zásobníkové operace na konci pole. Přístup k prvku podle indexu trvá $O(1)$. Změna kapacity vyžaduje nové pole a zkopírování obsahu.
+!def|Reprezentace|Máme zásobník (prvky přidáváme na konec a z konce i mažeme) • Počet prvků označíme $n$ a velikost pole $p$ • Jestliže $p=n$ a máme přidat další prvek, tak velikost pole zdvojnásobíme • Jestliže $p=4n$ a máme smazat prvek, tak velikost pole zmenšíme na polovinu
 Písmeno $p$ označuje velikost pole, tedy jeho kapacitu. Při zaplnění kapacitu zdvojnásobíme. Při poklesu obsazenosti na čtvrtinu ji můžeme zmenšit na polovinu. Přednáška testuje hranici před příslušnou operací. V pseudokódu je $A$ pomocné označení pole. Pro prázdné pole ponecháme konstantní minimální kapacitu.
 @INSERT a DELETE
 INSERT(x)
@@ -18,7 +18,7 @@ DELETE()
 @
 Po realokaci před vlastní změnou počtu prvků je pole zaplněno z poloviny. Kdybychom pole půlili již při polovičním zaplnění, bylo by bezprostředně po realokaci plné. Střídání vkládání a mazání poblíž této hranice by mohlo opakovaně vyvolat lineární kopírování.
 # Agregovaná metoda
-!theorem|Co dokazujeme|Začínáme s $n_0$ prvky a provedeme $k$ platných operací INSERT a DELETE. Kopie jednoho prvku stojí konstantní čas. Ukážeme, že se zkopíruje nejvýše $n_0+2k$ prvků, i když jediná operace může zkopírovat celé pole.
+!theorem|Co dokazujeme|Celkový počet zkopírovaných prvků je nejvýše $n_0+k_1+\sum_{i\ge2}2k_i\le n_0+2k$
 ## 1. Rozdělení posloupnosti
 Označme počet realokací $r$ a jejich pozice v posloupnosti $j_1<\cdots<j_r$. Při $r=0$ je cena kopírování nulová. Pro podrobný výpočet zavedeme pomocnou veličinu $C_i$, tedy počet prvků kopírovaných při $i$-té realokaci. Počítáme změny velikosti **mezi okamžiky kopírování**. Operace nejprve případně kopíruje a až potom změní $n$.
 = k_1=j_1-1,\qquad k_i=j_i-j_{i-1}\quad(i\ge2).
@@ -117,7 +117,7 @@ Prázdné pole s minimální konstantní kapacitou má $\Phi_0=O(1)$. Jestliže 
 Při startu z prázdného pole vydělíme celkový čas počtem operací. Pro libovolný velký počáteční stav bychom museli ponechat ještě člen $O(n_0/k)$.
 * \frac{T_{\mathrm{celkem}}}{k}\le a+2b+O(1/k)=O(1).
 # Váhově vyvážený strom
-!def|BB[α]-strom|Jde o binární vyhledávací strom s prvky ve všech vrcholech. Zvolíme pevné $1/2<\alpha<1$. Velikost $s_u$ podstromu zahrnuje vrchol $u$, prázdný podstrom má velikost nula. Pro každého syna $v$ vrcholu $u$ požadujeme $s_v\le\alpha s_u$.
+!def|BB[α]-strom|Binární vyhledávací strom • Počet vrcholů v podstromu vrcholu $u$ označme $s_u$ • Pro každý vrchol $u$ platí, že podstromy obou synů $u$ musí mít nejvýše $\alpha s_u$ vrcholů • Zřejmě musí platit $\frac12<\alpha<1$
 V levém podstromu jsou menší a v pravém větší klíče. FIND porovnává hledaný klíč s aktuálním a sestupuje do jediného syna. V hloubce $i$ je velikost nejvýše $\alpha^i n$, neboť každý sestup ji zmenší alespoň příslušným poměrem. Neprázdný podstrom má velikost alespoň jedna, tedy $i\le\log_{1/\alpha}n$. Spolu s dolní mezí pro výšku binárního stromu dostáváme $\Theta(\log n)$.
 ~01-21-1|Příklad binárního vyhledávacího stromu z přednášky
 # Konstrukce a změny
