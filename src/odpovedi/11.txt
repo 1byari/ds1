@@ -2,27 +2,30 @@ Vícerozměrné intervalové stromy
 09:2-29 01:22-27 M:82-89
 09-01 09-02 09-03 09-04 09-05 01-06
 # Zadání a jednorozměrný případ
-%09:2-5
-## Jak rozlišit COUNT a QUERY
+Máme $n$ bodů množiny $S\subset\mathbb R^d$, pevnou dimenzi $d$ a uzavřený osově rovnoběžný obdélník $Q=\prod_{i=1}^{d}\langle a_i,b_i\rangle$. Operace QUERY vypíše všech $k$ bodů z $S\cap Q$, COUNT vrátí pouze jejich počet. Podle přednášky se žádné dva body neshodují v žádné souřadnici.
 V jedné dimenzi stačí pro statická data setříděné pole. Dvojím binárním vyhledáváním najdeme první index s hodnotou alespoň $a_1$ a první s hodnotou větší než $b_1$. Rozdíl indexů je výsledek COUNT. Pro QUERY ještě projdeme vymezený úsek. Časy jsou $O(\log n)$ a $O(\log n+k)$.
 Pro změny množiny použijeme vyvážený binární vyhledávací strom s velikostmi podstromů. Na cestách k oběma hranicím odlišíme podstromy celé uvnitř intervalu, celé mimo něj a podstromy, kde ještě musíme pokračovat.
-V poli (1, 3, 5, 7, 9) pro uzavřený interval od 3 do 7 dostaneme indexy 1 a 4 při číslování od nuly. COUNT vrátí rozdíl 3. QUERY vypíše 3, 5, 7. Druhá mez musí mířit až za poslední shodu, jinak bychom ztratili 7.
+~09-05-0|Dvě krajní cesty v jedné dimenzi a jejich společný předek
 # Definice přidružených stromů
-%09:6-12
-## Proč stejný bod potkáváme v několika stromech
-Uvažujme body $(1,7),(2,2),(3,5),(4,1),(5,6),(6,3),(7,4)$. Hlavní strom řadíme podle první souřadnice. Kořen má první souřadnici 4. Jeho levá část obsahuje body s první souřadnicí 1, 2 a 3. V přidruženém stromě téže části je podle druhé souřadnice čteme v pořadí $(2,2),(3,5),(1,7)$.
-Bod $(2,2)$ patří i do přidružené struktury kořene. Při dotazu si však vybereme buď celek, nebo menší části. Kdybychom použili obojí, mohli bychom bod vypsat dvakrát.
-%09:13-15
-## Jak se dotaz rozpadne podle souřadnic
+!def|Intervalový strom v d dimenzích|Základem je vyvážený binární strom podle první souřadnice. Každý vrchol $u$ obsahuje bod point, velikost podstromu size a pro $i<d$ odkaz na $(i+1)$-strom nad všemi body $S_u$ svého podstromu včetně vlastního bodu. V $i$-stromu jsou body uspořádány podle souřadnice $i$. V poslední dimenzi další odkaz nepotřebujeme.
+~09-06-2|Přiřazení stromů podle druhé souřadnice jednotlivým podstromům první dimenze
 Ve dvou dimenzích tak nejprve rozložíme interval první souřadnice na disjunktní podstromy a samostatné body. V přidruženém stromu každého vybraného podstromu ověříme druhou souřadnici. Obecná konstrukce opakuje tento postup.
 # BUILD a paměť
-%09:16-18
-## Co předává BUILD jednotlivým voláním
-V jednom volání označíme vstupní množinu $M$, na začátku $M=S$ a $i=1$. Prázdná část po rozdělení už neobsahuje žádný bod, který bychom mohli uložit.
-**Změna dimenze.** Přidruženému stromu předáme všechny body aktuální množiny. Změní se pouze souřadnice, podle které je uspořádáme.
-**Sestup k synům.** Medián uložíme do vrcholu a ostatní body rozdělíme na menší a větší podle aktuální souřadnice. Synům se tedy mění množina, ale číslo dimenze zůstává stejné.
 V poslední dimenzi získáme medián přímo ze seřazeného úseku. Jeho části předáváme pomocí mezí bez kopírování. Vstup předem seřadíme podle poslední souřadnice. Při rozdělení podle mediánu zachováme toto pořadí v obou částech. Jednobodový případ lze reprezentovat jedním listem a zbývající souřadnice při dotazu ověřit přímo.
-## Kolikrát se uloží jeden bod
+V jednom volání označíme vstupní množinu $M$, na začátku $M=S$ a $i=1$. Doplňujeme větev pro prázdnou část po rozdělení.
+@BUILD(M,d,i)
+pokud M je prázdná: vrať NIL
+pokud |M| = 1: vrať list s jediným bodem M a velikostí 1
+v ← nový vrchol
+pokud i < d: v.tree ← BUILD(M,d,i+1)
+v.point ← bod z M s mediánovou i-tou souřadnicí
+Mₗ, Mᵣ ← stabilně rozděl ostatní body podle v.point[i]
+v.left ← BUILD(Mₗ,d,i)
+v.right ← BUILD(Mᵣ,d,i)
+v.size ← |M|
+vrať v
+
+@
 Jeden bod se v daném $i$-stromu vyskytne jednou. Do další dimenze se zkopíruje pro každého předka svého vrcholu včetně vrcholu samotného, tedy nejvýše $O(\log n)$-krát. Indukcí leží ve všech $i$-stromech v $O(\log^{i-1}n)$ kopiích. Součet přes body a pevný počet dimenzí dává $O(n\log^{d-1}n)$ paměti.
 Samotný $i$-strom velikosti $s$ pro $i<d$ stojí bez přidružených stromů $O(s\log s)$, neboť na každé úrovni stačí lineární výběr mediánů a rozdělení. Přes všechny stromy této dimenze získáme $O(n\log^i n)$. Poslední dimenzi stavíme ze seřazených částí lineárně v počtu jejích vrcholů. Pro $d\ge2$ je celkový čas $O(n\log^{d-1}n)$ včetně počátečního třídění.
 ## Součet přes dimenze
@@ -35,16 +38,30 @@ Pro pevné $d$ je každý z $d$ členů nejvýše řádu poslední horní meze. 
 : \sum_{i=1}^{d-1}O(LN_i)+O(N_d)&=O(nL^{d-1}).
 V poslední dimenzi už nenásobíme $L$, protože seřazené pořadí při dělení zachováváme.
 # Vyhodnocení dotazu
-%09:19-23
-## Jak se rozdělí práce mezi Query a Query_left
 V $i$-stromu již všechny body splňují předchozí souřadnice. Je-li hodnota v kořeni příliš malá, pokračujeme pouze vpravo. Je-li příliš velká, pouze vlevo. První vrchol uvnitř intervalu rozdělí hledání na levou a pravou hraniční cestu.
-V levé větvi známe horní mez. Pokud je aktuální hodnota menší než $a_i$, můžeme vynechat celý levý podstrom. Jinak ověříme bod vrcholu, vlevo dál hledáme hranici a vpravo již všechny body vyhovují v této souřadnici. Proto do pravého podstromu vstoupíme přes jeho přidružený strom v další dimenzi. V poslední dimenzi už není co filtrovat.
-## Dotaz na sedmi bodech
-V příkladu výše hledejme $1\le x\le6$ a $3\le y\le5$. Kořen $(4,1)$ neprojde druhou podmínkou. Celá levá skupina splňuje první podmínku, ale v pořadí druhé souřadnice 2, 5, 7 vyhovuje jen 5. Vpravo vyřadíme bod se souřadnicí $x=7$. Z bodů $(5,6)$ a $(6,3)$ projde jen druhý. Výstupem jsou $(3,5)$ a $(6,3)$, počet je dva.
-## Pravá hranice a převzaté podstromy
+@Query(v,i)
+pokud v = NIL: skonči
+pokud v.point[i] < aᵢ: Query(v.right,i)
+jinak pokud v.point[i] > bᵢ: Query(v.left,i)
+jinak:
+    pokud v.point leží v obdélníku: vypiš v.point
+    Query_left(v.left,i)
+    Query_right(v.right,i)
+@
+@Query_left(v,i)
+pokud v = NIL: skonči
+pokud v.point[i] < aᵢ: Query_left(v.right,i)
+jinak:
+    pokud v.point leží v obdélníku: vypiš v.point
+    Query_left(v.left,i)
+    pokud v.right ≠ NIL:
+        pokud i = d: vypiš celý podstrom v.right
+        jinak pokud v.right je list: ověř a případně vypiš jeho bod
+        jinak: Query(v.right.tree,i+1)
+@
 Query_right pracuje zrcadlově. Při překročení $b_i$ jde doleva, jinak zkontroluje vlastní bod, předá celý levý podstrom a pokračuje doprava.
 **Převzatý podstrom.** Prázdný podstrom ignorujeme. Je-li kořenem list, ověříme jeho bod přímo. Jinak pro $i<d$ spustíme Query v jeho přidruženém stromu pro $i+1$. Při $i=d$ vypíšeme celý podstrom. Pro COUNT místo výpisu samostatného bodu přičteme jedničku a místo výpisu celého posledního podstromu přičteme jeho uloženou velikost.
-V levé větvi již platí horní mez díky rozdělujícímu vrcholu. Pokud bod navíc splňuje dolní mez, celý jeho pravý podstrom leží uvnitř v dané souřadnici. Při nesplnění dolní meze lze celý levý podstrom vyloučit. Symetricky postupujeme napravo. Přijaté podstromy a samostatné body jsou disjunktní a přesně pokrývají vyhovující body v aktuální souřadnici. Indukce přes zbývající dimenze dává úplnost bez duplicit.
+!proof|Správnost|V levé větvi již platí horní mez díky rozdělujícímu vrcholu. Pokud bod navíc splňuje dolní mez, celý jeho pravý podstrom leží uvnitř v dané souřadnici. Při nesplnění dolní meze lze celý levý podstrom vyloučit. Symetricky postupujeme napravo. Přijaté podstromy a samostatné body jsou disjunktní a přesně pokrývají vyhovující body v aktuální souřadnici. Indukce přes zbývající dimenze dává úplnost bez duplicit.
 # Čas dotazu
 Na každé ze dvou hraničních cest můžeme na jedné úrovni předat nejvýše jeden celý sourozenecký podstrom. Cesty mají délku $O(L)$, takže vznikne nejvýše $CL$ poddotazů. V každém z nich zbývá o jednu dimenzi méně.
 : T_1&=O(L),
@@ -56,11 +73,9 @@ Při COUNT stačí sečíst uložené počty. Při QUERY každý vypsaný bod pa
 * T_{\mathrm{COUNT}}=O(L^d),\qquad T_{\mathrm{QUERY}}=O(L^d+k).
 Přednáška uvádí pro statické vyhledávání s fractional cascading také $O(\log^{d-1}n+k)$ pro $d\ge2$ při stejné asymptotické paměti.
 # INSERT, DELETE a přebudování
-%09:24-27
-## Co se musí při změně přestavět
 Každý vyhledávací strom implementujeme jako BB[α]-strom s pevnou konstantou $1/2<\alpha<1$. Při vložení projdeme cestu podle aktuální souřadnice, zvýšíme velikosti a vložíme bod také do všech přidružených stromů, jejichž množina se zvětšila. Při mazání provedeme opačnou změnu. Při náhradě vrcholu následníkem musíme sledovat, který bod skutečně opustil který podstrom. Nad nahrazeným vrcholem mizí mazaný bod, na cestě k odpojenému následníkovi pod ním mizí následník.
 Pokud syn překročí $\alpha s_u$, přebudujeme podstrom $u$ včetně všech přidružených struktur. Samotná změna ukazatelů by nezajistila správnost množin $S_u$.
-U vrcholu $u$ v $i$-stromu je cena přestavby $O(s_u\log^{d-i}s_u)$. V poslední dimenzi získáme seřazené pole symetrickým průchodem. Po vyvážení se velikosti synů liší nejvýše o jedna. Nové porušení proto vyžaduje $\Omega(s_u)$ změn v daném podstromu. Na jednu změnu připadá $O(\log^{d-i}n)$ práce za tento vrchol.
+!proof|Amortizovaná cena|U vrcholu $u$ v $i$-stromu je cena přestavby $O(s_u\log^{d-i}s_u)$. V poslední dimenzi získáme seřazené pole symetrickým průchodem. Po vyvážení se velikosti synů liší nejvýše o jedna. Nové porušení proto vyžaduje $\Omega(s_u)$ změn v daném podstromu. Na jednu změnu připadá $O(\log^{d-i}n)$ práce za tento vrchol.
 Navštívíme $O(\log^{i-1}n)$ stromů dimenze $i$ a v každém $O(\log n)$ vrcholů. Pro jednu dimenzi dostáváme součin počtu stromů, délky cesty a podílu na přestavbě v jednom vrcholu.
 : C_i&=O(L^{i-1})\cdot O(L)\cdot O(L^{d-i})
 : &=O(L^{(i-1)+1+(d-i)})=O(L^d).
@@ -68,7 +83,6 @@ Exponent tedy nezávisí na $i$. Sčítáme přes dimenze, nikoli přes dalšíc
 * \sum_{i=1}^{d}C_i=O(dL^d)=O(L^d).
 
 Jde o amortizovanou mez pro pevné $d$. Jedna změna může vyvolat přebudování celého stromu.
-%doplnky
 # Shrnutí
 |Veličina pro pevné $d\ge2$|Mez
 |Paměť a BUILD|$O(n\log^{d-1}n)$

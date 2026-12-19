@@ -2,38 +2,38 @@ Sleatorova–Tarjanova věta o LRU a OPT
 04:14-16 04:24-26 M:60-62
 04-03 04-05
 # Model stránkování
-## Co se počítá jako přenos
 Je dána konečná posloupnost požadavků $s_1,\ldots,s_k$ na stránky stejné velikosti. Je-li požadovaná stránka v keši, nastává zásah. Jinak započítáme jeden přenos a stránku načteme. Při plné keši musíme nejprve zvolit stránku k vyřazení. Uvažujeme načítání na vyžádání.
-%04:14-14|Strategie nahrazování stránek v keši
-# Věta, důsledek a důkaz
-%04:24-26
-## Jak rozdělit konkrétní posloupnost
-Zvolme $P_{\rm LRU}=3$ a $P_{\rm OPT}=2$. Obě keše začínají prázdné. Pořadí v tabulce čteme od naposledy použité stránky.
-|Požadavek|LRU po přístupu|Přenosy v úseku
-|A|A|1
-|B|B, A|2
-|A|A, B|2
-|C|C, A, B|3 · konec prvního úseku
-|A|A, C, B|0
-|D|D, A, C|1
-Druhý přístup k A nic nenačte, ale mění pořadí. Hranici určuje až třetí **přenos**, proto má první úsek čtyři požadavky. Za hranicí počítadlo vynulujeme, obsah keše zůstane.
-V každém plném úseku jsou nejméně tři různé stránky. I kdyby OPT dvě potřebné stránky už měl, jednu musí načíst. Tím dostáváme poměr nejvýše tři. Obecně může mít OPT všechny stránky posledního úseku v keši už na jeho začátku. Pak by se dělilo nulou. Proto zbytek odhadujeme samostatně pomocí sčítání.
-# Vysvětlení jednotlivých kroků důkazu
+**LRU (Least Recently Used)** vyřadí stránku, jejíž poslední použití leží nejdále v minulosti. Při každém přístupu, tedy i při zásahu, přesune použitou stránku na první místo v pořadí podle aktuálnosti.
+**OPT** zná předem celou posloupnost a minimalizuje celkový počet přenosů. Slouží jako srovnávací optimum. V důkazu využijeme pouze omezenou kapacitu této keše.
+# Přesné znění věty
+!theorem|Sleator a Tarjan, 1985|Nechť $P_{\rm LRU}>P_{\rm OPT}\ge1$ jsou kapacity vyjádřené v počtech stránek a $F_{\rm LRU},F_{\rm OPT}$ počty přenosů při zpracování téže posloupnosti. Pak platí následující nerovnost.
+= F_{\rm LRU}\le\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}F_{\rm OPT}+P_{\rm OPT}.
 Pro opakující se faktor zavedeme pomocné označení $\rho$. Obě kapacity ponecháme ve značení věty.
 = \rho=\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}>1.
 V plném úseku značíme počty přenosů $F'_{\rm LRU},F'_{\rm OPT}$ a v posledním úseku $F''_{\rm LRU},F''_{\rm OPT}$.
-## Proč počítáme různé stránky
-Uvažujme úsek s $f\le P_{\rm LRU}$ přenosy LRU. Proč obsahuje alespoň $f$ různých požadovaných stránek? Jestliže se při všech přenosech LRU načítaly navzájem různé stránky, plyne tvrzení přímo. Jinak zvolme stránku $x$, kterou LRU načetla v úseku dvakrát.
+# Pomocné tvrzení pro jeden úsek
+!theorem|Lemma|Na libovolném souvislém úseku, na němž má LRU právě $f\le P_{\rm LRU}$ přenosů, provede OPT alespoň $f-P_{\rm OPT}$ přenosů. Stav obou keší na začátku úseku může záviset na dosavadním průběhu.
+**Důkaz.** Nejprve ukážeme, že úsek obsahuje alespoň $f$ různých požadovaných stránek. Jestliže se při všech přenosech LRU načítaly navzájem různé stránky, plyne tvrzení přímo. Jinak zvolme stránku $x$, kterou LRU načetla v úseku dvakrát.
 Po přístupu je $x$ nejnovější stránkou. Aby ji LRU před dalším načtením vyřadila, muselo se od posledního přístupu k $x$ před vyřazením požadovat alespoň $P_{\rm LRU}$ různých jiných stránek včetně stránky, jejíž načtení vyvolalo vyřazení. Opakované požadavky na tutéž jinou stránku nezvyšují počet různých stránek novějších než $x$. V úseku se tedy objevilo alespoň $P_{\rm LRU}\ge f$ různých stránek.
-Na začátku úseku mohlo být v keši OPT nejvýše $P_{\rm OPT}$ z nich. Každou další musí OPT během úseku alespoň jednou načíst. Počet přenosů OPT je tedy alespoň $\max\{0,f-P_{\rm OPT}\}$.
-## Rozklad posloupnosti
+Na začátku úseku mohlo být v keši OPT nejvýše $P_{\rm OPT}$ z nich. Každou další musí OPT během úseku alespoň jednou načíst. Počet přenosů OPT je tedy alespoň $\max\{0,f-P_{\rm OPT}\}$, což dokazuje lemma.
+# Rozklad posloupnosti
 Úsek ukončíme vždy bezprostředně po $P_{\rm LRU}$-tém přenosu LRU od jeho začátku. Zbytek tvoří poslední, případně prázdný úsek. Keše na hranicích nemažeme. Hranice určuje počet přenosů LRU, nikoli počet požadavků.
-**Plné úseky.** V každém takovém úseku je $f=P_{\rm LRU}$. Předchozí úvaha dává dolní mez. Vynásobíme ji kladným faktorem $\rho$.
+@Konstrukce úseků
+f ← 0
+pro i = 1, …, k:
+    zpracuj sᵢ strategií LRU
+    pokud došlo k přenosu: f ← f + 1
+    pokud f = P_LRU:
+        uzavři plný úsek
+        f ← 0
+zpracuj zbývající úsek v odhadu samostatně
+@
+**Plné úseky.** V každém takovém úseku je $f=P_{\rm LRU}$. Pomocné tvrzení dává dolní mez. Vynásobíme ji kladným faktorem $\rho$.
 : F'_{\rm OPT}&\ge P_{\rm LRU}-P_{\rm OPT},
 : \rho F'_{\rm OPT}&\ge\rho(P_{\rm LRU}-P_{\rm OPT})
 : &=P_{\rm LRU}=F'_{\rm LRU}.
 Krátíme kladným rozdílem kapacit. Nepotřebujeme dělit naměřeným počtem přenosů.
-**Poslední úsek.** Nyní $f=F''_{\rm LRU}<P_{\rm LRU}$. Stejná úvaha dá slabší odhad, který platí i pro prázdný zbytek.
+**Poslední úsek.** Nyní $f=F''_{\rm LRU}<P_{\rm LRU}$. Lemma dá slabší odhad, který platí i pro prázdný zbytek.
 : F''_{\rm OPT}&\ge F''_{\rm LRU}-P_{\rm OPT},
 : F''_{\rm LRU}&\le F''_{\rm OPT}+P_{\rm OPT}
 : &\le\rho F''_{\rm OPT}+P_{\rm OPT}.
@@ -43,8 +43,10 @@ Poslední krok využívá $\rho\ge1$ a nezápornost počtu přenosů. Při $F''_
 : &\le\sum\rho F'_{\rm OPT}+\rho F''_{\rm OPT}+P_{\rm OPT}
 : &=\rho\left(\sum F'_{\rm OPT}+F''_{\rm OPT}\right)+P_{\rm OPT}.
 Výraz v závorce je počet výpadků jediné strategie OPT na celé posloupnosti. Na hranicích úseků její keš nevyprazdňujeme.
-%doplnky
-# Příklad s dvojnásobnou kapacitou
-Dosadíme $P_{\rm LRU}=2P_{\rm OPT}$.
+* F_{\rm LRU}\le\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}F_{\rm OPT}+P_{\rm OPT}.
+
+Tím je věta dokázána i v případě, že nevznikl žádný plný úsek.
+# Důsledek a interpretace
+!theorem|Dvojnásobná kapacita|Při $P_{\rm LRU}=2P_{\rm OPT}$ platí $\rho=2$ a $F_{\rm LRU}\le2F_{\rm OPT}+P_{\rm OPT}$. Při pevném poměru $P_{\rm LRU}/P_{\rm OPT}>1$ je koeficient konstantní.
 = \rho=\frac{2P_{\rm OPT}}{2P_{\rm OPT}-P_{\rm OPT}}=\frac{2P_{\rm OPT}}{P_{\rm OPT}}=2\qquad(P_{\rm OPT}>0).
 Srovnáváme dvě různé kapacity. Pro $P_{\rm LRU}=P_{\rm OPT}$ nelze ve větě dělit nulou ani z ní odvodit faktor dvě. Má-li analyzovaný algoritmus asymptoticky stejný počet přenosů OPT při kapacitách $M$ a $M/2$, můžeme pro LRU s kapacitou $M$ využít odhad OPT pro poloviční keš a přičíst uvedený počáteční člen.

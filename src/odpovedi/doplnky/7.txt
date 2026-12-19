@@ -2,8 +2,7 @@
 Rozvedeme cvičení z L06, s. 10–12. Zvolme $a$ rovnoměrně z nenulových prvků tělesa a $b$ z celého tělesa. Pro dva různé klíče jsou mezivýsledky vždy různé. Každé uspořádané dvojici různých výsledků odpovídá právě jedna volba parametrů, protože rozdíl výstupů je nenulový. Máme tedy $p(p-1)$ stejně pravděpodobných dvojic.
 **Kolize po redukci.** Podmiňme prvním mezivýsledkem. Druhý má $p-1$ možností a stejný zbytek má nejvýše $\lceil p/m\rceil-1=\lfloor(p-1)/m\rfloor$ z nich. Pravděpodobnost je nejvýše $1/m$.
 **Dvojice výstupů.** Pišme $p=tm+r$, $0\le r<m$. Třídy zbytků mají velikosti $t$ nebo $t+1$. Při $r=0$ je nejvýše $t^2$ přípustných dvojic na konkrétní dvojici zbytků. Při $r=1$ existuje jediná větší třída a dostaneme nejvýše $t(t+1)$ dvojic i pro shodné zbytky. Pro $r\ge2$ použijeme nejvýše $(t+1)^2$. Jednoduchá mez $2/m^2$ z poznámky na s. 10 proto vyžaduje kontrolu parametrů.
-## Ověření konstanty z poznámky na s. 10
-Pouze ve variantě $a\ne0$ máme $p(p-1)$ stejně pravděpodobných dvojic parametrů. Pro $m=p-2$ a prvočíslo $p\ge7$ mají zbytky 0 a 1 každý dva vzory, totiž $0,p-2$ a $1,p-1$. Všechny čtyři dvojice mají různé složky, takže jsou přípustné.
+!proof|Ověření konstanty z poznámky na s. 10|Pouze ve variantě $a\ne0$ máme $p(p-1)$ stejně pravděpodobných dvojic parametrů. Pro $m=p-2$ a prvočíslo $p\ge7$ mají zbytky 0 a 1 každý dva vzory, totiž $0,p-2$ a $1,p-1$. Všechny čtyři dvojice mají různé složky, takže jsou přípustné.
 Porovnejme pravděpodobnost této předepsané dvojice s navrženou mezí. Jmenovatele jsou kladné.
 : \frac4{p(p-1)}>\frac2{(p-2)^2}&\iff 2(p-2)^2>p(p-1)
 : &\iff p^2-7p+8>0.

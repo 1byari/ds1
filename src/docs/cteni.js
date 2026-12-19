@@ -41,22 +41,3 @@ if (vse && ustni.length) {
     ustni.forEach((el,i) => { el.open = predTiskem[i] })
   })
 }
-
-const rezim = document.querySelector(".rezim")
-if (rezim) {
-  const vyklady = [...document.querySelectorAll("details.vyklad")]
-  const [strucne, podrobne] = rezim.querySelectorAll("button")
-  function stavVykladu() {
-    strucne.setAttribute("aria-pressed", vyklady.every(el => !el.open))
-    podrobne.setAttribute("aria-pressed", vyklady.every(el => el.open))
-  }
-  function nastavitVyklad(otevrit) {
-    vyklady.forEach(el => { el.open = otevrit })
-    stavVykladu()
-  }
-  strucne.addEventListener("click", () => nastavitVyklad(false))
-  podrobne.addEventListener("click", () => nastavitVyklad(true))
-  vyklady.forEach(el => el.addEventListener("toggle", stavVykladu))
-  stavVykladu()
-  rezim.hidden = false
-}

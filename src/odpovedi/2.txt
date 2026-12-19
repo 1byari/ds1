@@ -2,35 +2,32 @@ Splay stromy
 02:2-19 M:25-28
 02-01 02-02 02-03 02-04 02-05
 # Definice a přístup k prvku
-%02:3-5
-## Jak číst rotace zdola nahoru
+!def|Splay strom|Binární vyhledávací strom, který po přístupu přesune navštívený vrchol do kořene operací SPLAY. V každém vrcholu jsou klíče levého podstromu menší a klíče pravého podstromu větší. Výšku neomezujeme dodatečnou vyvažovací podmínkou.
 Používáme variantu zdola nahoru. Vrchol $x$ označuje po celou dobu tentýž objekt. Jednoduchá rotace vymění postavení syna a otce. Je-li $x$ levý syn $p$, dostane $p$ jako levý podstrom dosavadní pravý podstrom $x$ a stane se pravým synem $x$. Všechny klíče přesunutého podstromu leží mezi klíči $x$ a $p$. Symetrický případ je obdobný. Rotace tedy zachovává symetrické pořadí klíčů.
-**Rozhodnutí v jednom průchodu.** Nemá-li $x$ otce, skončíme. Má-li otce $p$, ale nemá děda $g$, stačí Zig. Jinak čteme směry hran z $g$ do $p$ a z $p$ do $x$. Stejné směry znamenají Zig-zig, opačné Zig-zag. Po dvojici rotací hledáme nového otce téhož $x$.
-## Dvě cesty se stejnými třemi klíči
-|Krok|Zig-zig|Zig-zag
-|Cesta od kořene|30 → 20 → 10|30 → 10 → 20
-|První rotace|20 nad 30, vlevo zůstává 10|20 nad 10, stále pod 30
-|Druhá rotace|10 nad 20|20 nad 30
-|Výsledek|10 má vpravo 20 a ten vpravo 30|20 má vlevo 10 a vpravo 30
-Při Zig-zig jde nejprve nahoru **otec**, při Zig-zag dvakrát **hledaný vrchol**. V obou případech se pořadí při symetrickém průchodu nezměnilo.
-## Kolik rotací potřebujeme
+@SPLAY(x)
+dokud má x otce p:
+    pokud p je kořen:
+        rotuj x nad p                         # zig
+    jinak:
+        g ← otec p
+        pokud x i p jsou oba leví nebo oba praví synové:
+            rotuj p nad g, potom x nad p     # zig-zig
+        jinak:
+            rotuj x nad p, potom x nad g     # zig-zag
+@
 Dvojitý krok sníží hloubku $x$ o dvě. Jednoduchý krok nastane nejvýše jednou, na konci. Původní hloubka se rovná počtu jednoduchých rotací.
 # Potenciál a pomocné lemma
-%02:6-7
-## Proč se v analýze objeví logaritmus
-Velikost $s(x)$ zahrnuje i samotný vrchol. Změnu jeho příspěvku čteme jako $\log_2(s'(x)/s(x))$. Zvětšení ze dvou na čtyři i ze sta na dvě stě tedy přidá jednu jednotku. Při sčítání podílů v logaritmu se mezilehlé velikosti vykrátí. Proto na konci stačí znát původní velikost podstromu a velikost celého stromu.
-Proč potřebujeme v lemmatu právě dvojku? Rozdělíme-li osm vrcholů na dvě disjunktní čtveřice, získáme $2+2=4$ místo $3+3=6$. Nerovnoměrné rozdělení součin velikostí ještě zmenší. V rozboru dvojitého kroku se touto úsporou zaplatí obě rotace.
-## Odkud se bere konstanta v lemmatu
-Využijeme nezápornost čtverce rozdílu.
+Označme $s(x)$ počet vrcholů v podstromu včetně $x$, $\Phi(x)=\log_2(s(x))$ jeho potenciál a $\Phi=\sum_v \Phi(v)$. Čárka označuje stav po kroku. Počítáme jednotku za jednoduchou rotaci a amortizovanou cenu $A=T+\Phi'-\Phi$. Velikosti slouží pouze k analýze.
+!theorem|Lemma|Pro $a,b,c>0$ a $a+b\le c$ platí $\log_2 a+\log_2 b\le 2\log_2 c-2$.
+!proof|Důkaz|Čtverec rozdílu je nezáporný. Předpoklad o součtu smíme umocnit, neboť obě strany jsou kladné.
 : 4ab&=(a+b)^2-(a-b)^2\le c^2,
 : \log_2(4ab)&\le 2\log_2 c,
 : 2+\log_2 a+\log_2 b&\le 2\log_2 c.
 Odečtením dvou dostaneme lemma. Právě tato dvojka později uhradí dvě rotace.
 
-Pro zkrácení zápisu v každém kroku označme $\Delta=\Phi'(x)-\Phi(x)\ge0$. Písmeny $p$ a $g$ označíme otce a děda vrcholu $x$. Vrcholy mimo $x,p,g$ mají stejné množiny potomků jako dříve. Jejich příspěvky se proto odečtou.
+Pro zkrácení zápisu v každém kroku označme $\Delta=\Phi'(x)-\Phi(x)\ge0$. Vrcholy mimo $x,p,g$ mají stejné množiny potomků jako dříve. Jejich příspěvky se proto odečtou.
 # Zig
-%02:8-8
-## Co se odečte po jedné rotaci
+~02-08-0|Zig. Otec p je kořen.
 Platí $\Phi'(x)=\Phi(p)$ a $\Phi'(p)\le \Phi'(x)$. Po zrušení stejných členů vyjde
 : A&=1+\Phi'(x)+\Phi'(p)-\Phi(x)-\Phi(p)
 : &=1+\Phi'(p)-\Phi(x)
@@ -38,8 +35,7 @@ Platí $\Phi'(x)=\Phi(p)$ a $\Phi'(p)\le \Phi'(x)$. Po zrušení stejných člen
 Protože $\Delta\ge0$, lze pro společný odhad všech kroků použít i $1+3\Delta$.
 
 # Zig-zag
-%02:9-9
-## Které dva nové podstromy jsou disjunktní
+~02-09-0|Zig-zag. Vrchol x se dvakrát otočí nad svým aktuálním otcem.
 Máme $\Phi'(x)=\Phi(g)$. Nové podstromy $p$ a $g$ jsou disjunktní a oba leží pod $x$. Aplikací lemmatu na jejich velikosti dostáváme $\Phi'(p)+\Phi'(g)\le2\Phi'(x)-2$. Před krokem platilo $\Phi(p)\ge \Phi(x)$. Proto
 = \Phi'-\Phi=\Phi'(p)+\Phi'(g)-\Phi(p)-\Phi(x).
 V tomto rozdílu už se vyrušily $\Phi'(x)$ a $\Phi(g)$. Nejprve použijeme lemma, potom nahradíme odečítaný potenciál otce menší hodnotou.
@@ -48,8 +44,7 @@ V tomto rozdílu už se vyrušily $\Phi'(x)$ a $\Phi(g)$. Nejprve použijeme lem
 : &\le 2\Phi'(x)-2\Phi(x)=2\Delta\le3\Delta.
 
 # Zig-zig
-%02:10-10
-## Proč porovnáváme starý a nový podstrom
+~02-10-0|Zig-zig. Nejprve se otáčí otec p, poté x.
 Opět $\Phi'(x)=\Phi(g)$. Tentokrát jsou disjunktní původní podstrom $x$ a nový podstrom $g$. Oba jsou obsaženy v novém podstromu $x$, takže $\Phi(x)+\Phi'(g)\le 2\Phi'(x)-2$. Navíc $\Phi'(p)\le \Phi'(x)$ a $\Phi(p)\ge \Phi(x)$. Dosazením dostáváme
 : A&=2+\Phi'(p)+\Phi'(g)-\Phi(p)-\Phi(x)
 : &\le2+\Phi'(x)+\Phi'(g)-2\Phi(x).
@@ -59,11 +54,10 @@ Z lemmatu nyní izolujeme jediný člen $\Phi'(g)\le2\Phi'(x)-2-\Phi(x)$. Po dos
 
 Rozhodující rozdíl mezi dvojitými kroky je ve volbě dvojice disjunktních podstromů. V případě zig-zig se porovnávají dva různé stavy stromu.
 # Součet přes celý SPLAY
-%02:11-12
-## Jak se vyruší mezilehlé potenciály
+!theorem|Přístupové lemma|Je-li počáteční velikost podstromu $x$ rovna $s_0(x)$ a strom má $n$ vrcholů, amortizovaný počet rotací je nejvýše $1+3\log_2(n/s_0(x))$.
 Součet rozdílů potenciálů teleskopuje. Konečný podstrom $x$ obsahuje celý strom a jednotkový příplatek vznikne nejvýše jednou.
 Označme pomocně počet kroků $l$, takže $\Phi_l(x)=\Phi_{\mathrm{konec}}(x)$. V každém kroku je $A_i=T_i+\Phi_i-\Phi_{i-1}$. Každé vnitřní $\Phi_i(x)$ přičítáme v kroku $i$ a odečítáme v kroku $i+1$.
-: \sum_{i=1}^{l} A_i&\le 1+3\sum_{i=1}^{l}(\Phi_i(x)-\Phi_{i-1}(x))
+: \sum_{i=1}^{l} A_i&\le 1+3\sum_{i=1}^{l}(\Phi_i(x)-r_{i-1}(x))
 : &=1+3(\Phi_l(x)-\Phi_0(x))
 : &=1+3(\log_2 n-\log_2 s_0(x)).
 * \sum_{i=1}^{l} A_i\le1+3\log_2\frac{n}{s_0(x)}.
@@ -74,8 +68,6 @@ Pro posloupnost $k$ přístupů nyní sčítáme přes celé operace, ne přes k
 Cena sestupu je úměrná počtu rotací plus jedna. Po započtení sestupů je čas $O((n+k)\log(n+1))$.
 
 # FIND, INSERT a DELETE
-%02:13-14
-## Cena hledání, vložení a smazání
 **FIND.** Sestupujeme jako v BVS. Při úspěchu přesuneme nalezený vrchol do kořene. Při neúspěchu přesuneme poslední navštívený vrchol. V prázdném stromu okamžitě vrátíme neúspěch.
 **INSERT.** Vložíme nový list a provedeme na něm SPLAY. List přispívá nulou. Staré velikosti předků $s_1,\ldots,s_h$ směrem vzhůru rostou alespoň o jedna. Přírůstek každého předka je rozdíl logaritmů nové a staré velikosti, tedy logaritmus jejich podílu.
 Pro neprázdnou cestu převedeme součet logaritmů na logaritmus součinu. V něm seskupíme čitatele s následujícími jmenovateli.
@@ -85,10 +77,9 @@ Každý vnitřní zlomek je nejvýše jedna, protože další předek obsahuje i
 = \sum_{i=1}^{h}\log_2\frac{s_i+1}{s_i}\le\log_2\frac{s_h+1}{s_1}\le\log_2(n+1).
 **DELETE.** Při dvou synech přeneseme prvek následníka na mazané místo. Odpojíme vrchol s nejvýše jedním synem a jeho případného syna připojíme k otci. Velikosti zbývajících podstromů se nezvětší. Na nejhlubším zbývajícím vrcholu navštívené cesty provedeme SPLAY, pokud existuje. Jeho hloubka pokryje cenu sestupu až na konstantu.
 # Posloupnost přístupů
-%02:15-19
-## Jak započítat první přístup
+Na snímku L02, s. 15, představuje $x_1,\ldots,x_k$ posloupnost vyhledávání v množině $X$. Číslo $z_i$ počítá různé prvky vyhledané od předchozího přístupu k $x_i$ před krokem $i$. Věta o pracovní množině dává celkový čas
+= O\left(n\log n+k+\sum_{i=1}^{k}\log(1+z_i)\right).
 Při prvním přístupu k prvku můžeme pro horní odhad použít $z_i=n$. Takových přístupů je nejvýše $n$, jejich součet tedy pokryje člen $O(n\log n)$. Při dalších vyhledáváních v podmnožině o $m$ prvcích je $z_i\le m-1$. Tím získáme $O(n\log n+k+k\log m)$.
-%doplnky
 # Shrnutí
 |Operace|Nejhorší případ|Amortizovaně
 |SPLAY a FIND|$O(n)$|$O(\log(n+1))$

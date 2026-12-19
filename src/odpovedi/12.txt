@@ -1,13 +1,11 @@
 Paralelní zásobník bez zámků
 M:102-108
 -
-!zadani|Doplňující výklad podle Martina Mareše|V dostupné sadě L01–L09 chybí přednáška k tomuto tématu. Odpověď vychází z oddílu 9.4 poznámek Martina Mareše, zejména z pasáží o zásobníku, problému ABA a bezpečném uvolňování paměti. Formulace i pseudokód jsou studijním zpracováním tohoto pramene.
+!proof|Pramen odpovědi|V dostupné sadě L01–L09 chybí přednáška k tomuto tématu. Odpověď vychází z oddílu 9.4 poznámek Martina Mareše, zejména z pasáží o zásobníku, problému ABA a bezpečném uvolňování paměti.
 # Reprezentace a atomická operace
 !def|Zásobník LIFO|PUSH přidá prvek na vrchol. POP odebere a vrátí naposledy vložený dosud neodebraný prvek. Reprezentací je jednosměrný spojový seznam. Sdílený atomický registr stack.head ukazuje na první uzel, prázdný zásobník má stack.head = NIL. Uzel obsahuje hodnotu a odkaz next.
-## Proč nestačí čtení a zápis
 Obyčejné načtení hlavy a následný zápis nejsou dohromady atomické. Pokud dva procesy přečtou tutéž hlavu a oba ji bez ověření nahradí vlastním uzlem, druhý zápis může ztratit první vložení.
 !def|Compare-and-swap|CAS(A, očekávaná, nová) v jediném atomickém kroku přečte původní hodnotu registru A, při shodě s očekávanou hodnotou zapíše novou a vždy vrátí původní hodnotu. Úspěch poznáme porovnáním návratové a očekávané hodnoty.
-## Předpoklady pro první variantu
 Uvažujeme model atomických registrů z poznámek. Nejprve předpokládáme, že každé vložení používá nový uzel a žádný čtený uzel se předčasně neuvolní. Následně ukážeme, proč jsou tyto předpoklady důležité.
 # PUSH a POP
 @PUSH nového uzlu n
@@ -17,7 +15,6 @@ opakuj:
     pokud CAS(stack.head,h,n) = h:
         vrať úspěch
 @
-## Kdo smí měnit odkaz nového uzlu
 Dokud se CAS nezdaří, patří uzel výhradně vkládajícímu procesu. Zápis do jeho odkazu proto nemění sdílený seznam. Po neúspěchu se musí znovu načíst hlava a přepsat i odkaz next. Po úspěšném zveřejnění už vkládající proces odkaz v uzlu nemění.
 @POP s výslovným ošetřením prázdného seznamu
 opakuj:
@@ -27,21 +24,10 @@ opakuj:
     pokud CAS(stack.head,h,s) = h:
         vrať h
 @
-## Co udělat po neúspěšném CAS
 Úspěšné odebrání nahradí hlavu jejím následníkem. Pokud se mezitím hlava změnila na jinou adresu, CAS nic nezapíše. Proces znovu načte oba odkazy. Větev pro NIL doplňuje základní zápis z poznámek, aby se nečetlo pole prázdného ukazatele.
 # Správnost a linearizační body
-## Dva procesy chtějí odebrat stejnou hlavu
-Začneme se seznamem A → B → C. Uzly během pokusu neuvolňujeme ani znovu nevkládáme. Oba procesy nejprve přečtou $h=A$ a $s=B$.
-|Okamžik|První proces|Druhý proces|Hlava
-|1|CAS porovná A a zapíše B|Čeká|B
-|2|Vrátí A|CAS očekává A, přečte B a nezapíše nic|B
-|3|Hotovo|Znovu načte B a jeho následníka C|B
-|4|Hotovo|CAS uspěje, vrátí B|C
-Druhý proces musí po neúspěchu obnovit **oba** odkazy. Kdyby změnil jen očekávanou hlavu na B a ponechal staré $s=B$, mohl by úspěšně zapsat B místo B a vrátit uzel, který v zásobníku pořád je.
-## Kdy se operace projeví
 Linearizační bod je okamžik mezi začátkem a koncem volání, v němž operaci považujeme za provedenou. U úspěšného PUSH a neprázdného POP jde o úspěšný CAS. U prázdného POP jde o atomické načtení NIL. Neúspěšné pokusy sdílenou hlavu nemění.
 !proof|Důkaz za předpokladu bezpečné životnosti a bez ABA|Uspořádejme operace podle jejich linearizačních bodů. Indukční invariant říká, že seznam od hlavy obsahuje přesně dosud neodebrané prvky v obráceném pořadí vložení. PUSH připojí před dosavadní seznam nový uzel. POP nahradí aktuální první uzel jeho platným následníkem. Prázdný POP v daném okamžiku skutečně vidí prázdný seznam. Každý krok tedy zachová invariant i návratovou hodnotu podle sekvenční specifikace.
-## Proč nemohou oba procesy uspět
 Jestliže dvě operace POP načtou stejnou hlavu a první ji odebere, druhá nemůže úspěšně odebrat totéž původní vložení. Tento argument vyžaduje rozlišit různé výskyty téže adresy.
 ## Indukce podle linearizačních bodů
 Předpokládejme bezpečnou životnost uzlů a vyloučení ABA. Označme $S$ posloupnost hodnot od hlavy ke dnu a $x\cdot S$ připojení hodnoty na začátek. Na počátku je seznam prázdný. Před dalším linearizačním bodem předpokládejme, že seznam odpovídá výsledku všech předchozích bodů v jejich časovém pořadí.
@@ -51,8 +37,6 @@ Předpokládejme bezpečnou životnost uzlů a vyloučení ABA. Označme $S$ pos
 |Čtení NIL v POP|Prázdný|Prázdný|V okamžiku čtení není co odebrat.
 Neúspěšný CAS do pořadí nepřidáváme, protože neprovedl zápis. Každý řádek zachovává shodu s abstraktním zásobníkem. Skončí-li jedno volání před začátkem druhého, leží i jeho bod dříve. Tím získáváme požadované pořadí také pro nepřekrývající se operace.
 # Problém ABA
-!def|Proč vadí ABA|CAS porovná adresu hlavy. Jestliže se hlava mezi dvěma čteními změní z A na B a zpět na A, původní následník už nemusí platit.
-## Jak se může vrátit odebraný uzel
 Příklad z poznámek začíná seznamem $A\to B\to\mathrm{NIL}$. Pomalý proces načte $h=A$ a $s=B$ a zastaví se před CAS. Mezitím rychlý proces odebere oba uzly a vrátí uzel $A$ na zásobník.
 |Krok|Hlava a seznam|Lokální stav pomalého procesu
 |Načtení odkazů|A → B → NIL|h = A, s = B
@@ -62,7 +46,6 @@ Příklad z poznámek začíná seznamem $A\to B\to\mathrm{NIL}$. Pomalý proces
 |Opožděný CAS(A,B)|B → NIL|CAS chybně uspěje
 Adresa hlavy je znovu $A$, ale jejím následníkem už není $B$. Pomalý proces vrátí do zásobníku dříve odebraný uzel. Porovnání samotných adres nedokázalo změnu odhalit.
 # Jak odlišit dvě použití téže adresy
-## Co přidává čítač změn
 **Verzování.** Ukládáme společně ukazatel a čítač změn. Dvojici čteme atomicky a každá úspěšná změna hlavy zvýší verzi. Potřebujeme atomický CAS nad celou dvojicí. Dvě samostatná porovnání nestačí.
 @Změna hlavy pomocí širokého CAS
 (h,v) ← atomicky načti dvojici (stack.head, stack.head_version)
@@ -70,16 +53,11 @@ připrav nový odkaz s podle operace
 pokud WCAS(dvojice,(h,v),(s,v+1)) selže:
     opakuj od načtení dvojice
 @
-## Jak se změní verze po třech operacích
 Po návratu adresy $A$ má hlava odlišnou verzi. Staré porovnání proto selže, pokud se čítač během pokusu neotočil o celý svůj rozsah. Další možností je dvojice LL/SC, kde podmíněný zápis selže po mezilehlé změně sledovaného registru. Poznámky uvádějí také zákaz opětovného použití uzlů.
 V uvedeném příkladu se při každé ze tří úspěšných změn zvýší verze. Za předpokladu, že se čítač nepřetočí, proběhne posloupnost
 = (A,v)\to(B,v+1)\to(\mathrm{NIL},v+2)\to(A,v+3).
 Pomalý proces očekává $(A,v)$. První složka se sice shoduje, druhá se liší. Široký CAS tedy odmítne zapsat zastaralého následníka $B$.
 # Životnost uzlů a hazard pointers
-## Proč po zveřejnění adresy znovu čteme hlavu
-Mezi prvním přečtením $h$ a zápisem do ochranného ukazatele $hp$ mohl jiný proces uzel odebrat. Proto zatím nečteme $h.\mathrm{next}$. Po zveřejnění ochrany nejdřív ověříme, zda hlava stále odpovídá přečtené hodnotě. Pokud se liší, ochranu zrušíme a začneme znovu.
-Při shodě lze v uvažovaném modelu bezpečně načíst následníka. Ochrana drží uzel v paměti, ale nezaručuje, že zůstal na vrcholu. O tom rozhodne až CAS. Po pokusu musíme ochranu uklidit i při neúspěchu, jinak bychom zbytečně blokovali uvolnění uzlu.
-## Proč verzování nechrání paměť
 Verze neřeší čtení již uvolněné paměti. Proces může načíst $h$, jiný proces jej odpojí a uvolní a první teprve poté čte $h.\mathrm{next}$. Ani pozdější neúspěšný CAS nemůže toto čtení napravit.
 Každý proces má vlastní veřejně čitelné místo hp pro ochranu uzlu. Než přečte jeho obsah, zveřejní adresu a znovu ověří hlavu. Odpojené uzly čekají na seznamu k pozdějšímu uvolnění. V této variantě je do té doby ani znovu nevkládáme.
 @POP s ochranou odkazu v modelu atomických registrů
@@ -98,11 +76,9 @@ opakuj:
         vrať h vlastníkovi k pozdějšímu vyřazení
     hp ← NIL
 @
-## Kdy smíme uzel uvolnit
 Při úklidu pořídíme snímek ochranných ukazatelů až po vyřazení kontrolovaných uzlů. Uvolníme jen uzly, které ve snímku nejsou. Pokud proces stihl potvrdit platnost hlavy před odpojením, jeho ochrana byla zveřejněna již před tímto odpojením a trvá po dobu čtení. Pokud se opozdil se zveřejněním, opakovaná kontrola mu zabrání číst mezitím odpojený uzel. Předpokládáme uspořádání atomických kroků jako v modelu poznámek.
 # Pokrok a složitost
 !theorem|Lock-free, nikoli wait-free|Každý neúspěšný CAS na hlavě svědčí o mezilehlé úspěšné změně jiným procesem. Při pokračujících pokusech tedy postupuje systém jako celek. Jednotlivý proces může opakovaně prohrávat a nemá zaručený počet vlastních kroků do dokončení.
-## Kolik práce stojí opakované pokusy
 Rozlišme cenu jednoho pokusu a počet pokusů. Při $r$ opakováních a jednom konečném pokusu, každý s nejvýše $C$ kroky základní smyčky, dostaneme
 = T(r)\le\sum_{j=1}^{r+1}C=C(r+1).
 Z pokroku systému nelze odvodit horní mez na $r$ jednotlivého procesu. Mezi jeho čtením a CAS může pokaždé uspět někdo jiný.

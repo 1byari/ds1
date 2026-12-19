@@ -1,6 +1,16 @@
 # Přesné pravidlo pro přesun při DELETE
 Uvažujme variantu bez značek. Pro cyklickou tabulku definujeme vzdálenost $D(a,b)=(b-a)\bmod m$ s hodnotou v $[m]$. Označme $j$ aktuální mezeru a $i$ právě zkoumanou obsazenou pozici. Klíč $x=T[i]$ přesuneme právě tehdy, když $D(h(x),j)<D(h(x),i)$. Mezera v tom případě leží na jeho původní vyhledávací cestě. Posun opačným směrem by mohl klíč přesunout za místo, kde se hledání zastaví.
-Při procházení za mezerou na pozici $j$ přesuneme klíč $x$ z pozice $i$ do mezery právě tehdy, když $D(h(x),j)<D(h(x),i)$. Mezera se tím posune na $i$. Končíme u první prázdné přihrádky.
+@DELETE po nalezení klíče v j, tabulka má alespoň jednu volnou buňku
+vyprázdni T[j]
+i ← (j+1) mod m
+dokud T[i] není prázdná:
+    x ← T[i]
+    pokud D(h(x),j) < D(h(x),i):
+        T[j] ← x
+        vyprázdni T[i]
+        j ← i
+    i ← (i+1) mod m
+@
 Po každém kroku mají už zpracované klíče průchodnou cestu od svého domova. Nová mezera vzniká nejvýše na právě zpracovaném místě. První původně volná pozice průchod ukončí, protože žádný klíč za ní ji nemohl přeskočit. Cena je lineární v délce prohlédnutého úseku.
 ?06:07|Proč nesmějí být v definici výstupy povinně různé?|Při takové podmínce by systém náhodných konstantních funkcí prošel testem pro každé $k\ge2$, protože pravděpodobnost různých výstupů je nula. Právě kombinace se stejnými hodnotami však odhalují kolize.
 ?06:07|Kdy lze z nepodmíněných pravděpodobností odvodit přesnou podmíněnou hodnotu $1/m$?|U silné $k$-nezávislosti vydělíme pravděpodobnost celé předepsané kombinace $m^{-k}$ pravděpodobností prvních $k-1$ hodnot $m^{-(k-1)}$. Pro pouhé horní meze nelze stejným způsobem dělit dva horní odhady.

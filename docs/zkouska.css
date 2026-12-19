@@ -39,16 +39,3 @@
 .md-typeset h3:has(+p){font-weight:600}
 @media(max-width:600px){.md-typeset .rovnice math{font-size:1.05em;padding:.2em .08em}.md-typeset .rovnice.vysledek{padding:.35em}.md-typeset .rovnice{overscroll-behavior-x:contain}}
 .md-typeset .znacky{margin:1em 0;line-height:1.9}.md-typeset .znacky a{white-space:nowrap}
-
-.md-typeset .rezim:not([hidden]){display:flex;align-items:center;gap:.3em;flex-wrap:wrap;margin:1.2em 0;font:500 15px/1.5 system-ui}
-.rezim span{margin-right:.5em}
-.rezim button{padding:.45em .95em;border:1px solid var(--md-default-fg-color--lighter);border-radius:6px;cursor:pointer}
-.rezim button:hover,.rezim button:focus-visible{border-color:var(--md-typeset-a-color)}
-.rezim button[aria-pressed=true]{color:#fff;background:#4051b5}
-.md-typeset details.vyklad{margin:1em 0;border-left:3px solid #138578;min-width:0}
-.md-typeset .vyklad summary{background:rgba(19,133,120,.08);color:var(--md-default-fg-color);overflow-wrap:anywhere}
-.vyklad summary span{display:inline-block;font-size:.8em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-right:.85em;color:#087364}
-[data-md-color-scheme=slate] .vyklad summary span{color:#65dfc5}
-.rozbor{padding:.15em 1em;overflow-x:auto}
-@media(max-width:500px){.rozbor{padding:.1em .65em}.rezim span{width:100%}}
-@media print{.md-typeset .rezim:not([hidden]),.md-typeset details.vyklad:not([open]){display:none!important}.md-typeset details.vyklad{break-inside:auto;overflow:visible}}

@@ -1,14 +1,24 @@
 Dynamické pole a BB[α]-stromy
 01:17-27
 01-04 01-05 01-06
-# Dynamické pole a agregovaná metoda
-%01:17-18
-## Co se kopíruje a kdy
-Písmenem $n$ počítáme uložené prvky, písmenem $p$ všechna místa v poli. Test kapacity probíhá **před** změnou počtu prvků. Při vkládání do plného pole nejprve přeneseme staré prvky a teprve na další místo zapíšeme nový. Při mazání ze čtvrtinově zaplněného pole nejprve přeneseme i prvek, který vzápětí smažeme.
-Zkuste si $n=4,p=16$. Přeneseme čtyři prvky do osmi míst a jeden odebereme. Zbývají tři prvky. Kdybychom nejdřív mazali, počítali bychom jen tři kopie a v následujícím důkazu by nám neseděly indexy.
-## Proč pole nepůlíme při polovičním zaplnění
-Sledujme $k$ operací nad polem s počátečním počtem prvků $n_0$.
+# Dynamické pole
+!def|Reprezentace|V souvislém poli kapacity $p$ je uloženo $n$ prvků na pozicích $0,\ldots,n-1$. Uvažujeme zásobníkové operace na konci pole. Přístup k prvku podle indexu trvá $O(1)$. Změna kapacity vyžaduje nové pole a zkopírování obsahu.
+Písmeno $p$ označuje velikost pole, tedy jeho kapacitu. Při zaplnění kapacitu zdvojnásobíme. Při poklesu obsazenosti na čtvrtinu ji můžeme zmenšit na polovinu. Přednáška testuje hranici před příslušnou operací. V pseudokódu je $A$ pomocné označení pole. Pro prázdné pole ponecháme konstantní minimální kapacitu.
+@INSERT a DELETE
+INSERT(x)
+    pokud n = p: přesuň obsah do pole kapacity 2p
+    A[n] ← x
+    n ← n + 1
+
+DELETE()
+    pokud n = 0: ohlas prázdný zásobník
+    pokud p = 4n a lze zmenšit: přesuň obsah do pole kapacity p/2
+    n ← n − 1
+    vrať A[n]
+@
 Po realokaci před vlastní změnou počtu prvků je pole zaplněno z poloviny. Kdybychom pole půlili již při polovičním zaplnění, bylo by bezprostředně po realokaci plné. Střídání vkládání a mazání poblíž této hranice by mohlo opakovaně vyvolat lineární kopírování.
+# Agregovaná metoda
+!theorem|Co dokazujeme|Začínáme s $n_0$ prvky a provedeme $k$ platných operací INSERT a DELETE. Kopie jednoho prvku stojí konstantní čas. Ukážeme, že se zkopíruje nejvýše $n_0+2k$ prvků, i když jediná operace může zkopírovat celé pole.
 ## 1. Rozdělení posloupnosti
 Označme počet realokací $r$ a jejich pozice v posloupnosti $j_1<\cdots<j_r$. Při $r=0$ je cena kopírování nulová. Pro podrobný výpočet zavedeme pomocnou veličinu $C_i$, tedy počet prvků kopírovaných při $i$-té realokaci. Počítáme změny velikosti **mezi okamžiky kopírování**. Operace nejprve případně kopíruje a až potom změní $n$.
 = k_1=j_1-1,\qquad k_i=j_i-j_{i-1}\quad(i\ge2).
@@ -34,16 +44,6 @@ První člen odhadneme samostatně. U ostatních použijeme společnou mez z obo
 Kromě kopírování vykonáme při každé operaci jen test kapacity, zápis nebo čtení prvku a změnu počtu. Těchto kroků je celkem $O(k)$.
 * T_{\mathrm{celkem}}=O(k)+O(n_0+2k)=O(n_0+k).
 # Potenciální metoda
-%01:19-20
-## Proč spoříme dvě jednotky při vložení a jednu při mazání
-V poloprázdném poli máme čas spořit v obou směrech. Ze čtyř prvků se k osmi dostaneme čtyřmi vloženími, ale na zvětšení budeme potřebovat osm kopií. Na každé vložení proto připadají dvě. Ke dvěma prvkům se dostaneme dvěma odebráními. Na zmenšení budou potřeba dvě kopie, takže stačí jedna jednotka za odebrání.
-|Stav|$n$|$p$|Rezerva $\Phi$
-|Výchozí stav|4|8|0
-|Po jednom vložení|5|8|2
-|Po dalších třech|8|8|8
-|Po kopírování před devátým zápisem|8|16|0
-|Po devátém zápisu|9|16|2
-Předposlední řádek je mezistav. Deváté vložení zabere osm kopií, ale rezerva za celou operaci klesne z osmi na dvě. Účtujeme tedy $8+(2-8)=2$ jednotky za kopírování.
 ## 1. Od požadovaných hodnot k definici
 Potenciál měří rezervu na budoucí kopírování. Uvažujme pevné $p$ a měňme $n$. Před zvětšením potřebujeme zaplatit $p$ kopií, před zmenšením $p/4$ kopií. Po realokaci je potřebná rezerva nulová. Graf tedy povedeme třemi body.
 |Zaplnění|Počet prvků $n$|Požadovaná hodnota $\Phi$
@@ -117,15 +117,18 @@ Prázdné pole s minimální konstantní kapacitou má $\Phi_0=O(1)$. Jestliže 
 Při startu z prázdného pole vydělíme celkový čas počtem operací. Pro libovolný velký počáteční stav bychom museli ponechat ještě člen $O(n_0/k)$.
 * \frac{T_{\mathrm{celkem}}}{k}\le a+2b+O(1/k)=O(1).
 # Váhově vyvážený strom
-%01:21-23
-## Proč je cesta krátká
+!def|BB[α]-strom|Jde o binární vyhledávací strom s prvky ve všech vrcholech. Zvolíme pevné $1/2<\alpha<1$. Velikost $s_u$ podstromu zahrnuje vrchol $u$, prázdný podstrom má velikost nula. Pro každého syna $v$ vrcholu $u$ požadujeme $s_v\le\alpha s_u$.
 V levém podstromu jsou menší a v pravém větší klíče. FIND porovnává hledaný klíč s aktuálním a sestupuje do jediného syna. V hloubce $i$ je velikost nejvýše $\alpha^i n$, neboť každý sestup ji zmenší alespoň příslušným poměrem. Neprázdný podstrom má velikost alespoň jedna, tedy $i\le\log_{1/\alpha}n$. Spolu s dolní mezí pro výšku binárního stromu dostáváme $\Theta(\log n)$.
-Zvolme $\alpha=2/3$. Podstrom s devíti vrcholy smí mít syna velikosti šest. Přidáme-li pod něj jeden list, dostaneme sedm z deseti. Protože $7>20/3$, je potřeba oprava. Při přestavbě vybereme prostřední klíč a zbylých devět rozdělíme na čtyři a pět. Obě části mají rezervu pro další změny.
+~01-21-1|Příklad binárního vyhledávacího stromu z přednášky
 # Konstrukce a změny
-%01:24-25
-## Který podstrom přestavět
 **BUILD.** Ze setříděného pole vybereme prostřední prvek za kořen a rekurzivně postavíme strom nad oběma částmi. Každý vrchol zpracujeme jednou, včetně výpočtu velikosti ze synů. Práce je $O(n)$ a velikosti sourozeneckých podstromů se liší nejvýše o jedna.
 **INSERT a DELETE.** Vložíme list jako v běžném BVS. Při mazání vrcholu se dvěma syny jeho prvek nahradíme následníkem a fyzicky odstraníme následníka, který již nemá levého syna. Na změněné cestě upravíme velikosti. Postačí přebudovat podstrom nejvýše položeného porušení, neboť obsahuje i všechna níže položená porušení. Nad ním se velikost přebudováním nezmění.
+@Obnova rovnováhy
+u ← první porušení na změněné cestě od kořene
+pokud u existuje:
+    A ← prvky podstromu u v symetrickém pořadí
+    nahraď podstrom u výsledkem BUILD(A)
+@
 # Cena přebudování
 Po konstrukci podstromu velikosti $s$ má těžší syn nejvýše $s/2$ vrcholů. Po $t$ změnách má nejvýše $s/2+t$ a celý podstrom alespoň $s-t$. Porušení tedy vyžaduje $s/2+t>\alpha(s-t)$, odkud
 : \frac{s}{2}+t&>\alpha s-\alpha t,
@@ -134,9 +137,7 @@ Po konstrukci podstromu velikosti $s$ má těžší syn nejvýše $s/2$ vrcholů
 V posledním kroku dělíme kladným číslem $1+\alpha$. Čitatel je kladný právě díky $\alpha>1/2$.
 
 Pro pevné $\alpha$ je to $\Omega(s)$ změn. Nová velikost je nejvýše $s+t=O(t)$, takže lineární přestavba stojí v přepočtu konstantu na změnu v daném podstromu. Jedna operace mění jen $O(\log n)$ podstromů.
-# Potenciál BB[α]-stromu
-%01:26-27
-## Rozdíl velikostí a pokles potenciálu
+!proof|Potenciál pro libovolný počáteční strom|Položme $D_u=|s_{l(u)}-s_{r(u)}|$. Příspěvek vrcholu je nula pro $D_u\le1$, jinak $D_u$. Změna jednoho syna o jedna zvýší příspěvek nejvýše o dvě. Při porušení je těžší syn větší než $\alpha s_u$, a tedy $D_u>(2\alpha-1)s_u$. Po obnově jsou všechny příspěvky uvnitř nulové. Vhodný konstantní násobek poklesu zaplatí celou obnovu.
 Pro přehlednost zapíšeme potenciál ze snímku L01, s. 26, samostatně. Pro rozdíl velikostí $D_u$ a příspěvek $\Phi(u)$ platí
 = D_u=|s_{l(u)}-s_{r(u)}|,\qquad\Phi=\sum_u\Phi(u).
 * \Phi(u)=\begin{cases}0&|s_{l(u)}-s_{r(u)}|\le1,\\|s_{l(u)}-s_{r(u)}|&\text{jinak}.\end{cases}
@@ -145,7 +146,6 @@ Označme velikosti těžší a lehčí části $L,R$. Protože vrchol $u$ počí
 : &>(2\alpha-1)s_u+1.
 Rozdíl je tedy větší než jedna, takže se skutečně uplatní druhá větev. Po přestavbě mají obě poloviny každého vrcholu velikosti lišící se nejvýše o jedna. Ztrácí se celý uvedený příspěvek.
 Součet velikostí podstromů je nejvýše $n(h+1)$, protože každý prvek přispívá jen svým předkům a sobě. Pro maximální velikost $N$ během posloupnosti je počáteční potenciál $O(n_0\log(N+2))$. Celková práce je $O((n_0+k)\log(N+2))$.
-%doplnky
 # Shrnutí
 |Struktura a operace|Nejhorší případ|Amortizovaně
 |Pole, INSERT a DELETE|$O(n+1)$|$O(1)$
