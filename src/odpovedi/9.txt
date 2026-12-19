@@ -2,7 +2,7 @@ Nezávislost a lineární přidávání
 06:2-8 07:12-21 M:74-78
 06-01 07-03 07-04
 %hash
-# Vztahy mezi definicemi
+# Příklady a mezivýpočty k vlastnostem systémů
 **Snížení řádu.** Pro $k\le |U|$ doplníme $k-1$ klíčů dalším odlišným klíčem. Sečteme pravděpodobnosti přes jeho $m$ možných výstupů. Jevy jsou disjunktní a součet je nejvýše $m\cdot c/m^k=c/m^{k-1}$. Dostáváme $(k-1,c)$-nezávislost.
 **Od dvojic ke kolizím.** Pro různé $x,y$ sečteme přes společnou přihrádku. Z $(2,c)$-nezávislosti plyne
 Označme $E$ jev $h(x)=h(y)$. Pro různá $z$ jsou odpovídající jevy disjunktní.
@@ -14,22 +14,13 @@ Opačná implikace neplatí. Pevně nastavme $h(0)=0$ a $h(1)=1$ pro $m\ge2$, os
 **Přísnost hierarchie.** U rovnoměrně zvolených funkcí splňujících $\sum_{i=0}^k h(i)\equiv0\pmod m$ lze libovolných $k$ z těchto hodnot předepsat volně. Poslední je určena. Ostatní klíče mají nezávislé rovnoměrné hodnoty. Systém je silně $k$-nezávislý, ale přípustná $(k+1)$-tice má pravděpodobnost $m^{-k}$, která pro rostoucí $m$ překročí každý odhad $c/m^{k+1}$ s pevným $c$.
 **Velikost systému.** Pro pevnou funkci ze systému předepišme její hodnoty na $k$ klíčích. Pravděpodobnost zásahu je alespoň $1/|\mathcal H|$, tedy $|\mathcal H|\ge m^k/c$. Identifikace funkce vyžaduje alespoň $k\log_2m-\log_2c$ bitů.
 # Operace v otevřené tabulce
-V každé přihrádce je nejvýše jeden prvek. Pro klíč $x$ zkoušíme cyklicky $(h(x)+i)\bmod m$ pro $i=0,1,\ldots$. Základní invariant říká, že mezi domovskou a skutečnou pozicí uloženého klíče neleží nikdy nepoužitá volná přihrádka.
-@FIND a INSERT se značkami po smazání
-prvníZnačka ← žádná
-pro i = 0, …, m−1:
-    j ← (h(x)+i) mod m
-    pokud T[j] obsahuje x: vrať nalezenou pozici j
-    pokud T[j] je značka a prvníZnačka chybí: prvníZnačka ← j
-    pokud T[j] je prázdná:
-        pro FIND vrať nenalezeno
-        pro INSERT použij prvníZnačku, existuje-li, jinak j
-        skonči
-po úplném průchodu použij pro vložení volnou značku, nebo zvětši tabulku
-@
+%07:12-14
+## Vysvětlení
 DELETE může zanechat značku. Hledání ji musí překročit, jinak by se vzdálenější klíč mohl jevit jako nepřítomný. Druhá možnost prochází zbytek souvislého úseku a přesouvá zpět ty klíče, jejichž cesta vede přes vzniklou mezeru. Značky se započítávají do obsazení, dokud je neodstraníme přestavbou.
+%doplnky
 # Analýza pro plně náhodnou funkci
-!theorem|Tvrzení|Pro pevné $c>1$, $m\ge cn$ a úplně náhodné hešování má lineární přidávání při standardní konstrukci z prázdné tabulky očekávanou konstantní cenu operace. Konstanta závisí na rezervě v tabulce. Jeden dlouhý úsek může mít lineární délku.
+%07:15-16
+## Podrobný výpočet
 Analyzujme tabulku vytvořenou vložením pevné množiny bez značek. Pro cyklický interval $T$ délky $t$ nechť $X$ počítá klíče, jejichž **domovská** pozice padne do $T$. Označme indikátory zásahu do $T$ jako $X_i$ a pravděpodobnost přesně $t$ zásahů jako $p_t$.
 : X&=\sum_{i=1}^{n}X_i,
 : p_t&=P[X=t]\le P[X\ge t].
@@ -69,5 +60,7 @@ Pro $0<q<1$ můžeme uvnitř poloměru konvergence derivovat geometrickou řadu 
 Po dosazení přibude třetí faktor $1-q$ ve jmenovateli.
 * \sum_{k=0}^{m}kp'_k\le\frac1{1-q}\cdot\frac{q}{(1-q)^2}=\frac q{(1-q)^3}.
 Za poslední test volného místa přičteme jedna. Nový klíč má domovskou pozici nezávislou na uložených klíčích. Úspěšné hledání v tabulce bez mazání zopakuje nejvýše cestu svého vložení. Líná varianta DELETE po vyhledání jen zapíše značku. Při opravě přesuny pracujeme až k první volné přihrádce. Pro dlouhé posloupnosti s mazáním je třeba řídit skutečné zaplnění včetně značek.
+# Srovnání hešovacích funkcí
+%07:17-21
 # Shrnutí
 Důkaz využívá koncentraci počtu klíčů v celém intervalu. Samotný párový odhad kolizí ji nezajišťuje. Pro $m\ge(1+\epsilon)n$ přednáška uvádí ostřejší odhad $O(1/\epsilon^2)$ pro úplně náhodné i tabulkové hešování. Výše odvozená mez dokazuje konstantnost pro pevnou rezervu, nikoli tento ostřejší řád.

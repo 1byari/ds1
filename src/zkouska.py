@@ -35,12 +35,50 @@ def equation(rows, result=False):
  cls='rovnice vysledek' if result else 'rovnice'
  return f'<div class="{cls}">{formula}</div>'
 
+# Jediným zdrojem znění včetně MathML, výřezů a pseudokódu jsou kapitoly 1–9.
+def load_pages():
+ pages={}
+ for path in sorted(D.glob('0?-??.md')):
+  for match in re.finditer(r'^## (.*?) \{#s(\d+)\}|<section>.*?</section>',path.read_text(),re.M|re.S):
+   if match[1]:
+    title,anchor=match.groups()
+    continue
+   block=match[0]
+   page=int(re.search(r'class="src" href="[^"]+#page=(\d+)"',block)[1])
+   key=(path.stem[:2],page)
+   if key in pages:raise ValueError(key)
+   pages[key]=(path.stem,anchor,title,block)
+ return pages
+
+pages=load_pages()
+
+def original(spec):
+ spec,_,label=spec.partition('|')
+ lecture,interval=spec.split(':')
+ first,last=map(int,interval.split('-'))
+ for page in range(first,last+1):
+  chapter,anchor,title,block=pages[lecture,page]
+  if label:
+   # Samostatný rámeček z tematicky smíšené stránky.
+   prefix='<div class="box '
+   boxes=[prefix+b for b in block.split('<a class="src"')[0].split(prefix)[1:]
+          if f'<div class="label">{label}</div>' in b]
+   if len(boxes)!=1:raise ValueError(label)
+   yield f'<div class="meta"><a href="{chapter}.html#s{anchor}">Skripta · L{lecture} · s. {page} ↗</a></div>'
+   yield boxes[0]
+   continue
+  if page==first or page==int(anchor):
+   yield f'<div class="meta"><a href="{chapter}.html#s{anchor}">Skripta · {chapter.replace("-", ".")} · {E(title)} ↗</a></div>'
+  yield block
+
 def render(txt):
  lines=txt.splitlines();out=[]
  while lines:
   l=lines.pop(0)
   if not l:continue
-  if l.startswith('# '):out.append('## '+l[2:])
+  if l.startswith('%'):
+   out.extend(original(l[1:]))
+  elif l.startswith('# '):out.append('## '+l[2:])
   elif l.startswith('!'):
    ty,h,b=l[1:].split('|',2);out.append(box(ty,h,'<p>'+line(b)+'</p>'))
   elif l.startswith('## '):out.append('### '+l[3:])
@@ -67,7 +105,7 @@ def render(txt):
   else:out.append('<p>'+line(l)+'</p>')
  return out
 questions=(S/'otazky.txt').read_text().splitlines();assert len(questions)==12
-index=['# 10 Zkouškové otázky','<span class="meta">NTIN066 · Zimní semestr 2026/27 · <a href="pdf/exam.pdf">Původní zadání všech 12 otázek (PDF)</a></span>','Otázky jsou seřazeny podle zkušebních listů Jiřího Finka. Každá odpověď obsahuje celé zadání a odkazy na podklady. Číslo stránky označuje fyzickou stránku PDF. U poslední otázky vychází výklad z poznámek Martina Mareše.']
+index=['# 10 Zkouškové otázky','<span class="meta">NTIN066 · Zimní semestr 2026/27 · <a href="pdf/exam.pdf">Původní zadání všech 12 otázek (PDF)</a></span>','Otázky jsou seřazeny podle zkušebních listů Jiřího Finka. Každá odpověď obsahuje celé zadání a odkazy na podklady. V otázkách 1–11 jsou původní pasáže ze skript označeny odkazem na kapitolu. Výklad, mezivýpočty a odpovědi k procvičení jsou doplňující. Číslo stránky označuje fyzickou stránku PDF. U poslední otázky vychází výklad z poznámek Martina Mareše.']
 def supplement(i):
  path=S/'doplnky'/f'{i}.txt'
  body,*items=path.read_text().strip().split('\n?')
@@ -93,18 +131,13 @@ for i,q in enumerate(questions,1):
  index.append(f'<div class="chap examrow"><b>{i:02}</b><div><a href="{key}.html">{E(title)}</a><small>{E(q)}</small><a class="naotazky" href="{key}.html#doplnujici">{len(answers)} doplňujících otázek →</a></div></div>')
  md=['# '+ttl,f'<span class="meta"><a href="10-00.html">Všechny otázky</a> &nbsp; / &nbsp; <a href="pdf/exam.pdf#page={i}">Zkušební list {i} z 12 ↗</a></span>',box('zadani','Zadání',f'<p>{E(q)}</p>')]
  md.append(f'<a class="cvicit" href="#doplnujici">Procvičit ústní zkoušku · {len(answers)} otázek ↓</a>')
- notation_pages={1:[(1,17),(1,19),(1,26)],2:[(2,6),(2,11),(2,15)],3:[(3,3),(3,6),(3,9),(3,16)],4:[(4,2),(4,12),(4,14),(4,17),(4,20)],5:[(4,24),(4,26)],6:[(5,3),(5,7),(5,17),(5,21)],7:[(6,3),(6,5),(6,9),(6,11),(6,17)],8:[(6,5),(7,2),(7,9),(7,24)],9:[(6,5),(7,12),(7,15)],10:[(6,5),(8,12),(8,16),(8,17),(8,19)],11:[(9,2),(9,13),(9,16),(9,19),(9,20)]}
- if i in notation_pages:
-  anchors=[]
-  for lecture,pg in notation_pages[i]:
-   pdf=next((D/'pdf').glob(f'L{lecture:02}-*handout.pdf')).name
-   anchors.append(f'<a href="pdf/{pdf}#page={pg}">L{lecture:02} · s. {pg}</a>')
-  md.append('<div class="meta znacky">Značení v přednáškách J. Finka &nbsp; '+' &nbsp; / &nbsp; '.join(anchors)+'</div>')
- marker={5:'Důsledek a interpretace',9:'Analýza pro plně náhodnou funkci',10:'Mazání a složitost',12:'Pokrok a složitost'}.get(i,'Shrnutí')
- start='# '+marker
- assert start in txt
- txt=txt.replace(start,body+'\n'+start,1)
- md+=render(txt.replace('%hash',(S/'hash.txt').read_text()))
+ if i==12:
+  txt=txt.replace('# Pokrok a složitost',body+'\n# Pokrok a složitost')
+ else:
+  txt=txt.replace('%hash',(S/'hash.txt').read_text().strip())
+  assert txt.count('%doplnky')==1
+  txt=txt.replace('%doplnky',body)
+ md+=render(txt)
  md+=['## Doplňující otázky a odpovědi {#doplnujici}', '<div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>']
  md+=answers
  md+=['## Prameny a související výklad']

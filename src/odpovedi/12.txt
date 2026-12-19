@@ -1,7 +1,7 @@
 Paralelní zásobník bez zámků
 M:102-108
 -
-!proof|Pramen odpovědi|V dostupné sadě L01–L09 chybí přednáška k tomuto tématu. Odpověď vychází z oddílu 9.4 poznámek Martina Mareše, zejména z pasáží o zásobníku, problému ABA a bezpečném uvolňování paměti.
+!zadani|Doplňující výklad podle Martina Mareše|V dostupné sadě L01–L09 chybí přednáška k tomuto tématu. Odpověď vychází z oddílu 9.4 poznámek Martina Mareše, zejména z pasáží o zásobníku, problému ABA a bezpečném uvolňování paměti. Formulace i pseudokód jsou studijním zpracováním tohoto pramene.
 # Reprezentace a atomická operace
 !def|Zásobník LIFO|PUSH přidá prvek na vrchol. POP odebere a vrátí naposledy vložený dosud neodebraný prvek. Reprezentací je jednosměrný spojový seznam. Sdílený atomický registr stack.head ukazuje na první uzel, prázdný zásobník má stack.head = NIL. Uzel obsahuje hodnotu a odkaz next.
 Obyčejné načtení hlavy a následný zápis nejsou dohromady atomické. Pokud dva procesy přečtou tutéž hlavu a oba ji bez ověření nahradí vlastním uzlem, druhý zápis může ztratit první vložení.

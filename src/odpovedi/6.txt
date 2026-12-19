@@ -2,42 +2,25 @@ Sufixové pole, LCP a jejich konstrukce
 05:2-22 M:90-95
 05-01 05-02 05-03 05-04 05-05
 # Definice a indexování
-Nechť $\alpha\in\Sigma^\star$ je slovo délky $n=|\alpha|$ nad uspořádanou abecedou $\Sigma$. Prázdné slovo značíme $\varepsilon$. Indexujeme od nuly. Sufix $\alpha[i:]$ začíná na pozici $i$, pro $i=n$ je prázdný. Při konstrukci jej reprezentuje koncový symbol {dollar} menší než všechny znaky abecedy. Celkem řadíme $n+1$ sufixů.
-!def|Sufixové a rankové pole|Permutace $X[0..n]$ splňuje $\alpha[X[0]:]<\cdots<\alpha[X[n]:]$. Inverzní permutace $R$ je určena rovností $X[R[i]]=i$, ekvivalentně $R[X[j]]=j$. Pozice ve slově a pořadí v setříděném seznamu jsou různé veličiny.
-!def|LCP pole|$\mathrm{LCP}(u,v)$ je délka nejdelšího společného prefixu slov $u,v$. Pro $0\le j<n$ klademe $L[j]=\mathrm{LCP}(\alpha[X[j]:],\alpha[X[j+1]:])$. Poslední sufix nemá následníka. Pro výpočty používáme pomocnou hodnotu $L[n]=0$.
-~05-09-0|Příklad banana s koncovým znakem. Listy v pořadí DFS odpovídají X.
-V komprimovaném sufixovém stromu seřazeném podle znaků je $L[j]$ znaková hloubka nejnižšího společného předka příslušných sousedních listů. Délka cesty se měří počtem znaků na hranách.
+%05:3-4
+%05:7-10
 # Konstrukce zdvojováním
-Označme $R_k[i]$ počet pozic s lexikograficky menším prefixem délky $k$ než má sufix na pozici $i$. Krátké sufixy doplňujeme nejmenším symbolem. Shodné prefixy musí získat stejnou hodnost. Pro $k=1$ stačí setřídit znaky včetně koncového symbolu.
-!theorem|Indukční krok|Uspořádání prefixů délky $2k$ je právě lexikografické uspořádání dvojic $(R_k[i],R_k[i+k])$. Mimo konec používáme hodnost doplnění nula.
+%05:11-13
+%05:18-21
+## Vysvětlení
 Označme doplněný prefix délky $k$ na pozici $i$ jako $P_k(i)$. Tečka značí zřetězení. Přechod vychází z rozkladu
 = P_{2k}(i)=P_k(i)\cdot P_k(i+k).
 Pro pomocnou dvojici $D_i=(R_k[i],R_k[i+k])$ tak po setřídění platí
 = R_{2k}[i]=|\{j:D_j<D_i\}|.
 Do počtu vstupují pozice, nikoli počet různých dvojic. Proto při shodě ponecháme hodnost první pozice celé skupiny.
 Nejprve se porovnají první poloviny. Jen při jejich rovnosti rozhodnou druhé poloviny. Toto pravidlo platí i pro rovnost obou dvojic. Indukcí tedy po každém kole známe správné pořadí i všechny třídy shodných prefixů.
-Pole $D$ níže obsahuje i původní pozici jako poslední složku. Ta nerozhoduje o shodě hodností. Pro $i+k>n$ čteme místo $R[i+k]$ nulu.
-@Konstrukce X a R
-D ← lexikograficky setříděné dvojice (α[i], i) pro i = 0, …, n
-pro j = 0, …, n:
-    X[j] ← D[j][1]
-    pokud j = 0 nebo D[j][0] ≠ D[j−1][0]: R[X[j]] ← j
-    jinak: R[X[j]] ← R[X[j−1]]
-pro k = 1, 2, 4, … < n:
-    D ← setříděné trojice (R[i], R[i+k], i) pro i = 0, …, n
-    pro j = 0, …, n:
-        X[j] ← D[j][2]
-        pokud j = 0 nebo (D[j][0], D[j][1]) ≠ (D[j−1][0], D[j−1][1]):
-            R[X[j]] ← j
-        jinak: R[X[j]] ← R[X[j−1]]
-
-@
-~05-18-0|Vývoj hodností pro délky 1, 2, 4 a 8 na slově banana
+K dvojici můžeme při třídění připojit původní pozici. Při porovnávání hodností ji ignorujeme. Pro $i+k>n$ čteme místo $R[i+k]$ nulu.
 Po dosažení $k\ge n$ jsou všechny sufixy rozlišeny. První třídění porovnáváním stojí $O(n\log n)$. V dalších kolech jsou obě složky v rozsahu od nuly do $n$. Dva stabilní průchody přihrádkovým tříděním stojí $O(n)$ na kolo. Máme $O(\log n)$ kol a přepisujeme pole lineární velikosti. Celkový čas je $O(n\log n)$, paměť $O(n)$.
 # Lineární konstrukce LCP
+%05:14-17
+## Vysvětlení
 Přímé porovnávání každé sousední dvojice od začátku může stát $\Theta(n^2)$ pro slovo tvořené jedním opakovaným znakem. Kasaiův algoritmus zpracovává sufixy podle pozic ve slově.
-!theorem|Klíčová nerovnost|Pro $0\le i<n$ platí $L[R[i+1]]\ge L[R[i]]-1$.
-!proof|Důkaz|Pokud $R[i]=n$, nemá sufix následníka a podle konvence $L[R[i]]=0$. Pro všechny případy $L[R[i]]\le1$ stačí $L[R[i+1]]\ge0\ge L[R[i]]-1$.
+Podívejme se podrobněji na případ, kdy mají sousední sufixy alespoň dva společné znaky.
 Předpokládejme $L[R[i]]\ge2$ a položme $S_i=\alpha[i:]$, $j=X[R[i]+1]$. Oba sufixy začínají stejným znakem. Jeho odebráním zachováme ostré pořadí a zkrátíme společný prefix právě o jedna.
 : S_i<S_j&\ \Longrightarrow\ S_{i+1}<S_{j+1},
 : \mathrm{LCP}(S_{i+1},S_{j+1})&=L[R[i]]-1.
@@ -45,20 +28,6 @@ Index $j+1$ nemusí být indexem bezprostředního následníka. Takový násled
 = S_{i+1}<S_t\le S_{j+1}.
 Kdyby se $S_t$ od společného prefixu obou krajů odchýlil dříve, byl by menší než oba nebo větší než oba. Totéž vylučuje předčasný konec $S_t$. Proto
 * L[R[i+1]]=\mathrm{LCP}(S_{i+1},S_t)\ge L[R[i]]-1.
-
-@Kasai s porovnáním vůči následníkovi
-l ← 0
-L[n] ← 0
-pro i = 0, …, |α|−1:
-    l ← max(0, l−1)
-    pokud R[i] = n:
-        l ← 0
-        pokračuj
-    j ← X[R[i]+1]
-    dokud i+l < |α| a j+l < |α| a α[i+l] = α[j+l]:
-        l ← l+1
-    L[R[i]] ← l
-@
 Na začátku porovnávání je $l$ podle lemmatu dolní mez. Cyklus najde první neshodu nebo konec slova. Při chybějícím následníkovi musí být po odečtení jedničky dolní mez již nulová. Výslovná kontrola zabraňuje přístupu za konec $X$.
 ## Součet průchodů vnitřním cyklem
 Nechť $U$ počítá všechna zvýšení $l$ o jedna a $D$ všechna skutečná snížení. První krok začíná nulou, mezi $n+1$ pozicemi je jen $n$ přechodů. Proto $D\le n$. Vynulování při chybějícím následníkovi už nic neodečítá.
@@ -67,9 +36,12 @@ Nechť $U$ počítá všechna zvýšení $l$ o jedna a $D$ všechna skutečná s
 Každý úspěšný test zvýší $l$. Navíc je na každé pozici nejvýše jeden ukončující test. Celkem jich tedy je nejvýše $2n+(n+1)$. Čas je $O(n)$ a nad výstup a již dostupná pole potřebujeme $O(1)$ pomocné paměti.
 
 # Příklad použití
+%05:22-22
+## Ukázka na slově banana
 Ve slově banana je $X=(6,5,3,1,0,4,2)$. Sufixy ana a anana mají pořadí 2 a 3 a společný prefix délky 3. Příslušná počáteční místa jsou $X[2]=3$ a $X[3]=1$. Vzor ana tedy začíná na pozicích 1 a 3.
 Obecně dvěma binárními vyhledáváními najdeme první a poslední sufix začínající vzorem $\beta$. Při porovnání bereme shodu celého vzoru jako rovnost. Cena jednoho porovnání je $O(\lvert\beta\rvert)$, vypsání $p$ výskytů tedy stojí celkem $O(\lvert\beta\rvert\log(n+1)+p)$.
 **Nejdelší opakovaný podřetězec.** Stačí najít maximum v $L$. Každý společný prefix dvou sufixů sdílejí i všechny sufixy mezi nimi, proto jej zachytí některá sousední dvojice. Naopak každé kladné $L[j]$ dokládá dva výskyty. V příkladu je maximem 3 a výsledkem ana. Průchod stojí $O(n)$.
+%doplnky
 # Shrnutí
 |Úloha|Čas
 |Zdvojování a stabilní třídění dvojic|$O(n\log n)$
