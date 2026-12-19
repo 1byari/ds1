@@ -4,7 +4,10 @@ Multiply-mod-prime a konstrukce k-nezávislého systému
 %hash
 # Afinní funkce nad prvočíselným tělesem
 %06:9-12
-## Podrobný výpočet
+## Jak najít jedinou funkci pro dva předepsané výsledky
+Počítejme modulo 7. Pro vstupy 1 a 3 chceme výstupy 4 a 1. Dostaneme $a+b=4$ a $3a+b=1$ v tělese. Odečtením první rovnice od druhé zbude $2a=-3=4$. Inverzí dvojky je čtyřka, protože $2\cdot4=8\equiv1$. Tedy $a=4\cdot4\bmod7=2$ a $b=2$.
+Kontrola dává $2\cdot1+2=4$ a $2\cdot3+2=8\equiv1$. Z celkem 49 stejně pravděpodobných dvojic koeficientů vyhovuje právě jedna. Prvočíselné modulo zaručuje, že se při dělení nenulovým rozdílem vstupů nezasekneme.
+## Řešení soustavy pro libovolné dva vstupy
 Pro různé vstupy $x_1,x_2$ a předepsané výsledky $y_1,y_2$ řešíme soustavu v tělese $\mathrm{GF}(p)=\mathbb Z_p$.
 : ax_1+b&=y_1,
 : ax_2+b&=y_2.
@@ -17,7 +20,9 @@ Dosazením do druhé rovnice ověříme existenci řešení. Předchozí úpravy
 Každá dvojice výsledků má tedy právě jeden vzor mezi $p^2$ dvojicemi parametrů. Pravděpodobnost je $1/p^2$. Stejné výsledky odpovídají $p$ dvojicím na diagonále, takže pravděpodobnost kolize je $1/p$.
 # Co změní druhé modulo
 %06:13-14
-## Podrobný výpočet
+## Kde se ztratí rovnoměrnost
+Po redukci ze sedmi hodnot do tří přihrádek skončí 0, 3, 6 v první, 1, 4 ve druhé a 2, 5 ve třetí. První přihrádka má pravděpodobnost $3/7$, zbývající dvě po $2/7$. Pro dva různé pevné vstupy s nezávislými rovnoměrnými mezivýsledky dostáváme pravděpodobnost kolize $(3/7)^2+2(2/7)^2=17/49$. Je o trochu větší než $1/3$.
+## Kolik vzorů má jedna přihrádka
 Každý zbytek modulo $m$ má v $[p]$ nejvýše $t=\lceil p/m\rceil\le2p/m$ vzorů. Pokud $m$ nedělí $p$, jednotlivé třídy nemusí mít stejnou velikost.
 **Kolize.** Pro první mezivýsledek je $p$ možností a pro druhý nejvýše $t$ možností se stejným zbytkem. Proto
 = P[h(x_1)=h(x_2)]\le\frac{pt}{p^2}\le\frac2m.
@@ -27,13 +32,16 @@ Výsledkem je 2-univerzální a $(2,4)$-nezávislý systém. První odhad je př
 **Proč nelze obecně zaručit 3-nezávislost.** Pro tři různé klíče a předepsané samé nuly stačí volba $a=b=0$. Její pravděpodobnost je $1/p^2$. Vezměme přípustnou posloupnost $m=p-1$ s rostoucími prvočísly. Poměr $m^3/p^2$ roste bez omezení, takže žádná pevná konstanta $c$ nezaručí mez $c/m^3$. Jde o rozvedení cvičení z přednášky pro uvedenou volbu parametrů.
 # Poly-mod-prime
 %06:17-18
-## Vysvětlení
+## Proč pro tři klíče potřebujeme tři koeficienty
+Pro $k=3$ hledáme polynom stupně nejvýše dva. Kdyby dvě různé volby koeficientů dávaly stejné hodnoty na třech různých vstupech, měl by jejich nenulový rozdíl tři kořeny. To u stupně nejvýše dva v tělese nejde. Všech $p^3$ voleb tedy dává různé trojice a možných trojic je také $p^3$. Každá se objeví právě jednou.
+Zkusme $q(x)=1+2x+3x^2$ při $x=4$ modulo 7. Začneme číslem 3, spočítáme $(3\cdot4+2)\bmod7=0$ a nakonec $(0\cdot4+1)\bmod7=1$. Není třeba ukládat mocniny argumentu.
+## Cena vyhodnocení a jednoznačnost polynomu
 Hornerovým schématem vyhodnocujeme polynom od nejvyššího koeficientu. V každém kroku dosavadní výsledek vynásobíme argumentem, přičteme další koeficient a spočteme zbytek modulo $p$.
 Vyhodnocení stojí $O(k)$ aritmetických operací, popis vyžaduje $k$ koeficientů. Počítáme v aritmetice, která provede součin a redukci korektně.
 Dva různé polynomy stupně nejvýše $k-1$ nemohou souhlasit v $k$ různých bodech. Jejich rozdíl by byl nenulový polynom s více kořeny, než je jeho stupeň. Zobrazení vektoru koeficientů na vektor hodnot je tedy prosté. Obě množiny mají $p^k$ prvků, takže je i na. Každý vektor hodnot má pravděpodobnost $p^{-k}$.
 # Redukce obecného systému
 %06:15-16
-## Podrobný výpočet
+## Jak odhadnout pravděpodobnost celé k-tice
 Pro $(k,c)$-nezávislý systém do $[r]$ připadá na zadanou výstupní $k$-tici po redukci nejvýše $\lceil r/m\rceil^k$ původních vektorů. Předpokládejme $r\ge2km$. Označme $E$ jev, že po redukci dostaneme právě zadanou $k$-tici. Každá původní možnost má pravděpodobnost nejvýše $c/r^k$. Zaokrouhlení nahoru zvětší podíl nejvýše o jedna.
 : P[E]&\le\left\lceil\frac rm\right\rceil^k\frac{c}{r^k}
 : &\le\left(\frac rm+1\right)^k\frac{c}{r^k}

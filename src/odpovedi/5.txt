@@ -2,10 +2,22 @@ Sleatorova–Tarjanova věta o LRU a OPT
 04:14-16 04:24-26 M:60-62
 04-03 04-05
 # Model stránkování
+## Co se počítá jako přenos
 Je dána konečná posloupnost požadavků $s_1,\ldots,s_k$ na stránky stejné velikosti. Je-li požadovaná stránka v keši, nastává zásah. Jinak započítáme jeden přenos a stránku načteme. Při plné keši musíme nejprve zvolit stránku k vyřazení. Uvažujeme načítání na vyžádání.
 %04:14-14|Strategie nahrazování stránek v keši
 # Věta, důsledek a důkaz
 %04:24-26
+## Jak rozdělit konkrétní posloupnost
+Zvolme $P_{\rm LRU}=3$ a $P_{\rm OPT}=2$. Obě keše začínají prázdné. Pořadí v tabulce čteme od naposledy použité stránky.
+|Požadavek|LRU po přístupu|Přenosy v úseku
+|A|A|1
+|B|B, A|2
+|A|A, B|2
+|C|C, A, B|3 · konec prvního úseku
+|A|A, C, B|0
+|D|D, A, C|1
+Druhý přístup k A nic nenačte, ale mění pořadí. Hranici určuje až třetí **přenos**, proto má první úsek čtyři požadavky. Za hranicí počítadlo vynulujeme, obsah keše zůstane.
+V každém plném úseku jsou nejméně tři různé stránky. I kdyby OPT dvě potřebné stránky už měl, jednu musí načíst. Tím dostáváme poměr nejvýše tři. Obecně může mít OPT všechny stránky posledního úseku v keši už na jeho začátku. Pak by se dělilo nulou. Proto zbytek odhadujeme samostatně pomocí sčítání.
 # Vysvětlení jednotlivých kroků důkazu
 Pro opakující se faktor zavedeme pomocné označení $\rho$. Obě kapacity ponecháme ve značení věty.
 = \rho=\frac{P_{\rm LRU}}{P_{\rm LRU}-P_{\rm OPT}}>1.

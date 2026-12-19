@@ -3,8 +3,11 @@
 03-01 03-02 03-03 03-04 03-05
 # Definice a výška
 %03:2-4
+## Jak oddělovače určují cestu
+Vrchol s $t$ syny má $t-1$ uspořádaných oddělovačů. Lze použít maxima prvních $t-1$ synovských podstromů. První oddělovač větší nebo rovný hledanému klíči určí syna. Je-li klíč větší než všechny oddělovače, použijeme posledního syna.
+Pro skupiny listů (2, 5), (7, 9) a (12, 14) jsou oddělovače 5 a 9. Při hledání 9 sestoupíme do druhé skupiny a rovnost ověříme až v listu. Při hledání 10 vstoupíme do třetí skupiny, kde zjistíme, že klíč chybí.
 %03:11-12
-## Podrobný výpočet
+## Jak z počtu listů odvodíme výšku
 Strom výšky $h\ge1$ má nejvýše $b^h$ listů a alespoň $a^{h-1}$ listů, protože pod kořenem se každá další vnitřní úroveň větví alespoň $a$-krát. Odtud $\log_b n\le h\le1+\log_a n$. Jediný list má výšku nula.
 Pro $h\ge1$ počítáme $h$ větvení na cestě. Pro dolní odhad počtu listů stačí v kořeni započítat jedinou větev. Z obou stran pak logaritmujeme s jiným základem.
 : n\le b^h&\ \Longrightarrow\ \log_b n\le h,
@@ -12,12 +15,20 @@ Pro $h\ge1$ počítáme $h$ větvení na cestě. Pro dolní odhad počtu listů 
 Oba logaritmy jsou rostoucí, neboť $b\ge a>1$.
 # Vyhledání a vložení
 %03:5-7
-## Vysvětlení
+## INSERT krok za krokem pro (2,4)-strom
+Uvažujme vrchol $v$ s listy 2, 4, 8, 10. Po vložení 6 má pět synů, tedy o jednoho víc, než dovoluje $b=4$.
+**Proč vzniká nový otec?** Jen při štěpení kořene chybí místo, kam předat oddělovač. Jinak použijeme stávajícího otce $u$.
+**Co se přesune?** Doprava odejdou dva nejpravější listy 8, 10. Potřebují jediný vnitřní oddělovač 8. Vlevo zůstanou 2, 4, 6 s oddělovači 2, 4. Maximum levé části 6 vystoupí do otce. List 6 tím nezmizí.
+**Proč na konci měníme $v$ na $u$?** Obě části už vyhovují. Právě otec získal nového syna, takže další přetečení hledáme o úroveň výš.
+## Cena hledání a velikosti po štěpení
 FIND vybere syna binárním vyhledáváním mezi oddělovači a v listu ověří rovnost. Cena je $O((1+\log_a n)\log b)$. Pro $b$ polynomiální v $a$ a $n\ge a$ je to $O(\log n)$.
 Menší polovina má $\lfloor(b+1)/2\rfloor\ge a$ synů. Ani větší nepřekročí $b$. Přetečení se tedy může přenést jen do otce. Rozdělení kořene zvětší hloubku všech listů o jedna.
 # Mazání a oprava podtečení
 %03:8-10
-## Vysvětlení
+## DELETE při stejném minimu dvou synů
+Po smazání 2 ze skupiny (2, 4) zůstane jediný list 4. Má-li soused (6, 8, 10) rezervu, převedeme jeho nejbližší list 6. Vznikne (4, 6) a (8, 10). Oddělovač mezi skupinami se při použití maxim změní na 6.
+Kdyby měl soused jen (6, 8), po půjčení by sám porušoval minimum. Sloučíme tedy listy do (4, 6, 8). Otec ztratil syna. Je-li kořenem a zůstává mu jen tato skupina, zkrátíme všechny cesty o jednu úroveň. Jinak kontrolujeme počet synů otce.
+## Jak se změní oddělovače
 **Přesun.** Má-li sourozenec více než $a$ synů, převedeme k podteklému vrcholu krajního syna přiléhajícího ke společné hranici. Oba vrcholy jsou nyní přípustné. Opravíme oddělovače uvnitř obou vrcholů i v otci.
 **Sloučení.** Má-li sourozenec právě $a$ synů, spojíme oba seznamy. Výsledných $2a-1$ synů se vejde, neboť $2a-1\le b$. Otec ztratí jednoho syna a jeden oddělovač. Pokračujeme v otci. Zbývá-li kořeni jediný syn, stane se tento syn kořenem. Smazáním posledního prvku vznikne prázdný strom.
 # Cena změn
@@ -36,13 +47,13 @@ Každý vnitřní vrchol má alespoň dva syny. Při $v$ vnitřních vrcholech m
 
 # Červeno-černý strom a ekvivalence
 %03:20-24
-## Vysvětlení
+## Převod mezi oběma reprezentacemi
 Sloučíme každý černý vnitřní vrchol s jeho červenými syny. Nula, jeden nebo dva červení synové dávají skupinu s jedním, dvěma nebo třemi klíči a dvěma, třemi nebo čtyřmi výstupy. Stejná černá výška znamená stejnou hloubku vnějších listů. V opačném směru rozložíme vícenásobný vrchol na černý vrchol a případné červené syny při zachování pořadí.
 Korespondence se týká větvení a oddělovacích klíčů. V listové variantě z úvodu jsou vlastní záznamy v listech. V červeno-černé reprezentaci jsou v reálných vrcholech. Mezi dvěma černými vrcholy je nejvýše jeden červený. Výška je tedy nejvýše dvojnásobkem výšky odpovídajícího stromu až na konstantu. FIND, INSERT i DELETE stojí $O(\log n)$.
 # Paralelní přístup
 %03:13-13
 %03:18-19
-## Vysvětlení
+## Kdy může proces uvolnit zámek
 Oprava zdola nahoru se může vrátit až do kořene. Pro $b\ge2a$ proto měníme vrcholy preventivně při sestupu. Před vložením rozdělíme plný vrchol s $b$ syny. Obě části mají alespoň $a$ synů a v již ošetřeném otci je místo. Před mazáním zajistíme, aby cílový syn měl více než minimum. Půjčíme mu syna, nebo spojíme dva minimální vrcholy. Výsledek má $2a\le b$ synů.
 **Předávání zámků.** Proces zamkne kořen, vybere a zamkne syna, případně pod ochranou otce provede místní opravu. Jakmile další postup nemůže změnit otce, uvolní jej a pokračuje níže. Jiný proces může mezitím pracovat v jiné větvi. Při opravách se sourozenci je třeba dodržet společné pořadí zámků, například zleva doprava. Přístup shora dolů odstraňuje potřebu opětovně zamykat předky. Čekání na zámek se do sekvenčního odhadu nezapočítává.
 %doplnky

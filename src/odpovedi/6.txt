@@ -4,10 +4,17 @@ Sufixové pole, LCP a jejich konstrukce
 # Definice a indexování
 %05:3-4
 %05:7-10
+## Jak číst X, R a L bez záměny indexů
+Na slově **banana** si vyberme pozici 3, kde začíná **ana**. Chceme-li znát pořadí tohoto sufixu, použijeme $R[3]=2$. Obrácenou otázku „kde začíná sufix na druhé pozici při číslování od nuly“ zodpoví $X[2]=3$.
+Následníka najdeme posunem v **pořadí**. Dostaneme $X[2+1]=1$, tedy **anana**. Oba sufixy začínají třemi stejnými znaky. Zapíšeme proto $L[2]=3$. Posun na pozici $3+1$ v textu by nás místo toho zavedl k **na**.
+V komprimovaném sufixovém stromu seřazeném podle znaků je $L[j]$ znaková hloubka nejnižšího společného předka příslušných sousedních listů. Délka cesty se měří počtem znaků na hranách.
 # Konstrukce zdvojováním
 %05:11-13
 %05:18-21
-## Vysvětlení
+## Proč stačí seřadit dvojice čísel
+Označme $R_k[i]$ počet pozic s lexikograficky menším prefixem délky $k$ než má sufix na pozici $i$. Krátké sufixy doplňujeme nejmenším symbolem. Shodné prefixy musí získat stejnou hodnost. Pro $k=1$ stačí setřídit znaky včetně koncového symbolu.
+Na pozicích 1 a 3 ve slově banana čteme stejnou dvojici znaků **an**. Při přechodu z délky dva na čtyři se podíváme ještě na pozice 3 a 5. Zde porovnáváme **an** a **a** doplněné koncovým symbolem. Kratší pokračování je menší, proto **ana** předchází **anana**. Ke stejnému rozhodnutí stačí dvě už spočítané hodnosti bez dalšího čtení čtyř znaků.
+## Jak se počítá nová hodnost
 Označme doplněný prefix délky $k$ na pozici $i$ jako $P_k(i)$. Tečka značí zřetězení. Přechod vychází z rozkladu
 = P_{2k}(i)=P_k(i)\cdot P_k(i+k).
 Pro pomocnou dvojici $D_i=(R_k[i],R_k[i+k])$ tak po setřídění platí
@@ -18,7 +25,12 @@ K dvojici můžeme při třídění připojit původní pozici. Při porovnává
 Po dosažení $k\ge n$ jsou všechny sufixy rozlišeny. První třídění porovnáváním stojí $O(n\log n)$. V dalších kolech jsou obě složky v rozsahu od nuly do $n$. Dva stabilní průchody přihrádkovým tříděním stojí $O(n)$ na kolo. Máme $O(\log n)$ kol a přepisujeme pole lineární velikosti. Celkový čas je $O(n\log n)$, paměť $O(n)$.
 # Lineární konstrukce LCP
 %05:14-17
-## Vysvětlení
+## Kasaiův cyklus po řádcích
+**Vnější cyklus.** Proměnná $i$ prochází text. Hodnota $R[i]$ určuje, na který řádek setříděného pole budeme zapisovat.
+**Zkrácení shody.** Při přechodu z **ana** na **na** odpadne první znak. Z dosavadních tří shodných znaků proto můžeme rovnou započítat dva. Maximum s nulou brání záporné délce.
+**Volba souseda.** Příkaz s $X$ přepočítá následující pořadí na skutečnou pozici $j$ v textu. Při implementaci bez pomocného koncového záznamu musíme ošetřit $R[i]=n$ zvlášť. Poslední sufix nemá následníka, proto v tomto kroku vynulujeme délku a přeskočíme porovnání.
+**Vnitřní cyklus.** Kontroly mezí chrání obě čtení. Délka $l$ ukazuje rovnou na první neověřenou dvojici znaků. Každá shoda ji zvětší o jednu. Po první neshodě nebo na konci slova uložíme délku podle pořadí, nikoli podle pozice v textu.
+## Proč je předchozí shoda dolní mezí
 Přímé porovnávání každé sousední dvojice od začátku může stát $\Theta(n^2)$ pro slovo tvořené jedním opakovaným znakem. Kasaiův algoritmus zpracovává sufixy podle pozic ve slově.
 Podívejme se podrobněji na případ, kdy mají sousední sufixy alespoň dva společné znaky.
 Předpokládejme $L[R[i]]\ge2$ a položme $S_i=\alpha[i:]$, $j=X[R[i]+1]$. Oba sufixy začínají stejným znakem. Jeho odebráním zachováme ostré pořadí a zkrátíme společný prefix právě o jedna.

@@ -36,3 +36,5 @@ Rozšíření jednotlivých odpovědí jsou v `src/odpovedi/doplnky`. Po výklad
 Řádek `%02:6-7` vloží celé strany 6 a 7 z kapitoly 2 včetně obrázků, vzorců a poznámek. Pro jediný rámeček použijte například `%04:14-14|Strategie nahrazování stránek v keši`. Generátor přebírá HTML přímo ze souborů kapitol 1–9 v `src/docs`. Formální pasáže upravujte pouze u zdroje. Vlastní vysvětlení a mezivýpočty pište odděleně pod příslušnou pasáž.
 
 Značka `%hash` vkládá společný úvod otázek 7–10, značka `%doplnky` určuje místo pro rozšíření výkladu. Otázka 12 vychází z jiného pramene.
+
+V odpovědích označte samostatný rozbor řádkem `## Název rozboru`. Pod nadpisem `#` zůstávají úryvky ze skript a formální rámečky viditelné v obou režimech. Oddíl bez úryvku či rámečku slouží jako doplňující výklad. Volby Stručně a Podrobně ovládají pouze výklad na dané stránce. Otázky k procvičení se ovládají samostatně.

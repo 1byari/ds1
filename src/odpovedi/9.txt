@@ -15,12 +15,21 @@ Opačná implikace neplatí. Pevně nastavme $h(0)=0$ a $h(1)=1$ pro $m\ge2$, os
 **Velikost systému.** Pro pevnou funkci ze systému předepišme její hodnoty na $k$ klíčích. Pravděpodobnost zásahu je alespoň $1/|\mathcal H|$, tedy $|\mathcal H|\ge m^k/c$. Identifikace funkce vyžaduje alespoň $k\log_2m-\log_2c$ bitů.
 # Operace v otevřené tabulce
 %07:12-14
-## Vysvětlení
+## Jak hledání přejde přes konec tabulky
+V každé přihrádce je nejvýše jeden prvek. Pro klíč $x$ zkoušíme cyklicky $(h(x)+i)\bmod m$ pro $i=0,1,\ldots$. Základní invariant říká, že mezi domovskou a skutečnou pozicí uloženého klíče neleží nikdy nepoužitá volná přihrádka.
+Mějme $m=7$. Klíče A, B, C mají domovské pozice 5, 5, 6. A obsadí 5, B zkusí 5 a obsadí 6, C pokračuje ze 6 na 0. Při hledání B kontrolujeme nejprve A a pak B.
+## Dvě možnosti po smazání A
+**Se značkou.** Na pozici 5 necháme značku. Hledání B přes ni pokračuje. Při vkládání si první značku pamatujeme, ale nejprve ověříme, zda už klíč neleží dál. Jinak bychom mohli vytvořit druhou kopii B.
+**Bez značky.** B přemístíme ze 6 na 5, protože 5 leží na jeho cestě. Mezera je nyní na 6. Přesuneme C z 0 na 6. Pozice 1 je volná, proto končíme. C nyní najdeme jediným čtením. Kdyby měl C domov přímo na 0, přesun na 6 by byl chybou.
+## Kdy značka prodlužuje hledání
 DELETE může zanechat značku. Hledání ji musí překročit, jinak by se vzdálenější klíč mohl jevit jako nepřítomný. Druhá možnost prochází zbytek souvislého úseku a přesouvá zpět ty klíče, jejichž cesta vede přes vzniklou mezeru. Značky se započítávají do obsazení, dokud je neodstraníme přestavbou.
 %doplnky
 # Analýza pro plně náhodnou funkci
 %07:15-16
-## Podrobný výpočet
+## Proč nestačí počítat kolize na jediné pozici
+Hledáme od pozice 5. Jestliže klíče s domovem 4 obsadily místa 4, 5 a 6, musíme přes ně projít, i kdyby žádný klíč neměl domov na 5. Proto v důkazu sledujeme **celý interval**.
+Při polovičním zaplnění očekáváme v pevném intervalu deseti přihrádek pět domovských adres. Jestliže souvislý obsazený úsek začíná hned za prázdným místem, žádný jeho klíč nemohl toto prázdné místo při vkládání překročit. Deset obsazených míst tedy vyžaduje alespoň deset domovských adres uvnitř úseku. Právě tuto odchylku od průměru odhadujeme.
+## Od indikátorů k exponenciální mezi
 Analyzujme tabulku vytvořenou vložením pevné množiny bez značek. Pro cyklický interval $T$ délky $t$ nechť $X$ počítá klíče, jejichž **domovská** pozice padne do $T$. Označme indikátory zásahu do $T$ jako $X_i$ a pravděpodobnost přesně $t$ zásahů jako $p_t$.
 : X&=\sum_{i=1}^{n}X_i,
 : p_t&=P[X=t]\le P[X\ge t].

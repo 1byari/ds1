@@ -1,2 +1,10 @@
 # Univerzalita a nezávislost
 %06:2-8
+## Co je náhodné a na co se ptáme
+Klíče z univerza $U$ si předem pevně zvolíme. Náhodně vybíráme **jednu funkci** $h$ pro celou tabulku s $m$ přihrádkami. Kdybychom při každém dotazu losovali znovu, uložený klíč bychom nemuseli najít.
+Pro dvě různé hodnoty $x,y$ a čtyři přihrádky napišme všechny dvojice výsledků do čtverce $4\times4$. Při silné 2-nezávislosti má každé políčko pravděpodobnost $1/16$.
+|Otázka|Která políčka počítáme|Pravděpodobnost
+|Padne dvojice (1, 3)?|Jediné políčko|$1/16$
+|Padne dvojice (2, 2)?|Jediné políčko na diagonále|$1/16$
+|Nastane kolize?|Celá diagonála|$4/16=1/4$
+Univerzalita omezuje součet na diagonále. Z něj samotného nezjistíme, jak je pravděpodobnost rozdělena mezi ostatní políčka. Například pro univerzum dvou klíčů je můžeme vždy poslat na 0 a 1. Ke kolizi nikdy nedojde, ale dvojice (0, 1) je jistá.

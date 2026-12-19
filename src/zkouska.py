@@ -104,8 +104,36 @@ def render(txt):
    out.append(f'<figure class="ukazka"><a class="original colour" href="{path}"><img src="{path}" alt="{E(desc)}"></a><figcaption>{E(desc)} · L{pic[:2]}, s. {int(pic[3:5])}</figcaption></figure>')
   else:out.append('<p>'+line(l)+'</p>')
  return out
+def study_blocks(txt):
+ # Původní pasáže stojí vždy mimo rozbalovací výklad.
+ for part in re.split(r'(?m)(?=^# )',txt):
+  if not part.strip():continue
+  rows=part.strip().splitlines()
+  heading=rows.pop(0)[2:] if rows[0].startswith('# ') else ''
+  core=any(l.startswith(('%','!','@')) for l in rows)
+  if core and heading:yield '## '+heading
+  label=heading if not core else 'Souvislosti'
+  body=[]
+  def explanation():
+   if body:
+    content=''.join(body)
+    yield f'<details class="vyklad" open><summary><span>Výklad</span> {E(label)}</summary><div class="rozbor">{content}</div></details>'
+  for item in render('\n'.join(rows)):
+   if item.startswith('### '):
+    yield from explanation()
+    body=[]
+    label=item[4:]
+   elif item.startswith(('<section>', '<div class="meta">','<div class="box ')):
+    yield from explanation()
+    body=[]
+    yield item
+    label='Vysvětlení'
+   else:
+    body.append(item)
+  yield from explanation()
+
 questions=(S/'otazky.txt').read_text().splitlines();assert len(questions)==12
-index=['# 10 Zkouškové otázky','<span class="meta">NTIN066 · Zimní semestr 2026/27 · <a href="pdf/exam.pdf">Původní zadání všech 12 otázek (PDF)</a></span>','Otázky jsou seřazeny podle zkušebních listů Jiřího Finka. Každá odpověď obsahuje celé zadání a odkazy na podklady. V otázkách 1–11 jsou původní pasáže ze skript označeny odkazem na kapitolu. Výklad, mezivýpočty a odpovědi k procvičení jsou doplňující. Číslo stránky označuje fyzickou stránku PDF. U poslední otázky vychází výklad z poznámek Martina Mareše.']
+index=['# 10 Zkouškové otázky','<span class="meta">NTIN066 · Zimní semestr 2026/27 · <a href="pdf/exam.pdf">Původní zadání všech 12 otázek (PDF)</a></span>','Otázky jsou seřazeny podle zkušebních listů Jiřího Finka. Každá odpověď obsahuje celé zadání a odkazy na podklady. V otázkách 1–11 jsou původní pasáže ze skript označeny odkazem na kapitolu. Volba Stručně sbalí doplňující výklad, volba Podrobně otevře všechny rozbory a příklady. Každý rozbor lze otevřít i samostatně. Číslo stránky označuje fyzickou stránku PDF. U poslední otázky vychází výklad z poznámek Martina Mareše.']
 def supplement(i):
  path=S/'doplnky'/f'{i}.txt'
  body,*items=path.read_text().strip().split('\n?')
@@ -137,7 +165,8 @@ for i,q in enumerate(questions,1):
   txt=txt.replace('%hash',(S/'hash.txt').read_text().strip())
   assert txt.count('%doplnky')==1
   txt=txt.replace('%doplnky',body)
- md+=render(txt)
+ md.append('<div class="rezim" hidden role="group" aria-label="Rozsah výkladu"><span>Režim čtení</span><button type="button" aria-pressed="false">Stručně</button><button type="button" aria-pressed="true">Podrobně</button></div>')
+ md.extend(study_blocks(txt))
  md+=['## Doplňující otázky a odpovědi {#doplnujici}', '<div class="trenink"><span>Otázky k procvičení podle uvedených pramenů. Nejprve zkuste odpovědět zpaměti.</span><button hidden type="button" class="vse">Rozbalit vše</button></div>']
  md+=answers
  md+=['## Prameny a související výklad']

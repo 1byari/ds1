@@ -4,9 +4,13 @@ Tabulkové a kukačkové hešování, separované řetězce
 %hash
 # Tabulkové hešování
 %07:2-4
+## Jak ze dvou částí složit adresu
+Předpokládejme $u=2^w$, $m=2^l$ a $d\ge2$ dělí $w$. Klíč rozložíme na $d$ částí $x^1,\ldots,x^d$ po $w/d$ bitech. Pro každou část vytvoříme vlastní tabulku nezávislých rovnoměrných $l$-bitových čísel. Všechny položky ve všech tabulkách jsou nezávislé.
+Operace $\oplus$ je bitový XOR. Připravíme $d\,2^{w/d}$ náhodných položek. Výpočet vyžaduje $d$ přístupů a $d-1$ operací XOR, tedy konstantní čas pro pevné $d$.
+Rozdělme 1101 na 11 a 01. V první tabulce čteme řádek 3, ve druhé řádek 1. Dostaneme-li 101 a 011, výsledkem je 110, tedy přihrádka 6. Prostřední bit je jedna, protože se vstupní bity liší. Poslední je nula, protože obě jedničky se při XOR vyruší.
 # Přesná síla nezávislosti
 %07:5-7
-## Vysvětlení
+## Proč tři klíče vyjdou a čtyři už ne
 **Dva klíče.** Najdeme souřadnici, v níž se liší. Zafixujeme všechny tabulkové položky kromě dvou různých buněk této souřadnice, které klíče používají. Každý výsledek je XOR pevné hodnoty s jednou nezávislou rovnoměrnou hodnotou. Libovolná dvojice tedy nastane s pravděpodobností $1/m^2$.
 U klíčů $x_1,x_2$ rozlišujeme index klíče dole a index části nahoře. Zvolme $i$ tak, aby $x_1^i\ne x_2^i$. Funkce $h_i$ vynechává právě $i$-tou tabulku.
 = h_i(x)=\bigoplus_{j\ne i}T_j(x^j).
@@ -22,12 +26,23 @@ Přičteme pomocí XOR první tři hodnoty na obou stranách. Každá dvojice sh
 Pro první tři předepsané výstupy zvolíme čtvrtý jako jejich XOR. Pravděpodobnost této čtveřice je $1/m^3$, což pro $m>c$ převyšuje $c/m^4$. Systém tedy není ani 4-nezávislý s konstantním faktorem.
 # Kukačkové hešování
 %07:8-11
-## Vysvětlení
+## Který klíč po výměně držíme v ruce
+Představme si klíče A s pozicemi (1, 4), B s pozicemi (4, 6) a nový C s pozicemi (1, 5). Na pozici 1 leží A, na 4 leží B a pozice 6 je volná.
+|Krok|Klíč v ruce před krokem|Kam zapisujeme|Další krok
+|1|C|1|Vytlačíme A, zkusíme jeho pozici 4.
+|2|A|4|Vytlačíme B, zkusíme jeho pozici 6.
+|3|B|6|Volno, končíme.
+**Proč testujeme pozici až po výměně?** Proměnná $x$ už označuje vytlačený klíč. Pokud je právě navštívená pozice jeho první možností, pokračujeme druhou. Jinak pokračujeme první. Pozice 5 patří C a při přesouvání A nám nepomůže.
+**Proč má cyklus limit?** Při opakování stejných přesunů bychom mohli běžet stále dokola. Po vyčerpání limitu přestavíme tabulku s novými funkcemi. Poslední INSERT se týká právě klíče v ruce, který ještě v tabulce není.
+## Cena přestavby tabulky
 Po výměně je nově uložený klíč na dovolené pozici. V ruce zůstává jediný vytlačený klíč, pro nějž zkoušíme druhou pozici. Opakování může vytvořit cyklus. Při rehash() případně zvětšíme tabulku a obnovíme její obsah. Poslední vytlačený prvek není v tabulce, proto jej vložíme samostatným voláním INSERT(x).
 Při lineární velikosti tabulky stojí jedna kompletní obnova v očekávání lineární práci za příslušných předpokladů. Samostatné vložení proto nemá konstantní záruku v nejhorším případě. Pro tabulkové hešování uvádí přednáška stejný výsledek na základě jeho zvláštních vlastností. Ze samotné 3-nezávislosti neplyne.
 # Separované řetězce
 %08:2-5
-## Podrobný výpočet
+## Jak dlouhý seznam projdeme
+Přihrádka $j$ obsahuje seznam všech $y\in S$ s $h(y)=j$. FIND prochází jediný seznam. INSERT po případné kontrole duplicity přidá položku a DELETE nalezenou položku odpojí.
+Pro jeden uložený klíč a sedm dalších v osmi přihrádkách přispěje samotný hledaný klíč jedničkou. Každý další při 1-univerzalitě přispěje v průměru nejvýše $1/8$. Střední délka příslušného seznamu je nejvýše $1+7/8$. K součtu středních hodnot nepotřebujeme nezávislost jednotlivých kolizí.
+## Součet příspěvků jednotlivých klíčů
 Pro pevné $x$ počítejme příspěvek každého $y\ne x$ indikátorem rovnosti hešů. Samotné $x$ přispívá nejvýše jedničkou. Použijeme linearitu střední hodnoty. Nechť $I_y$ je jedna při kolizi $y$ s $x$ a nula jinak. Označme $S'=S\setminus\{x\}$ a délku prohledávaného řetězce $L$.
 : L&=\mathbf{1}_{x\in S}+\sum_{y\in S'} I_y,
 : E[L]&=\mathbf{1}_{x\in S}+\sum_{y\in S'}E[I_y]

@@ -3,7 +3,10 @@ Dynamické pole a BB[α]-stromy
 01-04 01-05 01-06
 # Dynamické pole a agregovaná metoda
 %01:17-18
-## Vysvětlení
+## Co se kopíruje a kdy
+Písmenem $n$ počítáme uložené prvky, písmenem $p$ všechna místa v poli. Test kapacity probíhá **před** změnou počtu prvků. Při vkládání do plného pole nejprve přeneseme staré prvky a teprve na další místo zapíšeme nový. Při mazání ze čtvrtinově zaplněného pole nejprve přeneseme i prvek, který vzápětí smažeme.
+Zkuste si $n=4,p=16$. Přeneseme čtyři prvky do osmi míst a jeden odebereme. Zbývají tři prvky. Kdybychom nejdřív mazali, počítali bychom jen tři kopie a v následujícím důkazu by nám neseděly indexy.
+## Proč pole nepůlíme při polovičním zaplnění
 Sledujme $k$ operací nad polem s počátečním počtem prvků $n_0$.
 Po realokaci před vlastní změnou počtu prvků je pole zaplněno z poloviny. Kdybychom pole půlili již při polovičním zaplnění, bylo by bezprostředně po realokaci plné. Střídání vkládání a mazání poblíž této hranice by mohlo opakovaně vyvolat lineární kopírování.
 ## 1. Rozdělení posloupnosti
@@ -32,6 +35,15 @@ Kromě kopírování vykonáme při každé operaci jen test kapacity, zápis ne
 * T_{\mathrm{celkem}}=O(k)+O(n_0+2k)=O(n_0+k).
 # Potenciální metoda
 %01:19-20
+## Proč spoříme dvě jednotky při vložení a jednu při mazání
+V poloprázdném poli máme čas spořit v obou směrech. Ze čtyř prvků se k osmi dostaneme čtyřmi vloženími, ale na zvětšení budeme potřebovat osm kopií. Na každé vložení proto připadají dvě. Ke dvěma prvkům se dostaneme dvěma odebráními. Na zmenšení budou potřeba dvě kopie, takže stačí jedna jednotka za odebrání.
+|Stav|$n$|$p$|Rezerva $\Phi$
+|Výchozí stav|4|8|0
+|Po jednom vložení|5|8|2
+|Po dalších třech|8|8|8
+|Po kopírování před devátým zápisem|8|16|0
+|Po devátém zápisu|9|16|2
+Předposlední řádek je mezistav. Deváté vložení zabere osm kopií, ale rezerva za celou operaci klesne z osmi na dvě. Účtujeme tedy $8+(2-8)=2$ jednotky za kopírování.
 ## 1. Od požadovaných hodnot k definici
 Potenciál měří rezervu na budoucí kopírování. Uvažujme pevné $p$ a měňme $n$. Před zvětšením potřebujeme zaplatit $p$ kopií, před zmenšením $p/4$ kopií. Po realokaci je potřebná rezerva nulová. Graf tedy povedeme třemi body.
 |Zaplnění|Počet prvků $n$|Požadovaná hodnota $\Phi$
@@ -106,9 +118,12 @@ Při startu z prázdného pole vydělíme celkový čas počtem operací. Pro li
 * \frac{T_{\mathrm{celkem}}}{k}\le a+2b+O(1/k)=O(1).
 # Váhově vyvážený strom
 %01:21-23
+## Proč je cesta krátká
+V levém podstromu jsou menší a v pravém větší klíče. FIND porovnává hledaný klíč s aktuálním a sestupuje do jediného syna. V hloubce $i$ je velikost nejvýše $\alpha^i n$, neboť každý sestup ji zmenší alespoň příslušným poměrem. Neprázdný podstrom má velikost alespoň jedna, tedy $i\le\log_{1/\alpha}n$. Spolu s dolní mezí pro výšku binárního stromu dostáváme $\Theta(\log n)$.
+Zvolme $\alpha=2/3$. Podstrom s devíti vrcholy smí mít syna velikosti šest. Přidáme-li pod něj jeden list, dostaneme sedm z deseti. Protože $7>20/3$, je potřeba oprava. Při přestavbě vybereme prostřední klíč a zbylých devět rozdělíme na čtyři a pět. Obě části mají rezervu pro další změny.
 # Konstrukce a změny
 %01:24-25
-## Vysvětlení
+## Který podstrom přestavět
 **BUILD.** Ze setříděného pole vybereme prostřední prvek za kořen a rekurzivně postavíme strom nad oběma částmi. Každý vrchol zpracujeme jednou, včetně výpočtu velikosti ze synů. Práce je $O(n)$ a velikosti sourozeneckých podstromů se liší nejvýše o jedna.
 **INSERT a DELETE.** Vložíme list jako v běžném BVS. Při mazání vrcholu se dvěma syny jeho prvek nahradíme následníkem a fyzicky odstraníme následníka, který již nemá levého syna. Na změněné cestě upravíme velikosti. Postačí přebudovat podstrom nejvýše položeného porušení, neboť obsahuje i všechna níže položená porušení. Nad ním se velikost přebudováním nezmění.
 # Cena přebudování
@@ -121,7 +136,7 @@ V posledním kroku dělíme kladným číslem $1+\alpha$. Čitatel je kladný pr
 Pro pevné $\alpha$ je to $\Omega(s)$ změn. Nová velikost je nejvýše $s+t=O(t)$, takže lineární přestavba stojí v přepočtu konstantu na změnu v daném podstromu. Jedna operace mění jen $O(\log n)$ podstromů.
 # Potenciál BB[α]-stromu
 %01:26-27
-## Podrobný výpočet
+## Rozdíl velikostí a pokles potenciálu
 Pro přehlednost zapíšeme potenciál ze snímku L01, s. 26, samostatně. Pro rozdíl velikostí $D_u$ a příspěvek $\Phi(u)$ platí
 = D_u=|s_{l(u)}-s_{r(u)}|,\qquad\Phi=\sum_u\Phi(u).
 * \Phi(u)=\begin{cases}0&|s_{l(u)}-s_{r(u)}|\le1,\\|s_{l(u)}-s_{r(u)}|&\text{jinak}.\end{cases}
