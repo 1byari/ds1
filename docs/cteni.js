@@ -13,31 +13,13 @@ document.addEventListener("click", e=>{
  d.showModal()
 })
 
-const ustni = Array.from(document.querySelectorAll("details.ustni"))
-const vse = document.querySelector(".trenink .vse")
-if (vse && ustni.length) {
-  function aktualizovat() {
-    vse.textContent = ustni.every(el => el.open) ? "Sbalit vše" : "Rozbalit vše"
-  }
-  vse.hidden = false
-  vse.addEventListener("click", () => {
-    const otevrit = !ustni.every(el => el.open)
-    ustni.forEach(el => { el.open = otevrit })
-    aktualizovat()
-  })
-  ustni.forEach(el => el.addEventListener("toggle", aktualizovat))
-  function otevritOdkaz() {
-    const selected = document.getElementById(location.hash.slice(1))
-    if (ustni.includes(selected)) selected.open = true
-  }
-  otevritOdkaz()
-  window.addEventListener("hashchange", otevritOdkaz)
-  let predTiskem = []
-  window.addEventListener("beforeprint", () => {
-    predTiskem = ustni.map(el => el.open)
-    ustni.forEach(el => { el.open = true })
-  })
-  window.addEventListener("afterprint", () => {
-    ustni.forEach((el,i) => { el.open = predTiskem[i] })
-  })
-}
+// Při tisku zahrneme i poznámky z přednášek, pak obnovíme čtenářův výběr.
+const poznamky = document.querySelectorAll(".osnova ~ details")
+let zavrene = []
+window.addEventListener("beforeprint", () => {
+  zavrene = Array.from(poznamky).filter(el => !el.open)
+  zavrene.forEach(el => { el.open = true })
+})
+window.addEventListener("afterprint", () => {
+  zavrene.forEach(el => { el.open = false })
+})

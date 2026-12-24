@@ -2,40 +2,70 @@
 .zklink span,.md-typeset .prameny{font:14px/1.65 system-ui,sans-serif}
 .md-typeset .examrow{padding:1em 0}.examrow small{font-size:14px;margin-top:.4em;opacity:.94}
 .box.zadani .label{background:#4051b5;color:white}.box.zadani .copy{font-weight:500}
-.rovnice,.prehled{max-width:100%;overflow-x:auto;margin:1em 0;padding:.3em 0}
-.rovnice math{font-size:1.12em;width:max-content;min-width:100%;padding:.4em .15em}
-.md-typeset .prehled table:not([class]){display:table;width:100%;font-size:14px;line-height:1.55}
-.md-typeset .prehled :is(th,td){vertical-align:middle;padding:.68em .85em!important}
-.md-typeset .prehled th{background:var(--md-code-bg-color)}
-.md-typeset .ukazka{width:100%;margin:1.3em 0}.md-typeset .ukazka figcaption{font:14px/1.5 system-ui;max-width:96%;margin:.5em auto}
-.md-typeset .box.alg .copy{padding:0}.md-typeset .box.alg pre{margin:0}.md-typeset .box.alg pre>code{padding:15px;font-size:14px;line-height:1.6}
-.md-typeset .box .copy,.md-typeset p{overflow-wrap:anywhere}
-.md-typeset p math,.md-typeset td math{max-width:100%;vertical-align:baseline}
-@media print{.md-typeset .box,.md-typeset .prehled,.md-typeset .rovnice{break-inside:avoid}.md-typeset .alg pre>code{white-space:pre-wrap}}
-.md-typeset a.naotazky,.md-typeset .cvicit,.md-typeset .doklad{display:inline-block;font:500 14px/1.5 system-ui,sans-serif;margin:8px 0 0}
-.md-typeset .trenink{display:flex;align-items:center;justify-content:space-between;gap:14px;font:14px/1.55 system-ui,sans-serif;margin:0 0 22px}
-.trenink button{flex:none;padding:7px 12px;color:var(--md-typeset-a-color);border:1px solid currentColor;border-radius:6px;cursor:pointer}
-.md-typeset details.ustni{margin:10px 0;padding:0;scroll-margin-top:85px}
-.md-typeset details.ustni summary{display:grid;grid-template-columns:2em 1fr 1.1em;align-items:baseline;gap:6px;font-size:16px;line-height:1.55;color:var(--md-default-fg-color);padding:13px 15px;margin:0}
-.md-typeset details.ustni summary:before{display:none}
-.md-typeset details.ustni summary:after{display:block;position:static;mask:none;background:none;content:"＋";color:var(--md-typeset-a-color);transform:none}
-.md-typeset details.ustni[open] summary:after{content:"−"}
-.ustni .cislo{font:500 14px/1.5 system-ui;color:var(--md-typeset-a-color)}
-.md-typeset .ustni[open]{border-color:var(--md-typeset-a-color)}
-.ustni .reseni{padding:14px 18px;font:16px/1.7 "Noto Serif",Georgia,serif}
-.md-typeset .reseni p{margin:0}.md-typeset .reseni .doklad{margin-top:12px}
-@media(max-width:600px){.md-typeset .trenink{align-items:flex-start;flex-direction:column}.md-typeset details.ustni summary{font-size:15px;grid-template-columns:1.55em 1fr 1em;padding:12px 10px}.ustni .reseni{padding:12px}}
-@media print{.trenink,.cvicit,.naotazky{display:none!important}.md-typeset details.ustni{break-inside:avoid}.md-typeset details.ustni summary:after{display:none}}
-.md-typeset .rovnice{margin:1.15em auto;padding:.45em .2em;line-height:1.5;break-inside:avoid}
-.md-typeset .rovnice math{display:block math;math-style:normal;min-width:0;width:max-content;margin:auto;padding:.22em .4em;font-size:1.2em}
-.rovnice mtable.postup mtd{math-style:normal;padding:.3em .16em;text-align:left}
-.rovnice mtable.postup mtd:first-child{text-align:right}
-.rovnice mtable:not(.postup) mtd{text-align:left;padding:.32em .45em;math-style:normal}
-.md-typeset .rovnice.vysledek{width:fit-content;max-width:100%;padding:.46em .86em;border:1px solid var(--md-typeset-a-color);border-radius:6px;background:var(--md-code-bg-color)}
-.md-typeset .reseni p+p{margin-top:.85em}
-.md-typeset .reseni .rovnice{font-size:.96em}
-.md-typeset .reseni{min-width:0}
-.md-typeset h3{margin-top:1.65em;margin-bottom:.6em;line-height:1.45}
-.md-typeset h3:has(+p){font-weight:600}
-@media(max-width:600px){.md-typeset .rovnice math{font-size:1.05em;padding:.2em .08em}.md-typeset .rovnice.vysledek{padding:.35em}.md-typeset .rovnice{overscroll-behavior-x:contain}}
-.md-typeset .znacky{margin:1em 0;line-height:1.9}.md-typeset .znacky a{white-space:nowrap}
+
+/* Osnova a odkazy na zdroje */
+.md-typeset .osnova {
+  padding: .55em 1em;
+  border-left: 3px solid var(--md-typeset-a-color);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+.md-typeset .osnova ol {margin:0; padding:0}
+.md-typeset .osnova li {margin:0 0 0 1.5em; padding:.22em 0}
+.osnova li::marker {font-weight:600; color:var(--md-typeset-a-color)}
+.md-typeset h2[id^=bod-] {
+  border-top: 1px solid var(--md-default-fg-color--lighter);
+  padding-top: 1em;
+  margin-top: 1.9em;
+}
+.md-typeset .odkaz, .uvod>a, .stav {
+  font: 500 13px/1.5 system-ui, sans-serif;
+}
+.md-typeset .odkaz {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.25em 1em;
+  justify-content:space-between;
+  margin:1.2rem 0 .45rem;
+}
+.odkaz a:first-child {flex:1 1 16em}
+.odkaz a:last-child {white-space:nowrap}
+.md-typeset details .odkaz {margin:.7em 1em}
+.md-typeset .uvod p {display:inline}
+.uvod>a {margin-left:.5em; white-space:nowrap}
+.stav, .mezera {background:var(--md-code-bg-color);border-radius:5px}
+.stav {display:inline-block;margin-left:.7em;padding:.2em .6em}
+.mezera {border-left:4px solid var(--md-typeset-a-color);padding:1em}
+.md-typeset .mezera p {margin:.35em 0 0}
+
+/* Zachováváme název bloku z přednášky. */
+.md-typeset .vyber .box {margin:.65em 0 1em}
+.vyber .box .label {font-size:16px; font-weight:700; padding:.55em .9em}
+.vyber .box.def .label {background:#176849; color:white}
+.vyber .box.theorem .label {background:#2353a2; color:white}
+.vyber .box.lemma .label {background:#664594; color:white}
+.vyber .box.claim .label, .vyber .box.observation .label {background:#126775; color:white}
+.vyber .box.corollary .label {background:#85511a; color:white}
+.vyber .box.alg .label {background:#993768; color:white}
+.vyber .box.example .label {border-left:4px solid #bc892d}
+.vyber .box.proof {border-left:4px solid #477fdb}
+.vyber .box.proof .label {overflow-x:auto; font-style:italic}
+.vyber .box.proof::after {display:block; text-align:right; content:"□"; font:20px/1 system-ui; padding:.2em .65em .5em}
+.vyber .copy {overflow-x:auto; overflow-wrap:anywhere}
+.vyber .copy pre {margin:.5em 0}
+.vyber .box.alg .copy:has(pre) {padding:0}
+.vyber .box.alg .copy pre {margin:0}
+.vyber .original img {height:auto}
+@media (max-width:600px) {
+  .md-typeset .odkaz {font-size:12px}
+  .md-typeset .osnova {padding:.25em .6em}
+  .vyber .box .label {font-size:15px}
+  .vyber .copy {padding:3px 10px}
+  .vyber .original {padding:6px 3px}
+}
+@media print {
+  .osnova {display:none}
+  .odkaz, h2[id^=bod-] {break-after:avoid}
+  .vyber .box .label {background:none!important;color:black!important}
+  .vyber .original img {max-height:80vh;object-fit:contain}
+}
