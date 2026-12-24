@@ -4,7 +4,7 @@
 
 Skripta podle přednášek Jiřího Finka. Čísla kapitol odpovídají souborům L01–L09. Každý oddíl odkazuje na původní stránky přednášky. Obrázky a výpočty lze kliknutím zvětšit.
 
-<a class="zklink" href="10-00.html"><strong>10 · Zkouškové otázky</strong><span>12 vypracovaných odpovědí →</span></a>
+<a class="zklink" href="10-00.html"><strong>10 · Zkouškové otázky</strong><span>12 zkušebních otázek →</span></a>
 
 ## Přednášky
 
