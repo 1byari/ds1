@@ -69,3 +69,5 @@
   .vyber .box .label {background:none!important;color:black!important}
   .vyber .original img {max-height:80vh;object-fit:contain}
 }
+.vyber .box.analysis .label {background:#315c6b;color:white}
+.vyber .box.note .label {border-left:4px solid var(--md-typeset-a-color)}

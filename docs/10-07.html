@@ -2514,7 +2514,7 @@
   <a href="#bod-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Konstrukce k-nezávislého systému
+        4. Konstrukce k-nezávislého systému Poly-mod-prime
       
     </span>
   </a>
@@ -2525,7 +2525,7 @@
   <a href="#bod-5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Univerzalita a nezávislost systému Multiply-mod-prime
+        5. Univerzalita a nezávislost Multiply-mod-prime
       
     </span>
   </a>
@@ -2536,7 +2536,7 @@
   <a href="#bod-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Nezávislost systému Poly-mod-prime a redukce modulo m
+        6. Nezávislost a univerzalita Poly-mod-prime
       
     </span>
   </a>
@@ -2762,7 +2762,7 @@
   <a href="#bod-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Konstrukce k-nezávislého systému
+        4. Konstrukce k-nezávislého systému Poly-mod-prime
       
     </span>
   </a>
@@ -2773,7 +2773,7 @@
   <a href="#bod-5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Univerzalita a nezávislost systému Multiply-mod-prime
+        5. Univerzalita a nezávislost Multiply-mod-prime
       
     </span>
   </a>
@@ -2784,7 +2784,7 @@
   <a href="#bod-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Nezávislost systému Poly-mod-prime a redukce modulo m
+        6. Nezávislost a univerzalita Poly-mod-prime
       
     </span>
   </a>
@@ -2812,46 +2812,48 @@
 <p><span class="meta"><a href="10-00.html">← Všechny otázky</a> · <a href="pdf/exam.pdf#page=7">Zkušební list 7 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Napište definici univerzálního a k-nezávislého hešovacího systému. Popište hešovací systém multiply-mod-prime a zkonstruujte k-nezávislý hešovací systém. Analyzujte jejich univerzalitu a nezávislost.</p></div></div>
 
-<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Univerzální hešovací systém</a></li><li><a href="#bod-2">k-nezávislý hešovací systém</a></li><li><a href="#bod-3">Multiply-mod-prime</a></li><li><a href="#bod-4">Konstrukce k-nezávislého systému</a></li><li><a href="#bod-5">Univerzalita a nezávislost systému Multiply-mod-prime</a></li><li><a href="#bod-6">Nezávislost systému Poly-mod-prime a redukce modulo m</a></li></ol></nav>
+<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Univerzální hešovací systém</a></li><li><a href="#bod-2">k-nezávislý hešovací systém</a></li><li><a href="#bod-3">Multiply-mod-prime</a></li><li><a href="#bod-4">Konstrukce k-nezávislého systému Poly-mod-prime</a></li><li><a href="#bod-5">Univerzalita a nezávislost Multiply-mod-prime</a></li><li><a href="#bod-6">Nezávislost a univerzalita Poly-mod-prime</a></li></ol></nav>
 
 <h2 id="bod-1">1. Univerzální hešovací systém</h2>
-<section class="vyber"><div class="odkaz"><a href="06-01.html#s2">6.1 · Hešování: Základní pojmy</a><a href="pdf/L06-universal-handout.pdf#page=2">PDF · s. 2 ↗</a></div><a class="original" href="obr/06-02-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-02-0.png" alt="Hešování: Základní pojmy · Jirka Fink, s. 02"></a><span hidden class="rejstrik">Hešování Základní pojmy Značení univerzum všech prvků Chceme uložit podmnožinu velikosti Uložíme hešovací tabulky pomocí funkce Hešovacím systémem rozumíme libovolnou množinu hešovacích funkcí prvky kolidují jestliže Uvažujeme libovolné pokud uvedeno jinak kolize tabulka uložená množina</span></section>
+<section class="vyber"><div class="odkaz"><a href="06-01.html#s2">6.1 · Hešování: Základní pojmy</a><a href="pdf/L06-universal-handout.pdf#page=2">PDF · s. 2 ↗</a></div><div class="box def"><div class="label">Definice · Hešovací systém, tabulka a kolize</div><a class="original" href="obr/06-02-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-02-0.png" alt="Hešování: Základní pojmy · Jirka Fink, s. 02"></a></div><span hidden class="rejstrik">Hešování Základní pojmy Značení univerzum všech prvků Chceme uložit podmnožinu velikosti Uložíme hešovací tabulky pomocí funkce Hešovacím systémem rozumíme libovolnou množinu hešovacích funkcí prvky kolidují jestliže Uvažujeme libovolné pokud uvedeno jinak kolize tabulka uložená množina</span></section>
 
-<section class="vyber"><div class="odkaz"><a href="06-01.html#s3">6.1 · c-univerzální hešovací systém</a><a href="pdf/L06-universal-handout.pdf#page=3">PDF · s. 3 ↗</a></div><div class="box def"><div class="label">c-univerzální systém (dvě ekvivalentní definice)</div><div class="copy"><p>Systém hešovacích funkcí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0210B;</mi></mrow></math> je <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math>-univerzální, jestliže pro všechna různá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x02208;</mo><mi>U</mi></mrow></math> ① je počet hešovacích funkcí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x02208;</mo><mi>&#x0210B;</mi></mrow></math> splňujících <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math> nejvýše <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo stretchy="false">&#x0007C;</mo><mi>&#x0210B;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mi>m</mi></mrow></math>. Ekvivalentně náhodně zvolená <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x02208;</mo><mi>&#x0210B;</mi></mrow></math> splňuje <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x02264;</mo><mi>c</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></math>. ② ③</p></div></div><div class="box example"><div class="label">Příklad c-univerzálního hešovacího systému</div><a class="original" href="obr/06-03-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-03-3.png" alt="c-univerzální hešovací systém · Příklad c-univerzálního hešovacího systému"></a></div><span hidden class="rejstrik">univerzální hešovací systém ekvivalentní definice Systém hešovacích funkcí jestliže všechna různá počet splňujících nejvýše náhodně zvolená splňuje Příklad univerzálního hešovacího systému Parametry prvočíslo velikost tabulky Hešovací funkce určena hodnotou Náhodný výběr totéž náhodné vygenerování</span></section>
+<section class="vyber"><div class="odkaz"><a href="06-01.html#s3">6.1 · c-univerzální hešovací systém</a><a href="pdf/L06-universal-handout.pdf#page=3">PDF · s. 3 ↗</a></div><div class="box def"><div class="label">Definice · c-univerzální systém (dvě ekvivalentní definice)</div><div class="copy"><p>Systém hešovacích funkcí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0210B;</mi></mrow></math> je <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math>-univerzální, jestliže pro všechna různá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo>&#x02208;</mo><mi>U</mi></mrow></math> ① je počet hešovacích funkcí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x02208;</mo><mi>&#x0210B;</mi></mrow></math> splňujících <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math> nejvýše <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo stretchy="false">&#x0007C;</mo><mi>&#x0210B;</mi><mo stretchy="false">&#x0007C;</mo><mo>&#x0002F;</mo><mi>m</mi></mrow></math>. Ekvivalentně náhodně zvolená <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi><mo>&#x02208;</mo><mi>&#x0210B;</mi></mrow></math> splňuje <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>P</mi><mo stretchy="false">[</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x02264;</mo><mi>c</mi><mo>&#x0002F;</mo><mi>m</mi></mrow></math>. ② ③</p></div></div></section>
 
 <details><summary>Poznámky k výkladu · s. 4</summary><a class="original" href="obr/06-04-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-04-0.png" alt="c-univerzální hešovací systém · Jirka Fink, s. 04"></a><div class="odkaz"><a href="06-01.html#s3">6.1 · c-univerzální hešovací systém</a><a href="pdf/L06-universal-handout.pdf#page=4">PDF · s. 4 ↗</a></div></details>
 <p><span hidden class="rejstrik">Navíc obvykle vyžadujeme hešovací funkci spočítat možné popsat parametry Náhodný výběr funkce rovnoměrné rozdělení celém systému Úplně náhodný systém univerzální protože padne nějaké přihrádky uniformní distribuci nezávislou proto</span></p>
 <h2 id="bod-2">2. k-nezávislý hešovací systém</h2>
-<section class="vyber"><div class="odkaz"><a href="06-01.html#s5">6.1 · (k, c)-nezávislý hešovací systém</a><a href="pdf/L06-universal-handout.pdf#page=5">PDF · s. 5 ↗</a></div><div class="box def"><div class="label">(2, c)-nezávislý systém hešovacích funkcí (dvě ekvivalentní definice)</div><a class="original" href="obr/06-05-1.png" title="Zvětšit"><img loading="lazy" src="obr/06-05-1.png" alt="(k, c)-nezávislý hešovací systém · (2, c)-nezávislý systém hešovacích funkcí (dvě ekvivalentní definice)"></a></div><div class="box def"><div class="label">(k, c)-nezávislý systém hešovacích funkcí</div><a class="original" href="obr/06-05-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-05-3.png" alt="(k, c)-nezávislý hešovací systém · (k, c)-nezávislý systém hešovacích funkcí"></a></div><div class="box def"><div class="label">k-nezávislý systém hešovacích funkcí</div><a class="original" href="obr/06-05-5.png" title="Zvětšit"><img loading="lazy" src="obr/06-05-5.png" alt="(k, c)-nezávislý hešovací systém · k-nezávislý systém hešovacích funkcí"></a></div><span hidden class="rejstrik">nezávislý hešovací systém hešovacích funkcí ekvivalentní definice Systém pokud každá různá libovolná počet splňujících nejvýše náhodně zvolená splňuje Nechť všechna nějakou konstantu nezávislou silně</span></section>
+<section class="vyber"><div class="odkaz"><a href="06-01.html#s5">6.1 · (k, c)-nezávislý hešovací systém</a><a href="pdf/L06-universal-handout.pdf#page=5">PDF · s. 5 ↗</a></div><div class="box def"><div class="label">Definice · (k, c)-nezávislý systém hešovacích funkcí</div><a class="original" href="obr/06-05-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-05-3.png" alt="(k, c)-nezávislý hešovací systém · (k, c)-nezávislý systém hešovacích funkcí"></a></div><div class="box def"><div class="label">Definice · k-nezávislý systém hešovacích funkcí</div><a class="original" href="obr/06-05-5.png" title="Zvětšit"><img loading="lazy" src="obr/06-05-5.png" alt="(k, c)-nezávislý hešovací systém · k-nezávislý systém hešovacích funkcí"></a></div></section>
 
 <h2 id="bod-3">3. Multiply-mod-prime</h2>
-<section class="vyber"><div class="odkaz"><a href="06-02.html#s9">6.2 · Multiply-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=9">PDF · s. 9 ↗</a></div><div class="box "><div class="label">Popis</div><a class="original" href="obr/06-09-1.png" title="Zvětšit"><img loading="lazy" src="obr/06-09-1.png" alt="Multiply-mod-prime · Popis"></a></div></section>
+<section class="vyber"><div class="odkaz"><a href="06-02.html#s9">6.2 · Multiply-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=9">PDF · s. 9 ↗</a></div><div class="box def"><div class="label">Definice · Multiply-mod-prime</div><div class="copy"><p>Zvolíme prvočíslo p ≥ |U| a velikost tabulky m &lt; p. Pro všechny dvojice a, b ∈ [p] uvažujeme funkce h<sub>a,b</sub>(x) = ((ax + b) mod p) mod m.</p></div></div></section>
 
-<details><summary>Poznámky k výkladu · s. 10</summary><a class="original" href="obr/06-10-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-10-0.png" alt="Multiply-mod-prime · Jirka Fink, s. 10"></a><div class="odkaz"><a href="06-02.html#s9">6.2 · Multiply-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=10">PDF · s. 10 ↗</a></div></details>
-<p><span hidden class="rejstrik">Můžeme vyloučit volbu která konstantní funkci hodnotu dostaneme pravděpodobností tomto případě universální nezávislý hešovací systém</span></p>
-<h2 id="bod-4">4. Konstrukce k-nezávislého systému</h2>
-<section class="vyber"><div class="odkaz"><a href="06-03.html#s17">6.3 · Poly-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=17">PDF · s. 17 ↗</a></div><div class="box theorem"><div class="label">Věta z algebry: Jednoznačnost interpolace polynomem</div><a class="original" href="obr/06-17-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-17-3.png" alt="Poly-mod-prime · Věta z algebry: Jednoznačnost interpolace polynomem"></a></div><div class="box observation"><div class="label">Pozorování: Systém Poly-mod-prime</div><a class="original" href="obr/06-17-5.png" title="Zvětšit"><img loading="lazy" src="obr/06-17-5.png" alt="Poly-mod-prime · Pozorování: Systém Poly-mod-prime"></a></div></section>
+<h2 id="bod-4">4. Konstrukce k-nezávislého systému Poly-mod-prime</h2>
+<section class="vyber"><div class="odkaz"><a href="06-03.html#s17">6.3 · Poly-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=17">PDF · s. 17 ↗</a></div><div class="box def"><div class="label">Definice · Poly-mod-prime</div><div class="copy"><p>Pro prvočíslo p, vektor a ∈ ℤ<sub>p</sub><sup>k</sup> a x ∈ ℤ<sub>p</sub> položíme h<sub>a</sub>(x) = (a₀ + a₁x + ⋯ + a<sub>k−1</sub>x<sup>k−1</sup>) mod p. Systém P<sub>k</sub> tvoří tyto funkce pro všechny vektory a.</p></div></div></section>
 
-<h2 id="bod-5">5. Univerzalita a nezávislost systému Multiply-mod-prime</h2>
-<section class="vyber"><div class="odkaz"><a href="06-02.html#s9">6.2 · Multiply-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=9">PDF · s. 9 ↗</a></div><div class="box outline"><div class="label">Postup důkazu</div><a class="original" href="obr/06-09-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-09-3.png" alt="Multiply-mod-prime · Postup důkazu"></a></div></section>
+<section class="vyber"><div class="odkaz"><a href="06-03.html#s17">6.3 · Poly-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=18">PDF · s. 18 ↗</a></div><div class="box alg"><div class="label">Algoritmus · Výpočet pro tabulku velikosti m</div><div class="copy"><p>Polynom vyhodnotíme Hornerovým schématem a průběžně počítáme modulo p, aby nedošlo k přetečení. Do tabulky použijeme h<sub>a</sub>(x) mod m.</p></div></div></section>
 
+<h2 id="bod-5">5. Univerzalita a nezávislost Multiply-mod-prime</h2>
 <section class="vyber"><div class="odkaz"><a href="06-02.html#s11">6.2 · Lineární kongruence</a><a href="pdf/L06-universal-handout.pdf#page=11">PDF · s. 11 ↗</a></div><div class="box lemma"><div class="label">Lemma</div><a class="original" href="obr/06-11-1.png" title="Zvětšit"><img loading="lazy" src="obr/06-11-1.png" alt="Lineární kongruence · Lemma"></a></div><div class="box proof"><div class="label">Důkaz</div><a class="original" href="obr/06-11-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-11-3.png" alt="Lineární kongruence · Důkaz"></a></div><div class="box observation"><div class="label">Pozorování</div><a class="original" href="obr/06-11-5.png" title="Zvětšit"><img loading="lazy" src="obr/06-11-5.png" alt="Lineární kongruence · Pozorování"></a></div><span hidden class="rejstrik">Lineární kongruence Lemma Nechť prvočíslo různá čísla rovnice definují bijekci Důkaz danou dvojici existuje jediná dvojice splňující Odečtením dostáváme tělese Pozorování Uvažujme hešovací funkci systém nezávislý</span></section>
 
 <details><summary>Poznámky k výkladu · s. 12</summary><a class="original" href="obr/06-12-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-12-0.png" alt="Lineární kongruence · Jirka Fink, s. 12"></a><div class="odkaz"><a href="06-02.html#s11">6.2 · Lineární kongruence</a><a href="pdf/L06-universal-handout.pdf#page=12">PDF · s. 12 ↗</a></div></details>
 <p><span hidden class="rejstrik">Cvičení Pokud vyloučíme volbu bijekci značí rovnost modulo Důkaz plyne předchozího lemmatu protože bijekce zaručuje různá existuje právě jedna taková</span></p>
 <section class="vyber"><div class="odkaz"><a href="06-02.html#s13">6.2 · Skládání modulo m</a><a href="pdf/L06-universal-handout.pdf#page=13">PDF · s. 13 ↗</a></div><div class="box lemma"><div class="label">Lemma</div><a class="original" href="obr/06-13-1.png" title="Zvětšit"><img loading="lazy" src="obr/06-13-1.png" alt="Skládání modulo m · Lemma"></a></div><div class="box proof"><div class="label">Důkaz</div><a class="original" href="obr/06-13-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-13-3.png" alt="Skládání modulo m · Důkaz"></a></div><span hidden class="rejstrik">Skládání modulo Lemma Nechť systém nezávislý univerzální Důkaz Zvolme různá univerzálnost sčítáme hodnot Celkem nezávislost libovolná nejvýše</span></section>
 
-<section class="vyber"><div class="odkaz"><a href="06-02.html#s14">6.2 · Multiply-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=14">PDF · s. 14 ↗</a></div><div class="box observation"><div class="label">Pozorování</div><a class="original" href="obr/06-14-1.png" title="Zvětšit"><img loading="lazy" src="obr/06-14-1.png" alt="Multiply-mod-prime · Pozorování"></a></div><div class="box lemma"><div class="label">Lemma</div><a class="original" href="obr/06-14-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-14-3.png" alt="Multiply-mod-prime · Lemma"></a></div><div class="box observation"><div class="label">Pozorování: Systém Multiply-mod-prime</div><a class="original" href="obr/06-14-5.png" title="Zvětšit"><img loading="lazy" src="obr/06-14-5.png" alt="Multiply-mod-prime · Pozorování: Systém Multiply-mod-prime"></a></div><span hidden class="rejstrik">Multiply prime Pozorování Nechť prvočíslo Uvažujme hešovací funkci systém nezávislý Lemma univerzální Systém Cvičení</span></section>
+<section class="vyber"><div class="odkaz"><a href="06-02.html#s14">6.2 · Multiply-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=14">PDF · s. 14 ↗</a></div><div class="box observation"><div class="label">Pozorování · Výsledek pro Multiply-mod-prime</div><div class="copy"><p>Pro p ≥ |U| ≥ m použijeme lemma s r = p a c = 1. Systém je tedy 2-univerzální a (2, 4)-nezávislý. Důkaz, že není 3-nezávislý, je v přednášce ponechán jako cvičení.</p></div></div></section>
 
-<h2 id="bod-6">6. Nezávislost systému Poly-mod-prime a redukce modulo m</h2>
+<details><summary>Poznámky k výkladu · s. 10</summary><a class="original" href="obr/06-10-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-10-0.png" alt="Multiply-mod-prime · Jirka Fink, s. 10"></a><div class="odkaz"><a href="06-02.html#s9">6.2 · Multiply-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=10">PDF · s. 10 ↗</a></div></details>
+<p><span hidden class="rejstrik">Můžeme vyloučit volbu která konstantní funkci hodnotu dostaneme pravděpodobností tomto případě universální nezávislý hešovací systém</span></p>
+<h2 id="bod-6">6. Nezávislost a univerzalita Poly-mod-prime</h2>
+<section class="vyber"><div class="odkaz"><a href="06-03.html#s17">6.3 · Poly-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=17">PDF · s. 17 ↗</a></div><div class="box theorem"><div class="label">Věta z algebry: Jednoznačnost interpolace polynomem</div><a class="original" href="obr/06-17-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-17-3.png" alt="Poly-mod-prime · Věta z algebry: Jednoznačnost interpolace polynomem"></a></div></section>
+
+<section class="vyber"><div class="odkaz"><a href="06-03.html#s17">6.3 · Poly-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=18">PDF · s. 18 ↗</a></div><div class="box proof"><div class="label">Důkaz · Silná k-nezávislost před redukcí</div><div class="copy"><p>Pro k různých vstupů a předepsané hodnoty v ℤ<sub>p</sub> určuje věta o interpolaci právě jeden vektor koeficientů z p<sup>k</sup> možností. Pravděpodobnost je 1/p<sup>k</sup>, takže P<sub>k</sub> je (k, 1)-nezávislý.</p></div></div></section>
+
 <section class="vyber"><div class="odkaz"><a href="06-03.html#s15">6.3 · Zobecněné modulo m</a><a href="pdf/L06-universal-handout.pdf#page=15">PDF · s. 15 ↗</a></div><div class="box lemma"><div class="label">Lemma</div><a class="original" href="obr/06-15-1.png" title="Zvětšit"><img loading="lazy" src="obr/06-15-1.png" alt="Zobecněné modulo m · Lemma"></a></div><div class="box proof"><div class="label">Důkaz</div><a class="original" href="obr/06-15-3.png" title="Zvětšit"><img loading="lazy" src="obr/06-15-3.png" alt="Zobecněné modulo m · Důkaz"></a></div><span hidden class="rejstrik">Zobecněné modulo Lemma Nechť systém nezávislý Důkaz Zvolme různá sčítáme nejvýše kombinací hodnot odhadu plyne</span></section>
 
-<details><summary>Poznámky k výkladu · s. 16</summary><a class="original" href="obr/06-16-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-16-0.png" alt="Zobecněné modulo m · Jirka Fink, s. 16"></a><div class="odkaz"><a href="06-03.html#s15">6.3 · Zobecněné modulo m</a><a href="pdf/L06-universal-handout.pdf#page=16">PDF · s. 16 ↗</a></div></details>
-<p><span hidden class="rejstrik">Zvýšením poměru můžete snížit hodnoty</span></p>
-<section class="vyber"><div class="odkaz"><a href="06-03.html#s17">6.3 · Poly-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=17">PDF · s. 17 ↗</a></div><div class="box lemma"><div class="label">Lemma</div><a class="original" href="obr/06-17-1.png" title="Zvětšit"><img loading="lazy" src="obr/06-17-1.png" alt="Poly-mod-prime · Lemma"></a></div></section>
+<section class="vyber"><div class="odkaz"><a href="06-03.html#s17">6.3 · Poly-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=17">PDF · s. 17 ↗</a></div><div class="box observation"><div class="label">Pozorování · Redukce Poly-mod-prime</div><div class="copy"><p>Pro p ≥ 2km dává lemma s r = p a c = 1 pro systém P<sub>k</sub> mod m (k, 2)-nezávislost.</p></div></div></section>
 
-<details><summary>Poznámky k výkladu · s. 18</summary><a class="original" href="obr/06-18-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-18-0.png" alt="Poly-mod-prime · Jirka Fink, s. 18"></a><div class="odkaz"><a href="06-03.html#s17">6.3 · Poly-mod-prime</a><a href="pdf/L06-universal-handout.pdf#page=18">PDF · s. 18 ↗</a></div></details>
-<p><span hidden class="rejstrik">můžeme vyloučit volbu která konstantní funkci Důkaz přímo plyne jednoznačnosti polynomu Hešovací funkce Výpočet provést pomocí Hornerova schématu průběžně aplikovat modulo nedošlo přetečení</span></p>
+<section class="vyber"><div class="odkaz"><a href="06-01.html#s6">6.1 · Univerzální a nezávislý hešovací systém: Vlastnosti</a><a href="pdf/L06-universal-handout.pdf#page=6">PDF · s. 6 ↗</a></div><div class="box corollary"><div class="label">Důsledek · Univerzalita pro k ≥ 2</div><div class="copy"><p>Z (k, c)-nezávislosti plyne postupným snížením k až na 2 také c-univerzalita. Před redukcí tedy máme 1-univerzalitu a po uvedené redukci 2-univerzalitu.</p></div></div></section>
+
 <div class="ref">Jiří Fink · Datové struktury I · CC BY-NC-SA 4.0 · <a href="index.html#zdroje">Zdroje a licence</a></div>
 
 

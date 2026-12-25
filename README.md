@@ -27,6 +27,6 @@ GitHub Pages publikuje složku `docs` z větve `main`.
 
 ## Jak se skládá kapitola 10
 
-Zadání jsou v `src/odpovedi/otazky.txt`. Osnova `PLAN` v `src/zkouska.py` určuje pořadí částí odpovědi. Zápis `4.24:1` vybírá první blok ze strany 24 čtvrté přednášky, `4.26` celou stranu a `+03-05` úvod oddílu 3.5. Číslování stran odpovídá souborům handout. Text, vzorce, algoritmy a obrázky se načítají z oddílů `src/docs/01-*.md` až `09-*.md` bez doplňující četby. Po změně zdrojů spusťte sestavení výše.
+Zadání jsou v `src/odpovedi/otazky.txt`. Osnova `PLAN` v `src/zkouska.py` určuje pořadí částí odpovědi. Zápis `4.24:1` vybírá první blok ze strany 24 čtvrté přednášky, `4.26` celou stranu a `5.9:0` obrázek před prvním blokem. Výběr `6.17@polynom` odkazuje na krátké zpracování konkrétní části snímku v `PARTS`. Tyto texty, včetně příkladu z tabulky 5.10, je při změně zdroje nutné ověřit ručně. Generátor odmítne opakované zařazení stejného bloku do jedné odpovědi. Číslování stran odpovídá souborům handout. Ostatní text, vzorce, algoritmy a obrázky se načítají z oddílů `src/docs/01-*.md` až `09-*.md` bez doplňující četby. Po změně zdrojů spusťte sestavení výše.
 
 Starší samostatné odpovědi a doplňující otázky ve složce `src/odpovedi` jsou archivní. Do kapitoly 10 se nezahrnují.

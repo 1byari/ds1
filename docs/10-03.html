@@ -2402,7 +2402,7 @@
   <a href="#bod-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Operace INSERT a DELETE
+        4. Vyhledávání a vkládání
       
     </span>
   </a>
@@ -2413,7 +2413,7 @@
   <a href="#bod-5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Výška a složitost operací FIND, INSERT a DELETE
+        5. Mazání
       
     </span>
   </a>
@@ -2424,7 +2424,7 @@
   <a href="#bod-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Počet štěpení a slučování
+        6. Výška a složitost FIND, INSERT a DELETE
       
     </span>
   </a>
@@ -2435,7 +2435,18 @@
   <a href="#bod-7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Paralelní programování a balancování shora dolů
+        7. Amortizovaný počet štěpení a slučování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bod-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Paralelní programování a balancování shora dolů
       
     </span>
   </a>
@@ -2773,7 +2784,7 @@
   <a href="#bod-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Operace INSERT a DELETE
+        4. Vyhledávání a vkládání
       
     </span>
   </a>
@@ -2784,7 +2795,7 @@
   <a href="#bod-5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Výška a složitost operací FIND, INSERT a DELETE
+        5. Mazání
       
     </span>
   </a>
@@ -2795,7 +2806,7 @@
   <a href="#bod-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Počet štěpení a slučování
+        6. Výška a složitost FIND, INSERT a DELETE
       
     </span>
   </a>
@@ -2806,7 +2817,18 @@
   <a href="#bod-7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        7. Paralelní programování a balancování shora dolů
+        7. Amortizovaný počet štěpení a slučování
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bod-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Paralelní programování a balancování shora dolů
       
     </span>
   </a>
@@ -2834,33 +2856,27 @@
 <p><span class="meta"><a href="10-00.html">← Všechny otázky</a> · <a href="pdf/exam.pdf#page=3">Zkušební list 3 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Definujte (a, b)-stromy a červenočerné stromy a srovnejte je. Popište operace v (a, b)-stromech a analyzujte jejich složitost. Popište použití (a, b)-stromů v paralelním programování.</p></div></div>
 
-<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Definice (a,b)-stromu</a></li><li><a href="#bod-2">Definice červeno-černého stromu</a></li><li><a href="#bod-3">Srovnání a ekvivalence s (2,4)-stromy</a></li><li><a href="#bod-4">Operace INSERT a DELETE</a></li><li><a href="#bod-5">Výška a složitost operací FIND, INSERT a DELETE</a></li><li><a href="#bod-6">Počet štěpení a slučování</a></li><li><a href="#bod-7">Paralelní programování a balancování shora dolů</a></li></ol></nav>
+<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Definice (a,b)-stromu</a></li><li><a href="#bod-2">Definice červeno-černého stromu</a></li><li><a href="#bod-3">Srovnání a ekvivalence s (2,4)-stromy</a></li><li><a href="#bod-4">Vyhledávání a vkládání</a></li><li><a href="#bod-5">Mazání</a></li><li><a href="#bod-6">Výška a složitost FIND, INSERT a DELETE</a></li><li><a href="#bod-7">Amortizovaný počet štěpení a slučování</a></li><li><a href="#bod-8">Paralelní programování a balancování shora dolů</a></li></ol></nav>
 
 <h2 id="bod-1">1. Definice (a,b)-stromu</h2>
 <section class="vyber"><div class="odkaz"><a href="03-01.html#s3">3.1 · (a,b)-strom (Bayer, McCreight, 1972)</a><a href="pdf/L03-ab-handout.pdf#page=3">PDF · s. 3 ↗</a></div><div class="box def"><div class="label">Definice</div><div class="copy"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi></mrow></math> jsou celá čísla splňující <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x02265;</mo><mn>2</mn></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi><mo>&#x02265;</mo><mn>2</mn><mi>a</mi><mo>&#x02212;</mo><mn>1</mn></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x0002C;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math>-strom je vyhledávací strom. Všechny vnitřní vrcholy kromě kořene mají alespoň <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi></mrow></math> synů a nejvýše <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> synů. Kořen má nejvýše <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>b</mi></mrow></math> synů. Všechny listy jsou ve stejné výšce. Pro zjednodušení uvažujeme, že prvky jsou jen v listech. ①</p></div></div><div class="box example"><div class="label">Příklad: (2,4)-strom</div><a class="original" href="obr/03-03-3.png" title="Zvětšit"><img loading="lazy" src="obr/03-03-3.png" alt="(a,b)-strom (Bayer, McCreight, 1972) · Příklad: (2,4)-strom"></a></div><span hidden class="rejstrik">strom Bayer McCreight Definice čísla splňující vyhledávací Všechny vnitřní vrcholy kromě kořene alespoň nejvýše Kořen listy stejné výšce zjednodušení uvažujeme prvky listech Příklad</span></section>
 
-<details><summary>Poznámky k výkladu · s. 4</summary><a class="original" href="obr/03-04-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-04-0.png" alt="(a,b)-strom (Bayer, McCreight, 1972) · Jirka Fink, s. 04"></a><div class="odkaz"><a href="03-01.html#s3">3.1 · (a,b)-strom (Bayer, McCreight, 1972)</a><a href="pdf/L03-ab-handout.pdf#page=4">PDF · s. 4 ↗</a></div></details>
-<p><span hidden class="rejstrik">domácím úkolu prvky vnitřních vrcholech rozmyslete změní operace Insert Delete</span></p>
 <h2 id="bod-2">2. Definice červeno-černého stromu</h2>
 <section class="vyber"><div class="odkaz"><a href="03-05.html#s20">3.5 · Červeno-černé stromy (Guibas, Sedgewick, 1978)</a><a href="pdf/L03-ab-handout.pdf#page=20">PDF · s. 20 ↗</a></div><div class="box def"><div class="label">Definice</div><a class="original colour" href="obr/03-20-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-20-1.png" alt="Červeno-černé stromy (Guibas, Sedgewick, 1978) · Definice"></a></div><div class="box example"><div class="label">Příklad</div><a class="original colour" href="obr/03-20-3.png" title="Zvětšit"><img loading="lazy" src="obr/03-20-3.png" alt="Červeno-černé stromy (Guibas, Sedgewick, 1978) · Příklad"></a></div><span hidden class="rejstrik">Červeno černé stromy Guibas Sedgewick Definice Binární vyhledávací strom prvky uloženými všech vrcholech Každý vrchol černý červený Všechny cesty kořene listů obsahují stejný počet černých vrcholů červeného vrcholu Listy Příklad</span></section>
 
 <details><summary>Poznámky k výkladu · s. 21</summary><a class="original" href="obr/03-21-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-21-0.png" alt="Červeno-černé stromy (Guibas, Sedgewick, 1978) · Jirka Fink, s. 21"></a><div class="odkaz"><a href="03-05.html#s20">3.5 · Červeno-černé stromy (Guibas, Sedgewick, 1978)</a><a href="pdf/L03-ab-handout.pdf#page=21">PDF · s. 21 ↗</a></div></details>
 <p><span hidden class="rejstrik">Nepovinná podmínka která zjednodušuje operace příkladu uvažujeme listy reprezentovány ukazateli imaginární vrcholy prvků Někdy vyžaduje kořen černý nutná protože můžeme přebarvit černo porušení ostatních podmínek</span></p>
 <h2 id="bod-3">3. Srovnání a ekvivalence s (2,4)-stromy</h2>
-<div class="uvod"><p>Vztah k <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo></mrow></math>-stromům získáme seskupením černého vrcholu s jeho červenými syny. Přednáška z této korespondence odvozuje vlastnosti červeno-černých stromů.</p><a href="03-05.html">Oddíl 3.5 ↗</a></div>
-
-<section class="vyber"><div class="odkaz"><a href="03-05.html#s22">3.5 · Červeno-černé stromy: Ekvivalence s (2,4)-stromy</a><a href="pdf/L03-ab-handout.pdf#page=22">PDF · s. 22 ↗</a></div><a class="original colour" href="obr/03-22-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-22-0.png" alt="Červeno-černé stromy: Ekvivalence s (2,4)-stromy · Jirka Fink, s. 22"></a><span hidden class="rejstrik">Červeno černé stromy Ekvivalence Každému černému vrcholu odpovídá jeden vrchol stromu Vrchol červených jedním čevneným synem dvěma červenými</span></section>
+<section class="vyber"><div class="odkaz"><a href="03-05.html#s22">3.5 · Červeno-černé stromy: Ekvivalence s (2,4)-stromy</a><a href="pdf/L03-ab-handout.pdf#page=22">PDF · s. 22 ↗</a></div><div class="box example"><div class="label">Příklad · Černý vrchol a jeho červení synové</div><a class="original colour" href="obr/03-22-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-22-0.png" alt="Červeno-černé stromy: Ekvivalence s (2,4)-stromy · Jirka Fink, s. 22"></a></div><span hidden class="rejstrik">Červeno černé stromy Ekvivalence Každému černému vrcholu odpovídá jeden vrchol stromu Vrchol červených jedním čevneným synem dvěma červenými</span></section>
 
 <details><summary>Poznámky k výkladu · s. 23</summary><a class="original" href="obr/03-23-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-23-0.png" alt="Červeno-černé stromy: Ekvivalence s (2,4)-stromy · Jirka Fink, s. 23"></a><div class="odkaz"><a href="03-05.html#s22">3.5 · Červeno-černé stromy: Ekvivalence s (2,4)-stromy</a><a href="pdf/L03-ab-handout.pdf#page=23">PDF · s. 23 ↗</a></div></details>
 <p><span hidden class="rejstrik">Převod červeno černými stromy jednoznačný protože vrchol stromu třemi prvky převést černý černého prvkem pravým červeným synem levým</span></p>
-<section class="vyber"><div class="odkaz"><a href="03-05.html#s24">3.5 · Červeno-černé stromy: Důsledky ekvivalence s (2,4)-stromy</a><a href="pdf/L03-ab-handout.pdf#page=24">PDF · s. 24 ↗</a></div><div class="box "><div class="label">Vlastnosti</div><a class="original" href="obr/03-24-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-24-1.png" alt="Červeno-černé stromy: Důsledky ekvivalence s (2,4)-stromy · Vlastnosti"></a></div><div class="box "><div class="label">Aplikace</div><a class="original" href="obr/03-24-3.png" title="Zvětšit"><img loading="lazy" src="obr/03-24-3.png" alt="Červeno-černé stromy: Důsledky ekvivalence s (2,4)-stromy · Aplikace"></a></div><span hidden class="rejstrik">Červeno černé stromy Důsledky ekvivalence Vlastnosti Výška červeno černého stromu nejvýše Časová složitost operací Insert Delete vkládání mazání vrcholů existuje varianta shora zdola nahoru Amortizovaný počet balancování Aplikace Asociativní TreeMap Completely Scheduler jádru Linuxu Datové struktury výpočetní geometrii Persistentní datové</span></section>
+<section class="vyber"><div class="odkaz"><a href="03-05.html#s24">3.5 · Červeno-černé stromy: Důsledky ekvivalence s (2,4)-stromy</a><a href="pdf/L03-ab-handout.pdf#page=24">PDF · s. 24 ↗</a></div><div class="box corollary"><div class="label">Důsledek · Vlastnosti červeno-černých stromů</div><a class="original" href="obr/03-24-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-24-1.png" alt="Červeno-černé stromy: Důsledky ekvivalence s (2,4)-stromy · Vlastnosti"></a></div></section>
 
-<h2 id="bod-4">4. Operace INSERT a DELETE</h2>
-<div class="uvod"><p>Při vkládání přidáme list ke správnému otci. Přebytek synů řešíme štěpením. Při mazání může naopak syn chybět. Tehdy zkoumáme, zda lze syna přesunout od sourozence, nebo je třeba vrcholy sloučit.</p><a href="03-02.html">Oddíl 3.2 ↗</a></div>
+<h2 id="bod-4">4. Vyhledávání a vkládání</h2>
+<section class="vyber"><div class="odkaz"><a href="03-01.html#s2">3.1 · Vyhledávací strom</a><a href="pdf/L03-ab-handout.pdf#page=2">PDF · s. 2 ↗</a></div><div class="box alg"><div class="label">Algoritmus · FIND</div><div class="copy"><p>Ve vnitřním vrcholu s k syny určíme podle k − 1 seřazených klíčů, do kterého podstromu pokračovat. Při uložení prvků jen v listech může být i-tý klíč roven největšímu klíči v i-tém podstromu. Hledání pokračuje až do listu.</p></div></div></section>
 
-<section class="vyber"><div class="odkaz"><a href="03-02.html#s5">3.2 · (a,b)-strom: Operace Insert</a><a href="pdf/L03-ab-handout.pdf#page=5">PDF · s. 5 ↗</a></div><div class="box "><div class="label">Vložte prvek s klíčem 4 do následujícího (2,4)-stromu</div><a class="original colour" href="obr/03-05-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-05-1.png" alt="(a,b)-strom: Operace Insert · Vložte prvek s klíčem 4 do následujícího (2,4)-stromu"></a></div><div class="box "><div class="label">Nejprve najdeme správného otce, jemuž přidáme nový list</div><a class="original colour" href="obr/03-05-3.png" title="Zvětšit"><img loading="lazy" src="obr/03-05-3.png" alt="(a,b)-strom: Operace Insert · Nejprve najdeme správného otce, jemuž přidáme nový list"></a></div><div class="box "><div class="label">Opakovaně rozdělujeme vrchol na dva</div><a class="original colour" href="obr/03-05-5.png" title="Zvětšit"><img loading="lazy" src="obr/03-05-5.png" alt="(a,b)-strom: Operace Insert · Opakovaně rozdělujeme vrchol na dva"></a></div><span hidden class="rejstrik">strom Operace Insert Vložte prvek klíčem následujícího stromu Nejprve najdeme správného jemuž přidáme Opakovaně rozdělujeme vrchol</span></section>
-
-<section class="vyber"><div class="odkaz"><a href="03-02.html#s5">3.2 · (a,b)-strom: Operace Insert</a><a href="pdf/L03-ab-handout.pdf#page=6">PDF · s. 6 ↗</a></div><div class="box alg"><div class="label">Algoritmus</div><div class="copy"><pre><code>Najít otce v, kterému nový prvek patří
+<section class="vyber"><div class="odkaz"><a href="03-02.html#s5">3.2 · (a,b)-strom: Operace Insert</a><a href="pdf/L03-ab-handout.pdf#page=6">PDF · s. 6 ↗</a></div><div class="box alg"><div class="label">Algoritmus · INSERT</div><div class="copy"><pre><code>Najít otce v, kterému nový prvek patří
 Přidat nový list do v
 while deg(v) &gt; b do
     if v je kořen then
@@ -2875,9 +2891,8 @@ while deg(v) &gt; b do
 
 <details><summary>Poznámky k výkladu · s. 7</summary><a class="original" href="obr/03-07-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-07-0.png" alt="(a,b)-strom: Operace Insert · Jirka Fink, s. 07"></a><div class="odkaz"><a href="03-02.html#s5">3.2 · (a,b)-strom: Operace Insert</a><a href="pdf/L03-ab-handout.pdf#page=7">PDF · s. 7 ↗</a></div></details>
 <p><span hidden class="rejstrik">Musíme ještě dokázat provedení všech operací doopravdy dostaneme strom Ověříme rozdělené vrcholy alespoň ostatní požadavky triviální ělovaný vrchol počátku právě počet rozdělení Protože</span></p>
-<section class="vyber"><div class="odkaz"><a href="03-02.html#s8">3.2 · (a,b)-strom: Operace Delete</a><a href="pdf/L03-ab-handout.pdf#page=8">PDF · s. 8 ↗</a></div><div class="box "><div class="label">Smažte prvek s klíčem 4 z následujícího (2,4)-stromu</div><a class="original colour" href="obr/03-08-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-08-1.png" alt="(a,b)-strom: Operace Delete · Smažte prvek s klíčem 4 z následujícího (2,4)-stromu"></a></div><div class="box "><div class="label">Nalezneme a smažeme list</div><a class="original colour" href="obr/03-08-3.png" title="Zvětšit"><img loading="lazy" src="obr/03-08-3.png" alt="(a,b)-strom: Operace Delete · Nalezneme a smažeme list"></a></div><div class="box "><div class="label">Přesuneme jednoho syna od bratra nebo spojíme vrchol s bratrem</div><a class="original colour" href="obr/03-08-5.png" title="Zvětšit"><img loading="lazy" src="obr/03-08-5.png" alt="(a,b)-strom: Operace Delete · Přesuneme jednoho syna od bratra nebo spojíme vrchol s bratrem"></a></div><span hidden class="rejstrik">strom Operace Delete Smažte prvek klíčem následujícího stromu Nalezneme smažeme Přesuneme jednoho bratra spojíme vrchol bratrem</span></section>
-
-<section class="vyber"><div class="odkaz"><a href="03-02.html#s8">3.2 · (a,b)-strom: Operace Delete</a><a href="pdf/L03-ab-handout.pdf#page=9">PDF · s. 9 ↗</a></div><div class="box alg"><div class="label">Algoritmus</div><div class="copy"><pre><code>Najít list l obsahující prvek s daným klíčem
+<h2 id="bod-5">5. Mazání</h2>
+<section class="vyber"><div class="odkaz"><a href="03-02.html#s8">3.2 · (a,b)-strom: Operace Delete</a><a href="pdf/L03-ab-handout.pdf#page=9">PDF · s. 9 ↗</a></div><div class="box alg"><div class="label">Algoritmus · DELETE</div><div class="copy"><pre><code>Najít list l obsahující prvek s daným klíčem
 v ← otec l
 Smazat l
 while deg(v) &lt; a &amp; v není kořen do
@@ -2894,12 +2909,12 @@ while deg(v) &lt; a &amp; v není kořen do
 
 <details><summary>Poznámky k výkladu · s. 10</summary><a class="original" href="obr/03-10-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-10-0.png" alt="(a,b)-strom: Operace Delete · Jirka Fink, s. 10"></a><div class="odkaz"><a href="03-02.html#s8">3.2 · (a,b)-strom: Operace Delete</a><a href="pdf/L03-ab-handout.pdf#page=10">PDF · s. 10 ↗</a></div></details>
 <p><span hidden class="rejstrik">přesunu nutné upravit klíče vrcholech jejich Vrchol vrchol sjednocení</span></p>
-<h2 id="bod-5">5. Výška a složitost operací FIND, INSERT a DELETE</h2>
-<section class="vyber"><div class="odkaz"><a href="03-03.html#s11">3.3 · (a,b)-strom: Analýza</a><a href="pdf/L03-ab-handout.pdf#page=11">PDF · s. 11 ↗</a></div><div class="box "><div class="label">Cíl</div><a class="original" href="obr/03-11-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-11-1.png" alt="(a,b)-strom: Analýza · Cíl"></a></div><div class="box "><div class="label">Výška</div><a class="original" href="obr/03-11-2.png" title="Zvětšit"><img loading="lazy" src="obr/03-11-2.png" alt="(a,b)-strom: Analýza · Výška"></a></div><div class="box alg"><div class="label">Operace FIND</div><a class="original" href="obr/03-11-3.png" title="Zvětšit"><img loading="lazy" src="obr/03-11-3.png" alt="(a,b)-strom: Analýza · Operace FIND"></a></div><div class="box alg"><div class="label">Operace INSERT a DELETE</div><a class="original" href="obr/03-11-4.png" title="Zvětšit"><img loading="lazy" src="obr/03-11-4.png" alt="(a,b)-strom: Analýza · Operace INSERT a DELETE"></a></div><span hidden class="rejstrik">strom Analýza Chceme najít nejlepší hodnoty minimalizující složitost Složitost budeme počítat závislosti počtu prvků Výška výšky alespoň nejvýše listů stromu splňuje Operace Nalezení správného vrcholu operace pokud NSERT ELETE Rozdělení sloučení vrcholů Optimální volba</span></section>
+<h2 id="bod-6">6. Výška a složitost FIND, INSERT a DELETE</h2>
+<section class="vyber"><div class="odkaz"><a href="03-03.html#s11">3.3 · (a,b)-strom: Analýza</a><a href="pdf/L03-ab-handout.pdf#page=11">PDF · s. 11 ↗</a></div><div class="box analysis"><div class="label">Analýza · Výška</div><a class="original" href="obr/03-11-2.png" title="Zvětšit"><img loading="lazy" src="obr/03-11-2.png" alt="(a,b)-strom: Analýza · Výška"></a></div><div class="box analysis"><div class="label">Analýza · FIND</div><a class="original" href="obr/03-11-3.png" title="Zvětšit"><img loading="lazy" src="obr/03-11-3.png" alt="(a,b)-strom: Analýza · Operace FIND"></a></div><div class="box analysis"><div class="label">Analýza · INSERT a DELETE</div><a class="original" href="obr/03-11-4.png" title="Zvětšit"><img loading="lazy" src="obr/03-11-4.png" alt="(a,b)-strom: Analýza · Operace INSERT a DELETE"></a></div></section>
 
 <details><summary>Poznámky k výkladu · s. 12</summary><a class="original" href="obr/03-12-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-12-0.png" alt="(a,b)-strom: Analýza · Jirka Fink, s. 12"></a><div class="odkaz"><a href="03-03.html#s11">3.3 · (a,b)-strom: Analýza</a><a href="pdf/L03-ab-handout.pdf#page=12">PDF · s. 12 ↗</a></div></details>
 <p><span hidden class="rejstrik">Teoreticky dosažení nejlepší složitosti použijeme binární půlení pokud hodnota praxi lepší lineárně projít všechny klíče rozdělení sloučení vrcholů nutné přesunout</span></p>
-<h2 id="bod-6">6. Počet štěpení a slučování</h2>
+<h2 id="bod-7">7. Amortizovaný počet štěpení a slučování</h2>
 <section class="vyber"><div class="odkaz"><a href="03-04.html#s14">3.4 · (a,b)-strom: Počet štěpení při operacích INSERT</a><a href="pdf/L03-ab-handout.pdf#page=14">PDF · s. 14 ↗</a></div><div class="box theorem"><div class="label">Věta (počet modifikovaných vrcholů při vytvoření stromu operací INSERT)</div><a class="original" href="obr/03-14-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-14-1.png" alt="(a,b)-strom: Počet štěpení při operacích INSERT · Věta (počet modifikovaných vrcholů při vytvoření stromu operací INSERT)"></a></div><div class="box proof"><div class="label">Důkaz</div><a class="original" href="obr/03-14-3.png" title="Zvětšit"><img loading="lazy" src="obr/03-14-3.png" alt="(a,b)-strom: Počet štěpení při operacích INSERT · Důkaz"></a></div><span hidden class="rejstrik">strom Počet štěpení operacích NSERT počet modifikovaných vrcholů vytvoření stromu operací Amortizovaný libovolné posloupnosti začínající prázdném Důkaz každém vrcholu vytvoříme vnitřní vrchol nejvýše vnitřních Celkový modifikací jednu operaci</span></section>
 
 <details><summary>Poznámky k výkladu · s. 15</summary><a class="original" href="obr/03-15-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-15-0.png" alt="(a,b)-strom: Počet štěpení při operacích INSERT · Jirka Fink, s. 15"></a><div class="odkaz"><a href="03-04.html#s14">3.4 · (a,b)-strom: Počet štěpení při operacích INSERT</a><a href="pdf/L03-ab-handout.pdf#page=15">PDF · s. 15 ↗</a></div></details>
@@ -2908,10 +2923,10 @@ while deg(v) &lt; a &amp; v není kořen do
 
 <details><summary>Poznámky k výkladu · s. 17</summary><a class="original" href="obr/03-17-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-17-0.png" alt="(a,b)-strom: Počet štěpení a slučování · Jirka Fink, s. 17"></a><div class="odkaz"><a href="03-04.html#s16">3.4 · (a,b)-strom: Počet štěpení a slučování</a><a href="pdf/L03-ab-handout.pdf#page=17">PDF · s. 17 ↗</a></div></details>
 <p><span hidden class="rejstrik">Kořen nemáme definovaný potenciál Rozmyslete důkazu doplnit práci kořenem Důležité štěpení slučování kořen logaritmicky mnoho takže nutné platit potenciálu kořene nastanou jednou přesunu vrcholu změní bratra operace ELETE končí</span></p>
-<h2 id="bod-7">7. Paralelní programování a balancování shora dolů</h2>
-<section class="vyber"><div class="odkaz"><a href="03-04.html#s18">3.4 · (a,b)-strom: Balancování shora dolů</a><a href="pdf/L03-ab-handout.pdf#page=18">PDF · s. 18 ↗</a></div><div class="box "><div class="label">Cíl</div><a class="original" href="obr/03-18-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-18-1.png" alt="(a,b)-strom: Balancování shora dolů · Cíl"></a></div><div class="box alg"><div class="label">Operace Insert</div><div class="copy"><p>Preventivně rozdělit každý vrchol na cestě od kořene k hledanému listu s b syny na dva vrcholy.</p></div></div><div class="box alg"><div class="label">Operace Delete</div><div class="copy"><p>Preventivně sloučit každý vrchol na cestě od kořene k hledanému listu s a syny s bratrem nebo přesunout synovce.</p></div></div><span hidden class="rejstrik">strom Balancování shora Umožnit efektivní paralelizaci operací Insert Delete předpoklad Operace Preventivně rozdělit každý vrchol cestě kořene hledanému listu vrcholy sloučit bratrem přesunout synovce</span></section>
+<h2 id="bod-8">8. Paralelní programování a balancování shora dolů</h2>
+<section class="vyber"><div class="odkaz"><a href="03-04.html#s18">3.4 · (a,b)-strom: Balancování shora dolů</a><a href="pdf/L03-ab-handout.pdf#page=18">PDF · s. 18 ↗</a></div><div class="box note"><div class="label">Cíl</div><a class="original" href="obr/03-18-1.png" title="Zvětšit"><img loading="lazy" src="obr/03-18-1.png" alt="(a,b)-strom: Balancování shora dolů · Cíl"></a></div><div class="box alg"><div class="label">Algoritmus · Operace Insert</div><div class="copy"><p>Preventivně rozdělit každý vrchol na cestě od kořene k hledanému listu s b syny na dva vrcholy.</p></div></div><div class="box alg"><div class="label">Algoritmus · Operace Delete</div><div class="copy"><p>Preventivně sloučit každý vrchol na cestě od kořene k hledanému listu s a syny s bratrem nebo přesunout synovce.</p></div></div><span hidden class="rejstrik">strom Balancování shora Umožnit efektivní paralelizaci operací Insert Delete předpoklad Operace Preventivně rozdělit každý vrchol cestě kořene hledanému listu vrcholy sloučit bratrem přesunout synovce</span></section>
 
-<section class="vyber"><div class="odkaz"><a href="03-04.html#s19">3.4 · (a,b)-strom: Balancování shora dolů: Příklad</a><a href="pdf/L03-ab-handout.pdf#page=19">PDF · s. 19 ↗</a></div><a class="original colour" href="obr/03-19-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-19-0.png" alt="(a,b)-strom: Balancování shora dolů: Příklad · Jirka Fink, s. 19"></a><span hidden class="rejstrik">strom Balancování shora Příklad Vložte prvek klíčem následujícího stromu Nejprve rozdělíme kořen pokračujeme levého který Vrchol třeba rozdělovat můžeme vložit</span></section>
+<section class="vyber"><div class="odkaz"><a href="03-04.html#s19">3.4 · (a,b)-strom: Balancování shora dolů: Příklad</a><a href="pdf/L03-ab-handout.pdf#page=19">PDF · s. 19 ↗</a></div><div class="box example"><div class="label">Příklad · Vložení shora dolů</div><a class="original colour" href="obr/03-19-0.png" title="Zvětšit"><img loading="lazy" src="obr/03-19-0.png" alt="(a,b)-strom: Balancování shora dolů: Příklad · Jirka Fink, s. 19"></a></div><span hidden class="rejstrik">strom Balancování shora Příklad Vložte prvek klíčem následujícího stromu Nejprve rozdělíme kořen pokračujeme levého který Vrchol třeba rozdělovat můžeme vložit</span></section>
 
 <div class="ref">Jiří Fink · Datové struktury I · CC BY-NC-SA 4.0 · <a href="index.html#zdroje">Zdroje a licence</a></div>
 
