@@ -2644,17 +2644,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#bod-6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Amortizovaná složitost vkládání a mazání
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2780,17 +2769,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#bod-6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Amortizovaná složitost vkládání a mazání
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2812,7 +2790,7 @@
 <p><span class="meta"><a href="10-00.html">← Všechny otázky</a> · <a href="pdf/exam.pdf#page=11">Zkušební list 11 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Definujte vícerozměrné intervalové stromy. Popište způsoby vyhodnocování intervalových dotazů. Popište vkládání a mazání a analyzujte složitost těchto operací.</p></div></div>
 
-<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Vícerozměrný intervalový strom</a></li><li><a href="#bod-2">Intervalové dotazy v jedné dimenzi</a></li><li><a href="#bod-3">Intervalové dotazy ve dvou dimenzích</a></li><li><a href="#bod-4">QUERY a COUNT v obecné dimenzi</a></li><li><a href="#bod-5">Vkládání a mazání pomocí BB[α]-stromů</a></li><li><a href="#bod-6">Amortizovaná složitost vkládání a mazání</a></li></ol></nav>
+<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Vícerozměrný intervalový strom</a></li><li><a href="#bod-2">Intervalové dotazy v jedné dimenzi</a></li><li><a href="#bod-3">Intervalové dotazy ve dvou dimenzích</a></li><li><a href="#bod-4">QUERY a COUNT v obecné dimenzi</a></li><li><a href="#bod-5">Vkládání a mazání pomocí BB[α]-stromů</a></li></ol></nav>
 
 <h2 id="bod-1">1. Vícerozměrný intervalový strom</h2>
 <section class="vyber"><div class="odkaz"><a href="09-01.html#s2">9.1 · Intervalový dotaz (Range query)</a><a href="pdf/L09-geometry-handout.pdf#page=2">PDF · s. 2 ↗</a></div><div class="box def"><div class="label">Definice · Popis problému</div><div class="copy"><p>Máme danou množinu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi></mrow></math> obsahující <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math> bodů z <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x0211D;</mi><mi>d</mi></msup></mrow></math>. ① Intervalem rozumíme <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi></mrow></math>-rozměrný obdélník, např. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x027E8;</mi><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mn>1</mn></msub><mi>&#x027E9;</mi><mo>&#x000D7;</mo><mo>&#x022EF;</mo><mo>&#x000D7;</mo><mi>&#x027E8;</mi><msub><mi>a</mi><mi>d</mi></msub><mo>&#x0002C;</mo><msub><mi>b</mi><mi>d</mi></msub><mi>&#x027E9;</mi></mrow></math>. Operace QUERY najde všechny body v daném intervalu. Operace COUNT určí počet bodů v daném intervalu.</p></div></div></section>
@@ -2855,10 +2833,7 @@
 
 <details><summary>Poznámky k výkladu · s. 25</summary><a class="original" href="obr/09-25-0.png" title="Zvětšit"><img loading="lazy" src="obr/09-25-0.png" alt="BB[α]-stromy · Jirka Fink, s. 25"></a><div class="odkaz"><a href="09-05.html#s24">9.5 · BB[α]-stromy</a><a href="pdf/L09-geometry-handout.pdf#page=25">PDF · s. 25 ↗</a></div></details>
 <p><span hidden class="rejstrik">Hodnota parametru předem pevně zvolená</span></p>
-<section class="vyber"><div class="odkaz"><a href="09-05.html#s26">9.5 · Intervalové stromy v ℝᵈ: Dynamizace pomocí BB[α]-stromů</a><a href="pdf/L09-geometry-handout.pdf#page=26">PDF · s. 26 ↗</a></div><div class="box alg"><div class="label">Algoritmus · Přebudování přiřazených stromů</div><a class="original" href="obr/09-26-1.png" title="Zvětšit"><img loading="lazy" src="obr/09-26-1.png" alt="Intervalové stromy v ℝᵈ: Dynamizace pomocí BB[α]-stromů · Použití BB[α]-stromů v intervalových stromech"></a></div></section>
-
-<h2 id="bod-6">6. Amortizovaná složitost vkládání a mazání</h2>
-<section class="vyber"><div class="odkaz"><a href="09-05.html#s26">9.5 · Intervalové stromy v ℝᵈ: Dynamizace pomocí BB[α]-stromů</a><a href="pdf/L09-geometry-handout.pdf#page=26">PDF · s. 26 ↗</a></div><div class="box analysis"><div class="label">Analýza · Složitost operace Insert a Delete</div><a class="original" href="obr/09-26-3.png" title="Zvětšit"><img loading="lazy" src="obr/09-26-3.png" alt="Intervalové stromy v ℝᵈ: Dynamizace pomocí BB[α]-stromů · Složitost operace Insert a Delete"></a></div></section>
+<section class="vyber"><div class="odkaz"><a href="09-05.html#s26">9.5 · Intervalové stromy v ℝᵈ: Dynamizace pomocí BB[α]-stromů</a><a href="pdf/L09-geometry-handout.pdf#page=26">PDF · s. 26 ↗</a></div><div class="box alg"><div class="label">Algoritmus · Přebudování přiřazených stromů</div><a class="original" href="obr/09-26-1.png" title="Zvětšit"><img loading="lazy" src="obr/09-26-1.png" alt="Intervalové stromy v ℝᵈ: Dynamizace pomocí BB[α]-stromů · Použití BB[α]-stromů v intervalových stromech"></a></div><div class="box analysis"><div class="label">Analýza · Složitost operace Insert a Delete</div><a class="original" href="obr/09-26-3.png" title="Zvětšit"><img loading="lazy" src="obr/09-26-3.png" alt="Intervalové stromy v ℝᵈ: Dynamizace pomocí BB[α]-stromů · Složitost operace Insert a Delete"></a></div><span hidden class="rejstrik">Intervalové stromy Dynamizace pomocí stromů Použití intervalových stromech Binární vyhledávací implementujeme Vyžaduje strom vyvážení přebudujeme všechny přiřazené Složitost operace Insert Delete Navštívených každém navštívíme vrcholů přebudování analyzujme Uvažujme libovolný vrchol který stromu Přebudování vrcholu nastat přidáních smazáních prvků podstromu Amortizovan přidání smazání prvku Amortizovaný operací</span></section>
 
 <div class="ref">Jiří Fink · Datové struktury I · CC BY-NC-SA 4.0 · <a href="index.html#zdroje">Zdroje a licence</a></div>
 

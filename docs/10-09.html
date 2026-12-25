@@ -2570,29 +2570,7 @@
   <a href="#bod-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Lineární přidávání
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Očekávaný počet porovnání při INSERT
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Složitost FIND, INSERT a DELETE pro úplně náhodný systém
+        4. Lineární přidávání a složitost operací
       
     </span>
   </a>
@@ -2762,29 +2740,7 @@
   <a href="#bod-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Lineární přidávání
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Očekávaný počet porovnání při INSERT
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Složitost FIND, INSERT a DELETE pro úplně náhodný systém
+        4. Lineární přidávání a složitost operací
       
     </span>
   </a>
@@ -2812,7 +2768,7 @@
 <p><span class="meta"><a href="10-00.html">← Všechny otázky</a> · <a href="pdf/exam.pdf#page=9">Zkušební list 9 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Napište definici univerzálního a k-nezávislého hešovacího systému. Uveďte vlastnosti a souvislosti těchto pojmů. Popište hešování s lineárním přidáváním a analyzujte jeho složitost.</p></div></div>
 
-<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Univerzální hešovací systém</a></li><li><a href="#bod-2">k-nezávislý hešovací systém</a></li><li><a href="#bod-3">Vlastnosti a souvislosti</a></li><li><a href="#bod-4">Lineární přidávání</a></li><li><a href="#bod-5">Očekávaný počet porovnání při INSERT</a></li><li><a href="#bod-6">Složitost FIND, INSERT a DELETE pro úplně náhodný systém</a></li></ol></nav>
+<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Univerzální hešovací systém</a></li><li><a href="#bod-2">k-nezávislý hešovací systém</a></li><li><a href="#bod-3">Vlastnosti a souvislosti</a></li><li><a href="#bod-4">Lineární přidávání a složitost operací</a></li></ol></nav>
 
 <h2 id="bod-1">1. Univerzální hešovací systém</h2>
 <section class="vyber"><div class="odkaz"><a href="06-01.html#s2">6.1 · Hešování: Základní pojmy</a><a href="pdf/L06-universal-handout.pdf#page=2">PDF · s. 2 ↗</a></div><div class="box def"><div class="label">Definice · Hešovací systém, tabulka a kolize</div><a class="original" href="obr/06-02-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-02-0.png" alt="Hešování: Základní pojmy · Jirka Fink, s. 02"></a></div><span hidden class="rejstrik">Hešování Základní pojmy Značení univerzum všech prvků Chceme uložit podmnožinu velikosti Uložíme hešovací tabulky pomocí funkce Hešovacím systémem rozumíme libovolnou množinu hešovacích funkcí prvky kolidují jestliže Uvažujeme libovolné pokud uvedeno jinak kolize tabulka uložená množina</span></section>
@@ -2831,15 +2787,13 @@
 
 <section class="vyber"><div class="odkaz"><a href="06-01.html#s6">6.1 · Univerzální a nezávislý hešovací systém: Vlastnosti</a><a href="pdf/L06-universal-handout.pdf#page=8">PDF · s. 8 ↗</a></div><div class="box proof"><div class="label">Důkaz · Dolní mez velikosti systému</div><a class="original" href="obr/06-08-0.png" title="Zvětšit"><img loading="lazy" src="obr/06-08-0.png" alt="Univerzální a nezávislý hešovací systém: Vlastnosti · Jirka Fink, s. 08"></a></div><span hidden class="rejstrik">Zvolme různá Nechť značí počet splňujících všechna Zřejmě plyne</span></section>
 
-<h2 id="bod-4">4. Lineární přidávání</h2>
+<h2 id="bod-4">4. Lineární přidávání a složitost operací</h2>
 <section class="vyber"><div class="odkaz"><a href="07-03.html#s12">7.3 · Lineární přidávání</a><a href="pdf/L07-cuckoo-handout.pdf#page=12">PDF · s. 12 ↗</a></div><div class="box note"><div class="label">Cíl</div><div class="copy"><ul><li>Chtěli bychom ušetřit paměť, a tak prvky budeme ukládat přímo do tabulky</li><li>V jedné přihrádce může být jen jeden prvek</li></ul></div></div><div class="box alg"><div class="label">Algoritmus · Operace INSERT</div><div class="copy"><p>Nový prvek <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi></mrow></math> vložíme do prázdné přihrádky <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>i</mi><mo stretchy="false">&#x00029;</mo><mo>mod</mo><mi>m</mi></mrow></math> s nejmenším možným <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x02265;</mo><mn>0</mn></mrow></math>.</p></div></div><div class="box alg"><div class="label">Algoritmus · Operace FIND</div><div class="copy"><p>Iterujeme, dokud nenajdeme hledaný prvek nebo prázdnou přihrádku.</p></div></div><div class="box alg"><div class="label">Algoritmus · Operace DELETE</div><a class="original" href="obr/07-12-7.png" title="Zvětšit"><img loading="lazy" src="obr/07-12-7.png" alt="Lineární přidávání · Operace DELETE"></a></div><span hidden class="rejstrik">Lineární přidávání Chtěli bychom ušetřit paměť prvky budeme ukládat přímo tabulky jedné přihrádce jeden prvek Operace NSERT vložíme prázdné přihrádky nejmenším možným Iterujeme dokud nenajdeme hledaný prázdnou přihrádku ELETE varianta Přihrádku smazaného prvku označíme následné operace pokračovaly hledání Varianta značkování Zkontroluje přesune celém řetězci</span></section>
 
-<h2 id="bod-5">5. Očekávaný počet porovnání při INSERT</h2>
 <section class="vyber"><div class="odkaz"><a href="07-03.html#s13">7.3 · Lineární přidávání: Složitost operací Find, Insert a Delete</a><a href="pdf/L07-cuckoo-handout.pdf#page=13">PDF · s. 13 ↗</a></div><div class="box analysis"><div class="label">Analýza · Očekávaný počet porovnání při INSERT</div><a class="original" href="obr/07-13-1.png" title="Zvětšit"><img loading="lazy" src="obr/07-13-1.png" alt="Lineární přidávání: Složitost operací Find, Insert a Delete · Očekávaný počet porovnání při operaci INSERT je"></a></div></section>
 
 <details><summary>Poznámky k výkladu · s. 14</summary><a class="original" href="obr/07-14-0.png" title="Zvětšit"><img loading="lazy" src="obr/07-14-0.png" alt="Lineární přidávání: Složitost operací Find, Insert a Delete · Jirka Fink, s. 14"></a><div class="odkaz"><a href="07-03.html#s13">7.3 · Lineární přidávání: Složitost operací Find, Insert a Delete</a><a href="pdf/L07-cuckoo-handout.pdf#page=14">PDF · s. 14 ↗</a></div></details>
 <p><span hidden class="rejstrik">Pokud přihrádky smazaných prvcích značíme součet počtu prvků označených přihrádek Existuje nezávislý hešovací systém posloupnost operací Insert nezávislá vybrané funkci taková očekávaná složitost https wikipedia Chernoff bound Multiplicative relative error</span></p>
-<h2 id="bod-6">6. Složitost FIND, INSERT a DELETE pro úplně náhodný systém</h2>
 <section class="vyber"><div class="odkaz"><a href="07-03.html#s13">7.3 · Lineární přidávání: Složitost operací Find, Insert a Delete</a><a href="pdf/L07-cuckoo-handout.pdf#page=13">PDF · s. 13 ↗</a></div><div class="box theorem"><div class="label">Věta · Chernoffův odhad (Multiplicative Chernoff bound ③)</div><a class="original" href="obr/07-13-3.png" title="Zvětšit"><img loading="lazy" src="obr/07-13-3.png" alt="Lineární přidávání: Složitost operací Find, Insert a Delete · Chernoffův odhad (Multiplicative Chernoff bound ③)"></a></div></section>
 
 <section class="vyber"><div class="odkaz"><a href="07-03.html#s15">7.3 · Lineární přidávání: Analýza</a><a href="pdf/L07-cuckoo-handout.pdf#page=15">PDF · s. 15 ↗</a></div><div class="box claim"><div class="label">Tvrzení · Očekávaná složitost operací</div><a class="original" href="obr/07-15-1.png" title="Zvětšit"><img loading="lazy" src="obr/07-15-1.png" alt="Lineární přidávání: Analýza · Počet prvků od dané přihrádky do nejbližší volné přihrádky"></a></div><div class="box proof"><div class="label">Důkaz</div><a class="original" href="obr/07-15-3.png" title="Zvětšit"><img loading="lazy" src="obr/07-15-3.png" alt="Lineární přidávání: Analýza · Důkaz"></a></div><span hidden class="rejstrik">Lineární přidávání Analýza Počet prvků přihrádky nejbližší volné libovolné úplně náhodný systém hešovacích funkcí očekávaná složitost operací NSERT ELETE konstantní Důkaz Označme dokažme platí Nechť pravděpodobnost množiny přihrádek velikosti zahešováno právě náhodnáP proměnná indikující prvek zahešován Platí Chernoff nějaká přihrádka obsazeny první volná ávaný početPporovnání klíčů</span></section>

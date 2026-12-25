@@ -2486,7 +2486,7 @@
   <a href="#bod-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Konstrukce LCP pole přímo a podle Kasaie
+        4. Přímá konstrukce LCP pole
       
     </span>
   </a>
@@ -2497,7 +2497,7 @@
   <a href="#bod-5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Složitost převodu a zdvojování
+        5. Kasaiův algoritmus pro LCP pole
       
     </span>
   </a>
@@ -2508,18 +2508,7 @@
   <a href="#bod-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Složitost přímého a Kasaiova algoritmu
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Použití při hledání podřetězce
+        6. Použití při hledání podřetězce
       
     </span>
   </a>
@@ -2773,7 +2762,7 @@
   <a href="#bod-4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Konstrukce LCP pole přímo a podle Kasaie
+        4. Přímá konstrukce LCP pole
       
     </span>
   </a>
@@ -2784,7 +2773,7 @@
   <a href="#bod-5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Složitost převodu a zdvojování
+        5. Kasaiův algoritmus pro LCP pole
       
     </span>
   </a>
@@ -2795,18 +2784,7 @@
   <a href="#bod-6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6. Složitost přímého a Kasaiova algoritmu
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Použití při hledání podřetězce
+        6. Použití při hledání podřetězce
       
     </span>
   </a>
@@ -2834,7 +2812,7 @@
 <p><span class="meta"><a href="10-00.html">← Všechny otázky</a> · <a href="pdf/exam.pdf#page=6">Zkušební list 6 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Definujte sufixové a LCP pole. Popište jejich konstrukci a analyzujte složitost. Ukažte příklad použití sufixového pole.</p></div></div>
 
-<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Sufixové pole, rank a LCP pole</a></li><li><a href="#bod-2">Konstrukce ze sufixového stromu</a></li><li><a href="#bod-3">Konstrukce sufixového pole zdvojováním</a></li><li><a href="#bod-4">Konstrukce LCP pole přímo a podle Kasaie</a></li><li><a href="#bod-5">Složitost převodu a zdvojování</a></li><li><a href="#bod-6">Složitost přímého a Kasaiova algoritmu</a></li><li><a href="#bod-7">Použití při hledání podřetězce</a></li></ol></nav>
+<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Sufixové pole, rank a LCP pole</a></li><li><a href="#bod-2">Konstrukce ze sufixového stromu</a></li><li><a href="#bod-3">Konstrukce sufixového pole zdvojováním</a></li><li><a href="#bod-4">Přímá konstrukce LCP pole</a></li><li><a href="#bod-5">Kasaiův algoritmus pro LCP pole</a></li><li><a href="#bod-6">Použití při hledání podřetězce</a></li></ol></nav>
 
 <h2 id="bod-1">1. Sufixové pole, rank a LCP pole</h2>
 <section class="vyber"><div class="odkaz"><a href="05-02.html#s7">5.2 · Sufixové pole</a><a href="pdf/L05-suffix-handout.pdf#page=7">PDF · s. 7 ↗</a></div><div class="box def"><div class="label">Definice · Sufixové pole X, rank R a pole společných prefixů L</div><div class="copy"><p>Sufixové pole <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math> udává lexikografické pořadí sufixů daného slova <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math>. <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo></mrow></math> udává počáteční pozici <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math>-tého sufixu v lexikografickém pořadí.<br><br>Rankové pole <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math> je inverzní k <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi></mrow></math>, takže platí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mi>i</mi></mrow></math>. Hodnota <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo></mrow></math> říká, kolikátý v lexikografickém pořadí je sufix <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo stretchy="false">[</mo><mi>i</mi><mi>:</mi><mo stretchy="false">]</mo></mrow></math>.<br><br><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo>&#x0002C;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x00029;</mo></mrow></math> udává délku nejdelšího společného prefixu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math> a <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math>. ① Pole společných prefixů <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math> udává délku společného prefixu dvou sufixů sousedících v lexikografickém pořadí. Tedy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">P</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mi>:</mi><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mi>&#x003B1;</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">[</mo><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">]</mo><mi>:</mi><mo stretchy="false">]</mo><mo stretchy="false">&#x00029;</mo></mrow></math>.<br><br>Lexikografický následník sufixu začínajícího na pozici <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi></mrow></math> začíná na pozici <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>R</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">]</mo></mrow></math>.</p></div></div><span hidden class="rejstrik">Sufixové udává lexikografické pořadí sufixů daného slova počáteční pozici sufixu lexikografickém Rankové inverzní takže platí Hodnota kolikátý sufix délku nejdelšího společného prefixu společných prefixů sousedících Lexikografický následník začínajícího začíná</span></section>
@@ -2842,21 +2820,26 @@
 <h2 id="bod-2">2. Konstrukce ze sufixového stromu</h2>
 <section class="vyber"><div class="odkaz"><a href="05-02.html#s9">5.2 · Souvislost sufixového stromu a pole</a><a href="pdf/L05-suffix-handout.pdf#page=9">PDF · s. 9 ↗</a></div><div class="box example"><div class="label">Příklad · Strom a pole pro banana$</div><a class="original" href="obr/05-09-0.png" title="Zvětšit"><img loading="lazy" src="obr/05-09-0.png" alt="Souvislost sufixového stromu a pole · Jirka Fink, s. 09"></a></div></section>
 
-<section class="vyber"><div class="odkaz"><a href="05-03.html#s13">5.3 · Převod sufixového pole a stromu</a><a href="pdf/L05-suffix-handout.pdf#page=13">PDF · s. 13 ↗</a></div><div class="box observation"><div class="label">Pozorování</div><a class="original" href="obr/05-13-1.png" title="Zvětšit"><img loading="lazy" src="obr/05-13-1.png" alt="Převod sufixového pole a stromu · Pozorování"></a></div><div class="box alg"><div class="label">Algoritmus · Konstrukce sufixového pole a LCP ze stromu</div><div class="copy"><p>Obě pole vytváříme při průchodu stromu do hloubky</p></div></div></section>
+<section class="vyber"><div class="odkaz"><a href="05-03.html#s13">5.3 · Převod sufixového pole a stromu</a><a href="pdf/L05-suffix-handout.pdf#page=13">PDF · s. 13 ↗</a></div><div class="box observation"><div class="label">Pozorování</div><a class="original" href="obr/05-13-1.png" title="Zvětšit"><img loading="lazy" src="obr/05-13-1.png" alt="Převod sufixového pole a stromu · Pozorování"></a></div><div class="box alg"><div class="label">Algoritmus · Konstrukce sufixového pole a LCP ze stromu</div><div class="copy"><p>Obě pole vytváříme při průchodu stromu do hloubky</p></div></div><div class="box analysis"><div class="label">Analýza · Převod ze stromu</div><div class="copy"><p>Složitost těchto převodů je lineární, uvažujeme-li komprimovaný sufixový strom</p></div></div></section>
 
 <h2 id="bod-3">3. Konstrukce sufixového pole zdvojováním</h2>
 <section class="vyber"><div class="odkaz"><a href="05-05.html#s19">5.5 · Vytvoření pole R zdvojováním</a><a href="pdf/L05-suffix-handout.pdf#page=19">PDF · s. 19 ↗</a></div><div class="box alg"><div class="label">Algoritmus · Zdvojení délky z k na 2k</div><a class="original" href="obr/05-19-1.png" title="Zvětšit"><img loading="lazy" src="obr/05-19-1.png" alt="Vytvoření pole R zdvojováním · Popis algoritmu"></a></div></section>
 
 <section class="vyber"><div class="odkaz"><a href="05-05.html#s21">5.5 · Vytvoření sufixového pole zdvojováním</a><a href="pdf/L05-suffix-handout.pdf#page=21">PDF · s. 21 ↗</a></div><div class="box alg"><div class="label">Algoritmus · Výpočet X a R</div><a class="original" href="obr/05-21-0.png" title="Zvětšit"><img loading="lazy" src="obr/05-21-0.png" alt="Vytvoření sufixového pole zdvojováním · Jirka Fink, s. 21"></a></div><span hidden class="rejstrik">Vytvoření sufixového zdvojováním Vytvoříme slovo doplněné znakem délku vytvoření setříděné lexikograficky Indukční</span></section>
 
-<h2 id="bod-4">4. Konstrukce LCP pole přímo a podle Kasaie</h2>
+<section class="vyber"><div class="odkaz"><a href="05-05.html#s19">5.5 · Vytvoření pole R zdvojováním</a><a href="pdf/L05-suffix-handout.pdf#page=19">PDF · s. 19 ↗</a></div><div class="box analysis"><div class="label">Analýza · Zdvojování</div><a class="original" href="obr/05-19-3.png" title="Zvětšit"><img loading="lazy" src="obr/05-19-3.png" alt="Vytvoření pole R zdvojováním · Časová složitost"></a></div></section>
+
+<details><summary>Poznámky k výkladu · s. 20</summary><a class="original" href="obr/05-20-0.png" title="Zvětšit"><img loading="lazy" src="obr/05-20-0.png" alt="Vytvoření pole R zdvojováním · Jirka Fink, s. 20"></a><div class="odkaz"><a href="05-05.html#s19">5.5 · Vytvoření pole R zdvojováním</a><a href="pdf/L05-suffix-handout.pdf#page=20">PDF · s. 20 ↗</a></div></details>
+<p><span hidden class="rejstrik">výraz korektní předpokládáme řetězec zakončený dostatečným počtem znaků Porovnáváme prvních sufixů Pokud zápisu horní index přesahuje délku slova značí můžeme použít přihrádkové třídění dosáhnout</span></p>
+<h2 id="bod-4">4. Přímá konstrukce LCP pole</h2>
 <section class="vyber"><div class="odkaz"><a href="05-04.html#s14">5.4 · Vytvoření LCP pole ze sufixového pole: Triviální postup</a><a href="pdf/L05-suffix-handout.pdf#page=14">PDF · s. 14 ↗</a></div><div class="box alg"><div class="label">Algoritmus · Přímé porovnávání sufixů</div><div class="copy"><pre><code>for i = 0, …, |α| − 1 do
     j = X[R[i] + 1]
     l = 0
     while i+l &lt; |α| &amp;&amp; j+l &lt; |α| &amp;&amp; α[i+l] == α[j+l] do
         l = l + 1
-    L[R[i]] = l</code></pre></div></div></section>
+    L[R[i]] = l</code></pre></div></div><div class="box analysis"><div class="label">Analýza · Časová složitost je O(|α|²)</div><div class="copy"><p>Algoritmus zrychlíme, když si uvědomíme, že mnoho porovnání provádíme opakovaně.</p></div></div><span hidden class="rejstrik">Vytvoření sufixového Triviální postup Algoritmus while Časová složitost zrychlíme uvědomíme mnoho porovnání provádíme opakovaně</span></section>
 
+<h2 id="bod-5">5. Kasaiův algoritmus pro LCP pole</h2>
 <section class="vyber"><div class="odkaz"><a href="05-04.html#s15">5.4 · Vytvoření LCP pole ze sufixového pole (Kasai, 2001)</a><a href="pdf/L05-suffix-handout.pdf#page=15">PDF · s. 15 ↗</a></div><div class="box observation"><div class="label">Pozorování</div><a class="original" href="obr/05-15-1.png" title="Zvětšit"><img loading="lazy" src="obr/05-15-1.png" alt="Vytvoření LCP pole ze sufixového pole (Kasai, 2001) · Pozorování"></a></div><div class="box proof"><div class="label">Důkaz</div><a class="original" href="obr/05-15-3.png" title="Zvětšit"><img loading="lazy" src="obr/05-15-3.png" alt="Vytvoření LCP pole ze sufixového pole (Kasai, 2001) · Důkaz"></a></div><span hidden class="rejstrik">Vytvoření sufixového Kasai Pozorování každé slovo všechna platí Důkaz Zřejmé Jinak Platí</span></section>
 
 <details><summary>Poznámky k výkladu · s. 16</summary><a class="original" href="obr/05-16-0.png" title="Zvětšit"><img loading="lazy" src="obr/05-16-0.png" alt="Vytvoření LCP pole ze sufixového pole (Kasai, 2001) · Jirka Fink, s. 16"></a><div class="odkaz"><a href="05-04.html#s15">5.4 · Vytvoření LCP pole ze sufixového pole (Kasai, 2001)</a><a href="pdf/L05-suffix-handout.pdf#page=16">PDF · s. 16 ↗</a></div></details>
@@ -2867,21 +2850,9 @@ for i = 0, …, |α| − 1 do
     j = X[R[i] + 1]
     while i+l &lt; |α| &amp;&amp; j+l &lt; |α| &amp;&amp; α[i+l] == α[j+l] do
         l = l + 1
-    L[R[i]] = l</code></pre></div></div></section>
+    L[R[i]] = l</code></pre></div></div><div class="box analysis"><div class="label">Analýza · Časová složitost je O(|α|)</div><a class="original" href="obr/05-17-3.png" title="Zvětšit"><img loading="lazy" src="obr/05-17-3.png" alt="Vytvoření LCP pole ze sufixového pole (Kasai, 2001) · Časová složitost je O(|α|)"></a></div></section>
 
-<h2 id="bod-5">5. Složitost převodu a zdvojování</h2>
-<section class="vyber"><div class="odkaz"><a href="05-03.html#s13">5.3 · Převod sufixového pole a stromu</a><a href="pdf/L05-suffix-handout.pdf#page=13">PDF · s. 13 ↗</a></div><div class="box analysis"><div class="label">Analýza · Převod ze stromu</div><div class="copy"><p>Složitost těchto převodů je lineární, uvažujeme-li komprimovaný sufixový strom</p></div></div></section>
-
-<section class="vyber"><div class="odkaz"><a href="05-05.html#s19">5.5 · Vytvoření pole R zdvojováním</a><a href="pdf/L05-suffix-handout.pdf#page=19">PDF · s. 19 ↗</a></div><div class="box analysis"><div class="label">Analýza · Zdvojování</div><a class="original" href="obr/05-19-3.png" title="Zvětšit"><img loading="lazy" src="obr/05-19-3.png" alt="Vytvoření pole R zdvojováním · Časová složitost"></a></div></section>
-
-<details><summary>Poznámky k výkladu · s. 20</summary><a class="original" href="obr/05-20-0.png" title="Zvětšit"><img loading="lazy" src="obr/05-20-0.png" alt="Vytvoření pole R zdvojováním · Jirka Fink, s. 20"></a><div class="odkaz"><a href="05-05.html#s19">5.5 · Vytvoření pole R zdvojováním</a><a href="pdf/L05-suffix-handout.pdf#page=20">PDF · s. 20 ↗</a></div></details>
-<p><span hidden class="rejstrik">výraz korektní předpokládáme řetězec zakončený dostatečným počtem znaků Porovnáváme prvních sufixů Pokud zápisu horní index přesahuje délku slova značí můžeme použít přihrádkové třídění dosáhnout</span></p>
-<h2 id="bod-6">6. Složitost přímého a Kasaiova algoritmu</h2>
-<section class="vyber"><div class="odkaz"><a href="05-04.html#s14">5.4 · Vytvoření LCP pole ze sufixového pole: Triviální postup</a><a href="pdf/L05-suffix-handout.pdf#page=14">PDF · s. 14 ↗</a></div><div class="box analysis"><div class="label">Analýza · Časová složitost je O(|α|²)</div><div class="copy"><p>Algoritmus zrychlíme, když si uvědomíme, že mnoho porovnání provádíme opakovaně.</p></div></div></section>
-
-<section class="vyber"><div class="odkaz"><a href="05-04.html#s15">5.4 · Vytvoření LCP pole ze sufixového pole (Kasai, 2001)</a><a href="pdf/L05-suffix-handout.pdf#page=17">PDF · s. 17 ↗</a></div><div class="box analysis"><div class="label">Analýza · Časová složitost je O(|α|)</div><a class="original" href="obr/05-17-3.png" title="Zvětšit"><img loading="lazy" src="obr/05-17-3.png" alt="Vytvoření LCP pole ze sufixového pole (Kasai, 2001) · Časová složitost je O(|α|)"></a></div></section>
-
-<h2 id="bod-7">7. Použití při hledání podřetězce</h2>
+<h2 id="bod-6">6. Použití při hledání podřetězce</h2>
 <section class="vyber"><div class="odkaz"><a href="05-01.html#s3">5.1 · Značení</a><a href="pdf/L05-suffix-handout.pdf#page=3">PDF · s. 3 ↗</a></div><div class="box observation"><div class="label">Pozorování · Výskyt podřetězce</div><div class="copy"><p>Výskyt jehly v seně znamená, že některý sufix sena má jehlu jako prefix</p></div></div></section>
 
 <section class="vyber"><div class="odkaz"><a href="05-02.html#s10">5.2 · Sufixové pole: Příklad pro slovo barokoarokoko</a><a href="pdf/L05-suffix-handout.pdf#page=10">PDF · s. 10 ↗</a></div><div class="box example"><div class="label">Příklad · Hledání aroko ve slově barokoarokoko</div><div class="copy"><p>V tabulce mají prefix <b>aroko</b> dva sousední sufixy <b>aroko</b>arokoko a <b>aroko</b>ko. Z jejich řádků čteme X[1] = 1 a X[2] = 6. To jsou obě počáteční pozice hledaného slova při číslování od nuly.</p></div></div></section>

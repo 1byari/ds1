@@ -17,82 +17,63 @@ HASH = [
 ]
 PLAN = {
     1: [
-        ("Dynamické pole", "1.17:1"),
-        ("BB[α]-strom", "1.22:1 1.23"),
-        ("Amortizovaná složitost operací s polem", "1.17:2,3 1.18 1.19 1.20"),
-        ("Výška BB[α]-stromu a operace BUILD", "1.22:2,3"),
-        ("INSERT a DELETE v BB[α]-stromu", "1.24:1 1.25@obnova"),
-        ("Amortizovaná složitost INSERT a DELETE", "1.24:2 1.26 1.27"),
+        ("Dynamické pole", "1.17 1.18 1.19 1.20"),
+        ("BB[α]-strom", "1.22:1 1.23 1.22:2,3 1.24:1 1.25@obnova 1.24:2 1.26 1.27"),
     ],
     2: [
         ("Splay strom", "2.4@strom"),
-        ("FIND a operace SPLAY", "2.12@find 2.3 2.5@rotace"),
-        ("INSERT a DELETE", "2.13:1"),
-        ("Potenciál a pomocné lemma", "2.6:3,1,2"),
-        ("Změna potenciálu při rotacích", "2.8:1 2.9:1 2.10:1"),
-        ("Složitost SPLAY a posloupnosti přístupů", "2.11 2.12@cas"),
-        ("Složitost INSERT a DELETE", "2.13:2 2.14"),
+        ("FIND a SPLAY", "2.12@find 2.3 2.5@rotace 2.6:3,1,2 2.8:1 2.9:1 2.10:1 2.11 2.12@cas"),
+        ("INSERT a DELETE", "2.13 2.14"),
     ],
     3: [
-        ("Definice (a,b)-stromu", "3.3"),
-        ("Definice červeno-černého stromu", "3.20 3.21"),
+        ("Definice a výška (a,b)-stromu", "3.3 3.11:2"),
+        ("Červeno-černý strom", "3.20 3.21"),
         ("Srovnání a ekvivalence s (2,4)-stromy", "3.22 3.23 3.24:1"),
-        ("Vyhledávání a vkládání", "3.2@find 3.6 3.7"),
-        ("Mazání", "3.9 3.10"),
-        ("Výška a složitost FIND, INSERT a DELETE", "3.11:2,3,4 3.12"),
-        ("Amortizovaný počet štěpení a slučování", "3.14 3.15 3.16 3.17"),
+        ("FIND v (a,b)-stromu", "3.2@find 3.11:3"),
+        ("INSERT a DELETE v (a,b)-stromu", "3.6 3.7 3.9 3.10 3.11:4 3.12 3.14 3.15 3.16 3.17"),
         ("Paralelní programování a balancování shora dolů", "3.18 3.19"),
     ],
     4: [
         ("Model paměti", "4.2 4.3"),
-        ("Třídění pole sléváním", "4.10@trideni"),
-        ("Triviální, bloková a rekurzivní transpozice", "4.14:2 4.17:1 4.19 4.20 4.21"),
-        ("I/O složitost třídění", "4.10 4.11 4.12 4.13"),
-        ("I/O složitost triviální transpozice", "4.14:1,3 4.15 4.16"),
-        ("I/O složitost blokové transpozice", "4.17:2 4.18"),
-        ("I/O složitost rekurzivní transpozice", "4.22 4.23"),
+        ("Binární mergesort", "4.10@binarni 4.10:1 4.12 4.13"),
+        ("k-cestný mergesort", "4.10@vicecestny 4.10:2 4.11"),
+        ("Triviální transpozice", "4.14 4.15 4.16"),
+        ("Bloková transpozice", "4.17 4.18"),
+        ("Rekurzivní transpozice", "4.19 4.20 4.21 4.22 4.23"),
     ],
     5: [
         ("Strategie výměny stránek", "4.14@strategie"),
-        ("Sleatorova–Tarjanova věta", "4.24:1"),
-        ("Důkaz věty", "4.26"),
-        ("Důsledek pro dvojnásobnou keš", "4.25@dusledek"),
+        ("Sleatorova–Tarjanova věta a její důkaz", "4.24:1 4.26 4.25@dusledek"),
     ],
     6: [
         ("Sufixové pole, rank a LCP pole", "5.7"),
-        ("Konstrukce ze sufixového stromu", "5.9:0 5.13:1,2"),
-        ("Konstrukce sufixového pole zdvojováním", "5.19:1 5.21"),
-        ("Konstrukce LCP pole přímo a podle Kasaie", "5.14:1 5.15 5.16 5.17:2"),
-        ("Složitost převodu a zdvojování", "5.13:4 5.19:2 5.20"),
-        ("Složitost přímého a Kasaiova algoritmu", "5.14:2 5.17:3"),
+        ("Konstrukce ze sufixového stromu", "5.9:0 5.13:1,2,4"),
+        ("Konstrukce sufixového pole zdvojováním", "5.19:1 5.21 5.19:2 5.20"),
+        ("Přímá konstrukce LCP pole", "5.14"),
+        ("Kasaiův algoritmus pro LCP pole", "5.15 5.16 5.17:2,3"),
         ("Použití při hledání podřetězce", "5.3:3 5.10@priklad"),
     ],
     7: [
         *HASH,
-        ("Multiply-mod-prime", "6.9@linearni"),
-        ("Konstrukce k-nezávislého systému Poly-mod-prime", "6.17@polynom 6.18@vypocet"),
-        ("Univerzalita a nezávislost Multiply-mod-prime", "6.11 6.12 6.13 6.14@zaver 6.10"),
-        ("Nezávislost a univerzalita Poly-mod-prime", "6.17:2 6.18@dukaz 6.15 6.17@zaver 6.6@vztah"),
+        ("Multiply-mod-prime", "6.9@linearni 6.11 6.12 6.13 6.14@zaver 6.10"),
+        ("Poly-mod-prime", "6.17@polynom 6.18@vypocet 6.17:2 6.18@dukaz 6.15 6.17@zaver 6.6@vztah"),
     ],
     8: [
         *HASH,
-        ("Tabulkové hešování", "7.2 7.3 7.4"),
-        ("Nezávislost tabulkového hešování", "7.5:2 7.6 7.7:1"),
+        ("Tabulkové hešování", "7.2 7.3 7.4 7.5:2 7.6 7.7:1"),
         ("Kukaččí hešování", "7.8:1,2 7.9 7.10 7.11:1"),
         ("Separované řetězce", "7.22:1 7.24:1,2,3"),
     ],
     9: [
         *HASH,
         ("Vlastnosti a souvislosti", "6.6 6.7 6.8"),
-        ("Lineární přidávání", "7.12"),
-        ("Očekávaný počet porovnání při INSERT", "7.13:1 7.14"),
-        ("Složitost FIND, INSERT a DELETE pro úplně náhodný systém", "7.13:2 7.15 7.16"),
+        ("Lineární přidávání a složitost operací", "7.12 7.13:1 7.14 7.13:2 7.15 7.16"),
     ],
     10: [
         *HASH,
-        ("Bloomův filtr a jeho operace", "8.12 8.13"),
+        ("Bloomův filtr a jeho operace", "8.12:1,2 8.13"),
         ("Pravděpodobnost chyby pro jednu funkci", "8.14 8.15"),
-        ("Více tabulek", "8.16"),
+        ("Více tabulek", "8.12:3 8.16"),
         ("Více funkcí v jedné tabulce", "8.17 8.18 8.19"),
         ("Mazání v Counting Bloom filtru", "8.20"),
     ],
@@ -101,8 +82,7 @@ PLAN = {
         ("Intervalové dotazy v jedné dimenzi", "9.4 9.5"),
         ("Intervalové dotazy ve dvou dimenzích", "9.11 9.12"),
         ("QUERY a COUNT v obecné dimenzi", "9.19 9.20 9.21 9.22 9.23"),
-        ("Vkládání a mazání pomocí BB[α]-stromů", "9.24:1,2 9.25 9.26:1"),
-        ("Amortizovaná složitost vkládání a mazání", "9.26:2"),
+        ("Vkládání a mazání pomocí BB[α]-stromů", "9.24:1,2 9.25 9.26"),
     ],
     12: [],
 }
@@ -161,8 +141,9 @@ PARTS = {
         "Ve vnitřním vrcholu s k syny určíme podle k − 1 seřazených klíčů, "
         "do kterého podstromu pokračovat. Při uložení prvků jen v listech může být "
         "i-tý klíč roven největšímu klíči v i-tém podstromu. Hledání pokračuje až do listu."),
-    "4.10@trideni": ("alg", "Mergesort a k-cestný mergesort",
-        "V binární variantě rekurzivně setřídíme dvě části pole a slijeme je. "
+    "4.10@binarni": ("alg", "Binární mergesort",
+        "V binární variantě rekurzivně setřídíme dvě části pole a slijeme je."),
+    "4.10@vicecestny": ("alg", "k-cestný mergesort",
         "V k-cestné variantě sléváme k setříděných polí. Pro každý vstup potřebujeme "
         "jeden blok a pro výstup další blok, proto volíme k + 1 ≤ P."),
     "4.14@strategie": ("def", "LRU a OPT",
@@ -341,7 +322,7 @@ def generate():
     questions = (ROOT / "odpovedi/otazky.txt").read_text(encoding="utf-8").splitlines()
     index = ["# 10 Zkouškové otázky",
              '<span class="meta">NTIN066 · Zimní semestr 2026/27 · <a href="pdf/exam.pdf">Zadání všech 12 otázek (PDF) ↗</a></span>',
-             "Odpovědi 1–11 sledují pořadí zadání. Jednotlivé části obsahují výňatky a krátká zpracování z kapitol 1–9 s odkazy na oddíl skript a stránku přednášky. K otázce 12 je zatím dostupné jen zadání."]
+             "Odpovědi 1–11 jsou členěny podle témat ze zadání. U každé struktury či algoritmu najdete i příslušné důkazy a rozbor složitosti, pokud je zadání vyžaduje. Jednotlivé části obsahují výňatky a krátká zpracování z kapitol 1–9 s odkazy na oddíl skript a stránku přednášky. K otázce 12 je zatím dostupné jen zadání."]
     output = {}
     for i, (entry, question) in enumerate(zip(menu, questions, strict=True), 1):
         (title, filename), = entry.items()

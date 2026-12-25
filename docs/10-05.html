@@ -2436,29 +2436,7 @@
   <a href="#bod-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Sleatorova–Tarjanova věta
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Důkaz věty
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Důsledek pro dvojnásobnou keš
+        2. Sleatorova–Tarjanova věta a její důkaz
       
     </span>
   </a>
@@ -2718,29 +2696,7 @@
   <a href="#bod-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Sleatorova–Tarjanova věta
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Důkaz věty
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bod-4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Důsledek pro dvojnásobnou keš
+        2. Sleatorova–Tarjanova věta a její důkaz
       
     </span>
   </a>
@@ -2768,18 +2724,16 @@
 <p><span class="meta"><a href="10-00.html">← Všechny otázky</a> · <a href="pdf/exam.pdf#page=5">Zkušební list 5 z 12 ↗</a></span></p>
 <div class="box zadani"><div class="label">Zadání</div><div class="copy"><p>Napište a dokažte Sleatorovu–Tarjanovu větu o kompetitivitě LRU a OPT strategií výměny stránek.</p></div></div>
 
-<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Strategie výměny stránek</a></li><li><a href="#bod-2">Sleatorova–Tarjanova věta</a></li><li><a href="#bod-3">Důkaz věty</a></li><li><a href="#bod-4">Důsledek pro dvojnásobnou keš</a></li></ol></nav>
+<nav class="osnova" aria-label="Osnova odpovědi"><ol><li><a href="#bod-1">Strategie výměny stránek</a></li><li><a href="#bod-2">Sleatorova–Tarjanova věta a její důkaz</a></li></ol></nav>
 
 <h2 id="bod-1">1. Strategie výměny stránek</h2>
 <section class="vyber"><div class="odkaz"><a href="04-03.html#s14">4.3 · Transpozice matic: Triviální přístup</a><a href="pdf/L04-cache-handout.pdf#page=14">PDF · s. 14 ↗</a></div><div class="box def"><div class="label">Definice · LRU a OPT</div><div class="copy"><p>LRU odstraní z keše stránku, která nebyla nejdéle použita. OPT je optimální off-line algoritmus, který předem zná všechny přístupy do paměti.</p></div></div></section>
 
-<h2 id="bod-2">2. Sleatorova–Tarjanova věta</h2>
+<h2 id="bod-2">2. Sleatorova–Tarjanova věta a její důkaz</h2>
 <section class="vyber"><div class="odkaz"><a href="04-05.html#s24">4.5 · Cache-oblivious analýza: Srovnání OPT a LRU strategií</a><a href="pdf/L04-cache-handout.pdf#page=24">PDF · s. 24 ↗</a></div><div class="box theorem"><div class="label">Věta (Sleator, Tarjan, 1985)</div><a class="original" href="obr/04-24-1.png" title="Zvětšit"><img loading="lazy" src="obr/04-24-1.png" alt="Cache-oblivious analýza: Srovnání OPT a LRU strategií · Věta (Sleator, Tarjan, 1985)"></a></div></section>
 
-<h2 id="bod-3">3. Důkaz věty</h2>
 <section class="vyber"><div class="odkaz"><a href="04-05.html#s24">4.5 · Cache-oblivious analýza: Srovnání OPT a LRU strategií</a><a href="pdf/L04-cache-handout.pdf#page=26">PDF · s. 26 ↗</a></div><div class="box proof"><div class="label">Důkaz · <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">U</mi></mrow></mrow></msub><mo>&#x02264;</mo><mfrac><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">U</mi></mrow></mrow></msub></mrow><mrow><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">U</mi></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">T</mi></mrow></mrow></msub></mrow></mfrac><msub><mi>F</mi><mrow><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">T</mi></mrow></mrow></msub><mo>&#x0002B;</mo><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">T</mi></mrow></mrow></msub></mrow></math></div><a class="original" href="obr/04-26-1.png" title="Zvětšit"><img loading="lazy" src="obr/04-26-1.png" alt="Cache-oblivious analýza: Srovnání OPT a LRU strategií · Důkaz · $F_{\mathrm{LRU}}\leq\frac{P_{\mathrm{LRU}}}{P_{\mathrm{LRU}}-P_{\mathrm{OPT}}}F_{\mathrm{OPT}}+P_{\mathrm{OPT}}$"></a></div><span hidden class="rejstrik">Cache oblivious analýza Srovnání strategií Důkaz PLRUP Pokud přenesených bloků podposloupnosti přenese alespoň načte různých podposloupnost obsahuje jeden dvakrát zpracováním nejvýše zbylých načíst Rozdělíme posloupnost každé kromě poslední Jestliže počty zpracování libovolné platí Platí</span></section>
 
-<h2 id="bod-4">4. Důsledek pro dvojnásobnou keš</h2>
 <section class="vyber"><div class="odkaz"><a href="04-05.html#s24">4.5 · Cache-oblivious analýza: Srovnání OPT a LRU strategií</a><a href="pdf/L04-cache-handout.pdf#page=25">PDF · s. 25 ↗</a></div><div class="box corollary"><div class="label">Důsledek · Zdvojnásobení počtu bloků</div><div class="copy"><p>Jestliže P<sub>LRU</sub> = 2P<sub>OPT</sub>, pak F<sub>LRU</sub> ≤ 2F<sub>OPT</sub> + P<sub>OPT</sub>.</p></div></div></section>
 
 <div class="ref">Jiří Fink · Datové struktury I · CC BY-NC-SA 4.0 · <a href="index.html#zdroje">Zdroje a licence</a></div>
